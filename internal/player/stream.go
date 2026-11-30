@@ -10,6 +10,7 @@ import (
 	"math/cmplx"
 	"net/http"
 	"os"
+	"runtime"
 	"sync"
 
 	"github.com/egoist/mygo/audio"
@@ -421,9 +422,32 @@ type mp3Stream struct {
 	closeMu sync.Once
 }
 
+var errBadMP3Frame = errors.New("mp3: bad frame")
+
+// go-mp3 can panic while decoding damaged frame data. Convert decoder
+// runtime panics into playback errors at the boundary with the library.
+func recoverMP3Decode(err *error) {
+	if value := recover(); value != nil {
+		if _, ok := value.(runtime.Error); !ok {
+			panic(value)
+		}
+		*err = errBadMP3Frame
+	}
+}
+
+func newMP3Decoder(reader io.Reader) (decoder *gomp3.Decoder, err error) {
+	defer recoverMP3Decode(&err)
+	return gomp3.NewDecoder(reader)
+}
+
+func readMP3PCM(decoder io.Reader, buf []byte) (n int, err error) {
+	defer recoverMP3Decode(&err)
+	return io.ReadFull(decoder, buf)
+}
+
 func openMP3Stream(dl *download, durationMs int64) (*mp3Stream, error) {
 	s := &mp3Stream{dl: dl, drop: dl.Close}
-	dec, err := gomp3.NewDecoder(&downloadReader{d: dl})
+	dec, err := newMP3Decoder(&downloadReader{d: dl})
 	if err != nil {
 		return nil, err
 	}
@@ -451,18 +475,24 @@ func (s *mp3Stream) Len() int64      { return s.frames }
 
 func (s *mp3Stream) Read(dst []float32) (int, error) {
 	n := len(dst) / 2 * 4
+	if n == 0 {
+		return 0, nil
+	}
 	if cap(s.buf) < n {
 		s.buf = make([]byte, n)
 	}
 	b := s.buf[:n]
 	for s.skip > 0 {
-		got, err := io.ReadFull(s.dec, b[:min(n, s.skip)])
+		got, err := readMP3PCM(s.dec, b[:min(n, s.skip)])
 		s.skip -= got
+		if err == errBadMP3Frame {
+			return 0, err
+		}
 		if err != nil {
 			s.skip = 0
 		}
 	}
-	got, err := io.ReadFull(s.dec, b)
+	got, err := readMP3PCM(s.dec, b)
 	got -= got % 4
 	samples := got / 2
 	for i := range samples {
@@ -497,7 +527,7 @@ func (s *mp3Stream) SetPosition(frame int64) error {
 		off = s.start + int64(float64(size-s.start)*float64(from)/float64(s.frames))
 		off = findFrame(s.dl, off)
 	}
-	dec, err := gomp3.NewDecoder(&downloadReader{d: s.dl, pos: off})
+	dec, err := newMP3Decoder(&downloadReader{d: s.dl, pos: off})
 	if err != nil {
 		return err
 	}

@@ -15,8 +15,8 @@ try {
     $required = ((Get-Content -LiteralPath 'go.mod' | Where-Object { $_ -match '^go ' }) -split '\s+')[1]
     $actual = go env GOVERSION
     if ($LASTEXITCODE -ne 0 -or $actual -ne "go$required") { throw "Use Go $required on PATH; found $actual" }
-    # ./... skips the vendored audio, UI and Windows text regressions.
-    go test github.com/egoist/mygo/audio github.com/egoist/mygo/ui github.com/egoist/mygo/internal/text
+    # ./... skips the vendored SDK regressions.
+    go test github.com/egoist/mygo github.com/egoist/mygo/audio github.com/egoist/mygo/ui github.com/egoist/mygo/internal/text
     if ($LASTEXITCODE -ne 0) { throw 'MyGo dependency tests failed' }
     & (Join-Path $PSScriptRoot 'check-account-callbacks.ps1')
     go test ./...

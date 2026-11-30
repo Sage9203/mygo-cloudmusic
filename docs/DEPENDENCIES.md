@@ -2,7 +2,7 @@
 
 Go 模块版本由 go.mod 和 go.sum 固定，完整对应源码在 vendor/。许可证汇总见 THIRD-PARTY-LICENSES.txt，补充告知在 third_party/NOTICE.md。
 
-MyGo 固定为 v0.10.0，包含音频输出、窗口帧调度和测试工具的局部修改，以及 [MyGo #2142](https://github.com/egoist/mygo/pull/2142) 的 Windows DirectWrite 字重修复。补丁在 `patches/mygo-v0.10.0-local.patch`，当前 vendor 已应用。
+MyGo 固定为 v0.10.0，包含音频输出、窗口帧调度和测试工具的局部修改，并回移 [Windows DirectWrite 字重 #2142](https://github.com/egoist/mygo/pull/2142)、[更新残留清理 #2465](https://github.com/egoist/mygo/pull/2465)、[第二实例通知 #2437](https://github.com/egoist/mygo/pull/2437) 和 [输入法撤销 #2385](https://github.com/egoist/mygo/pull/2385)。补丁在 `patches/mygo-v0.10.0-local.patch`，当前 vendor 已应用。
 
 重新生成 vendor 会覆盖这些修改。升级依赖时须核对补丁、更新来源哈希并运行音频、界面和应用测试；不能只修改 go.mod。
 
