@@ -992,6 +992,10 @@
     "sha256": "cb9bfb51b0157f0112c23a83591b41576e60e02c6f424a8382ead5dba155ef3c"
   },
   {
+    "path": "github.com/egoist/mygo/cloudmusic_backports_test.go",
+    "sha256": "40a52dbf9df8c8f50878dd4407bbff6f5e31a88ec6afe9d9081da8feff21f31e"
+  },
+  {
     "path": "github.com/egoist/mygo/cmd/mygo/android.go",
     "sha256": "201c869983d244773b8a96fbbebb9d7c1160f5ce00202e83ee4bfbfa9037a54d"
   },
@@ -3713,7 +3717,7 @@
   },
   {
     "path": "github.com/egoist/mygo/single_instance.go",
-    "sha256": "d48f5e54c4c921b768d2277db0f608cc52adcb40d5e8331b74b356fe4fec03b0"
+    "sha256": "dbbe8a5f3571b929e06f23c1ba3069384a75f4edf0ad6c2a96a0bd646a89ee23"
   },
   {
     "path": "github.com/egoist/mygo/stat_identity_other.go",
@@ -3800,6 +3804,10 @@
     "sha256": "aa778e2934c5cb62e36d3a4abf6d04cd3a45b916200e6eb8199aa08773374c23"
   },
   {
+    "path": "github.com/egoist/mygo/ui/cloudmusic_undo_test.go",
+    "sha256": "e68e065d61de70e80ff6d1f5ed2c171361df6cdd7707de0d68e7bbceace1f9b5"
+  },
+  {
     "path": "github.com/egoist/mygo/ui/collapsible.go",
     "sha256": "1dd7137db62908ca762c93b1e5c641def175b288d5511821dad97c35f2c0884e"
   },
@@ -3877,7 +3885,7 @@
   },
   {
     "path": "github.com/egoist/mygo/ui/editor_history.go",
-    "sha256": "898d0512b23a742662b08b1f3c61d1e7ca104b49268830b69f955c323e9ad7c4"
+    "sha256": "973d3ebc24f05938a0a9f86b107d80c717969bdc3c6c3b0714629ca2fc3cb805"
   },
   {
     "path": "github.com/egoist/mygo/ui/editor_input.go",
@@ -4125,7 +4133,7 @@
   },
   {
     "path": "github.com/egoist/mygo/ui/menu.go",
-    "sha256": "15e315e14366ecd571fb2a09fe295d0de832ec06c9d167116dd8bcfb5c168d93"
+    "sha256": "cf2454eb4069c725a3222c105622ff4b067f272585cd6e634759e567b1c1373e"
   },
   {
     "path": "github.com/egoist/mygo/ui/menupresentation.go",
@@ -4453,7 +4461,7 @@
   },
   {
     "path": "github.com/egoist/mygo/updater.go",
-    "sha256": "73f6c7d21364915f480331267a8d961da49151785ce700d8ca55357ccd9dd744"
+    "sha256": "42c7f7177ab8ca8905a372aad7c6d8011d1c27e784f8c3ff69203aa029143725"
   },
   {
     "path": "github.com/egoist/mygo/vibrancy.go",

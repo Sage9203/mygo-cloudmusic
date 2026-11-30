@@ -3408,3 +3408,286 @@ index 3db4710..0fee566 100644
  github.com/egoist/mygo/internal/webview2
  github.com/egoist/mygo/internal/windows
  github.com/egoist/mygo/locales/ja
+diff --git a/vendor/github.com/egoist/mygo/single_instance.go b/vendor/github.com/egoist/mygo/single_instance.go
+index 3d655b4..25a699a 100644
+--- a/vendor/github.com/egoist/mygo/single_instance.go
++++ b/vendor/github.com/egoist/mygo/single_instance.go
+@@ -5,6 +5,7 @@ package mygo
+ import (
+ 	"crypto/sha256"
+ 	"encoding/hex"
++	"encoding/json/jsontext"
+ 	"encoding/json/v2"
+ 	"io"
+ 	"log"
+@@ -159,14 +160,34 @@ func forwardToFirstInstance(path string, msg []byte) bool {
+ 	backend().App().AllowForeground()
+ 	_ = conn.SetDeadline(time.Now().Add(2 * time.Second))
+ 	_, _ = conn.Write(msg)
++	// The end of the message, for an instance of an older MyGo, which
++	// reads until it.
+ 	if uc, ok := conn.(*net.UnixConn); ok {
+ 		_ = uc.CloseWrite()
+ 	}
+-	_, _ = io.Copy(io.Discard, conn) // wait until it was read
++	// Wait until it was read: the first instance answers a byte once it
++	// has the message, and an older one closes the connection. Windows
++	// sometimes never tells a reader of a Unix socket that the other end
++	// was shut down or closed, so the answer is what ends the wait.
++	var ack [1]byte
++	_, _ = conn.Read(ack[:])
+ 	conn.Close()
+ 	return true
+ }
+ 
++// readSecondInstance reads the message of a later instance from conn and
++// answers it (see forwardToFirstInstance). It reads the one JSON value
++// the message is, not until the end of the connection, which Windows may
++// never report.
++func readSecondInstance(conn net.Conn) (secondInstanceMessage, error) {
++	var msg secondInstanceMessage
++	if err := json.UnmarshalDecode(jsontext.NewDecoder(io.LimitReader(conn, 1<<20)), &msg); err != nil {
++		return msg, err
++	}
++	_, _ = conn.Write([]byte{1})
++	return msg, nil
++}
++
+ // listenSecondInstances takes the command lines of later instances on the
+ // socket. The lock is held, so a socket file there is a stale one, left
+ // by an instance that crashed. singleInstance is locked.
+@@ -204,14 +225,10 @@ func acceptSecondInstances(ln net.Listener) {
+ 		go func() {
+ 			defer conn.Close()
+ 			_ = conn.SetDeadline(time.Now().Add(2 * time.Second))
+-			data, err := io.ReadAll(io.LimitReader(conn, 1<<20))
++			msg, err := readSecondInstance(conn)
+ 			if err != nil {
+ 				return
+ 			}
+-			var msg secondInstanceMessage
+-			if json.Unmarshal(data, &msg) != nil {
+-				return
+-			}
+ 			postMain(func() {
+ 				backend().App().WithActivationToken(msg.ActivationToken, func() {
+ 					for _, fn := range singleInstance.handlers.snapshot() {
+diff --git a/vendor/github.com/egoist/mygo/ui/editor_history.go b/vendor/github.com/egoist/mygo/ui/editor_history.go
+index 80a4e19..3f5b0ca 100644
+--- a/vendor/github.com/egoist/mygo/ui/editor_history.go
++++ b/vendor/github.com/egoist/mygo/ui/editor_history.go
+@@ -41,6 +41,18 @@ func (s *undoStep) before(text string) string {
+ 	return text
+ }
+ 
++// unchanged reports whether the step neither removed nor inserted text.
++// One that typed over a selection what it held is kept: undoing it
++// selects that again.
++func (s *undoStep) unchanged() bool {
++	for _, c := range s.changes {
++		if c.removed != "" || c.inserted != "" {
++			return false
++		}
++	}
++	return true
++}
++
+ // setText gives the editor a text the app set. Undoing the last step takes
+ // it back with the step, as when the app reformats what the user typed:
+ // the step becomes one change, from the text before it, so that it keeps
+@@ -161,6 +173,21 @@ func (ed *editor) fit(start, end int, s string) string {
+ 	return s[:UTF16ByteOffset(s, room)]
+ }
+ 
++// canTakeBack reports whether undo, or redo with redo, has a step that
++// changes the text, as takeBack takes back.
++func (ed *editor) canTakeBack(redo bool) bool {
++	steps := ed.undo
++	if redo {
++		steps = ed.redo
++	}
++	for i := len(steps) - 1; i >= 0; i-- {
++		if !steps[i].unchanged() {
++			return true
++		}
++	}
++	return false
++}
++
+ // takeBack undoes the last step of undo, or redoes the last undone with
+ // redo.
+ func (ed *editor) takeBack(redo bool) {
+@@ -168,6 +195,12 @@ func (ed *editor) takeBack(redo bool) {
+ 	if redo {
+ 		from, to = to, from
+ 	}
++	// A step that changes nothing, as a cancelled composition leaves, is
++	// dropped: undo goes on to the edit before it.
++	for n := len(*from); n > 0 && (*from)[n-1].unchanged(); n-- {
++		(*from)[n-1] = undoStep{}
++		*from = (*from)[:n-1]
++	}
+ 	n := len(*from)
+ 	if n == 0 {
+ 		return
+diff --git a/vendor/github.com/egoist/mygo/ui/menu.go b/vendor/github.com/egoist/mygo/ui/menu.go
+index 60c4192..3c8c2f2 100644
+--- a/vendor/github.com/egoist/mygo/ui/menu.go
++++ b/vendor/github.com/egoist/mygo/ui/menu.go
+@@ -986,9 +986,9 @@ func (rt *engine) editCommandOn(s *state, name string) bool {
+ 	}
+ 	switch name {
+ 	case "undo":
+-		return len(ed.undo) > 0
++		return ed.canTakeBack(false)
+ 	case "redo":
+-		return len(ed.redo) > 0
++		return ed.canTakeBack(true)
+ 	case "cut", "copy":
+ 		return selected
+ 	case "paste", "pasteAndMatchStyle":
+diff --git a/vendor/github.com/egoist/mygo/updater.go b/vendor/github.com/egoist/mygo/updater.go
+index 791f152..383c498 100644
+--- a/vendor/github.com/egoist/mygo/updater.go
++++ b/vendor/github.com/egoist/mygo/updater.go
+@@ -665,15 +665,44 @@ func openBundle(args []string) bool {
+ }
+ 
+ // cleanUpdateLeftovers removes what an update could not remove while the
+-// previous version ran (Windows keeps running executables).
++// previous version ran (Windows keeps running executables). Only a build
++// with updates can own such entries — they are made by swapFiles during an
++// update — so a build without updates touches nothing: matching names
++// beside its executable belong to whoever made them. Even then only the
++// names swapFiles gives are removed, and not those of this process, which
++// may be updating.
+ func cleanUpdateLeftovers() {
++	if packageUpdateFeed == "" || packageUpdateKey == "" {
++		return
++	}
+ 	if runtime.GOOS == "darwin" || startExe == "" {
+ 		return
+ 	}
+ 	olds, _ := filepath.Glob(filepath.Join(filepath.Dir(startExe), ".*.old-*"))
+ 	for _, p := range olds {
+-		_ = os.RemoveAll(p)
++		if isUpdateLeftover(filepath.Base(p), os.Getpid()) {
++			_ = os.RemoveAll(p)
++		}
++	}
++}
++
++// isUpdateLeftover reports whether name is one that swapFiles gives an
++// entry it moves aside, .<name>.old-<pid>, of a process other than pid.
++func isUpdateLeftover(name string, pid int) bool {
++	i := strings.LastIndex(name, ".old-")
++	if i < 2 || name[0] != '.' {
++		return false
++	}
++	digits := name[i+len(".old-"):]
++	if digits == "" || len(digits) > 10 {
++		return false
++	}
++	for _, c := range digits {
++		if c < '0' || c > '9' {
++			return false
++		}
+ 	}
++	return digits != strconv.Itoa(pid)
+ }
+ 
+ // httpGet fetches a URL over HTTPS (or plain HTTP from the loopback
+diff --git a/vendor/github.com/egoist/mygo/cloudmusic_backports_test.go b/vendor/github.com/egoist/mygo/cloudmusic_backports_test.go
+new file mode 100644
+index 0000000..e0ba2b1
+--- /dev/null
++++ b/vendor/github.com/egoist/mygo/cloudmusic_backports_test.go
+@@ -0,0 +1,58 @@
++package mygo
++
++import (
++	"io"
++	"net"
++	"os"
++	"path/filepath"
++	"testing"
++	"time"
++)
++
++// A later instance's message is accepted even while it keeps its connection open.
++func TestReadSecondInstanceWithoutEOF(t *testing.T) {
++	first, next := net.Pipe()
++	defer first.Close()
++	defer next.Close()
++	if err := next.SetDeadline(time.Now().Add(5 * time.Second)); err != nil {
++		t.Fatal(err)
++	}
++	result := make(chan secondInstanceMessage, 1)
++	go func() {
++		msg, _ := readSecondInstance(first)
++		result <- msg
++	}()
++	if _, err := io.WriteString(next, `{"workingDir":"/work"}`); err != nil {
++		t.Fatal(err)
++	}
++	var ack [1]byte
++	if _, err := io.ReadFull(next, ack[:]); err != nil {
++		t.Fatalf("reading acknowledgement with connection open: %v", err)
++	}
++	if msg := <-result; ack[0] != 1 || msg.WorkingDir != "/work" {
++		t.Fatalf("acknowledgement %v, message %+v", ack, msg)
++	}
++}
++
++// A portable build with no update configuration keeps neighbouring files.
++func TestCleanUpdateLeftoversKeepsFilesWithUpdatesDisabled(t *testing.T) {
++	dir := t.TempDir()
++	feed, key, exe := packageUpdateFeed, packageUpdateKey, startExe
++	t.Cleanup(func() { packageUpdateFeed, packageUpdateKey, startExe = feed, key, exe })
++	packageUpdateFeed, packageUpdateKey, startExe = "", "", filepath.Join(dir, "app")
++	folder := filepath.Join(dir, ".folder.old-1234")
++	if err := os.Mkdir(folder, 0o700); err != nil {
++		t.Fatal(err)
++	}
++	for _, path := range []string{filepath.Join(dir, ".notes.old-backup"), filepath.Join(folder, "notes.txt")} {
++		if err := os.WriteFile(path, []byte("keep"), 0o600); err != nil {
++			t.Fatal(err)
++		}
++	}
++	cleanUpdateLeftovers()
++	for _, path := range []string{filepath.Join(dir, ".notes.old-backup"), filepath.Join(folder, "notes.txt")} {
++		if data, err := os.ReadFile(path); err != nil || string(data) != "keep" {
++			t.Errorf("neighbour %s: got %q, %v", path, data, err)
++		}
++	}
++}
+diff --git a/vendor/github.com/egoist/mygo/ui/cloudmusic_undo_test.go b/vendor/github.com/egoist/mygo/ui/cloudmusic_undo_test.go
+new file mode 100644
+index 0000000..fe63d13
+--- /dev/null
++++ b/vendor/github.com/egoist/mygo/ui/cloudmusic_undo_test.go
+@@ -0,0 +1,24 @@
++package ui
++
++import "testing"
++
++// Undo skips the empty history entry left by a cancelled IME composition.
++func TestUndoSkipsCancelledCompositionStep(t *testing.T) {
++	ed := &editor{}
++	ed.buf.set("你!")
++	ed.undo = []undoStep{
++		{changes: []change{{at: 1, inserted: "!"}}},
++		{changes: []change{{at: 2}}},
++	}
++	if !ed.canTakeBack(false) {
++		t.Fatal("undo disabled with an earlier edit")
++	}
++	ed.takeBack(false)
++	if ed.buf.s != "你" || ed.canTakeBack(false) {
++		t.Fatalf("after undo: text %q, undo enabled %v", ed.buf.s, ed.canTakeBack(false))
++	}
++	ed.takeBack(true)
++	if ed.buf.s != "你!" {
++		t.Fatalf("after redo: %q", ed.buf.s)
++	}
++}
