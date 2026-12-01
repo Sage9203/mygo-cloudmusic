@@ -485,11 +485,11 @@ func (s *mp3Stream) Read(dst []float32) (int, error) {
 	for s.skip > 0 {
 		got, err := readMP3PCM(s.dec, b[:min(n, s.skip)])
 		s.skip -= got
-		if err == errBadMP3Frame {
-			return 0, err
-		}
 		if err != nil {
 			s.skip = 0
+			if err != io.EOF && err != io.ErrUnexpectedEOF {
+				return 0, err
+			}
 		}
 	}
 	got, err := readMP3PCM(s.dec, b)
@@ -501,6 +501,10 @@ func (s *mp3Stream) Read(dst []float32) (int, error) {
 	frames := int64(samples / 2)
 	s.spec.feed(s.pos, dst[:samples])
 	s.pos += frames
+	// Keep the last decoded samples, and report a failure with them.
+	if err != nil && err != io.EOF && err != io.ErrUnexpectedEOF {
+		return samples, err
+	}
 	if samples > 0 {
 		return samples, nil
 	}

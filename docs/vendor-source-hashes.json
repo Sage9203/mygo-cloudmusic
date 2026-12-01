@@ -996,6 +996,10 @@
     "sha256": "40a52dbf9df8c8f50878dd4407bbff6f5e31a88ec6afe9d9081da8feff21f31e"
   },
   {
+    "path": "github.com/egoist/mygo/cloudmusic_ready_test.go",
+    "sha256": "562139cd785b96687bbb86530e2d8347d3364abcfa80e792fe9d0a187837a68a"
+  },
+  {
     "path": "github.com/egoist/mygo/cmd/mygo/android.go",
     "sha256": "201c869983d244773b8a96fbbebb9d7c1160f5ce00202e83ee4bfbfa9037a54d"
   },
@@ -3717,7 +3721,7 @@
   },
   {
     "path": "github.com/egoist/mygo/single_instance.go",
-    "sha256": "dbbe8a5f3571b929e06f23c1ba3069384a75f4edf0ad6c2a96a0bd646a89ee23"
+    "sha256": "6a47d6d54efa26aeb89710773ecb748789d11841ae54bc75c20533f0609cd1c6"
   },
   {
     "path": "github.com/egoist/mygo/stat_identity_other.go",
@@ -3802,6 +3806,10 @@
   {
     "path": "github.com/egoist/mygo/ui/cellselect.go",
     "sha256": "aa778e2934c5cb62e36d3a4abf6d04cd3a45b916200e6eb8199aa08773374c23"
+  },
+  {
+    "path": "github.com/egoist/mygo/ui/cloudmusic_transition_test.go",
+    "sha256": "e63663392473530688c715527717a1b5d724d696bd6a9fe5ee1b27483f8e2916"
   },
   {
     "path": "github.com/egoist/mygo/ui/cloudmusic_undo_test.go",
@@ -4401,7 +4409,7 @@
   },
   {
     "path": "github.com/egoist/mygo/ui/transition.go",
-    "sha256": "da6633a3b00b19d24dfca7aeb65bbc8124e039379d69158b3e589fb49b35dce1"
+    "sha256": "f004f98b496271cc30e17cebe2d42e372b6cd23746acaae1b30ef7fd91fee27c"
   },
   {
     "path": "github.com/egoist/mygo/ui/tree.go",

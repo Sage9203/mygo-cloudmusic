@@ -230,7 +230,8 @@ func Run() error {
 		queueAt:    -1,
 		cacheUsed:  -1,
 	}
-	mygo.App.WhenReady(func() {
+	// Build the window before the queued launches received during startup.
+	mygo.App.OnReady(func() {
 		a.settings = loadSettings()
 		a.settings.applyAppearance()
 		a.npPane = a.lyricsPaneChosen()
