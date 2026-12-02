@@ -2554,290 +2554,70 @@ index 0000000..770d7bc
 +		t.Errorf("%v allocations a buffer", n)
 +	}
 +}
-diff --git a/vendor/github.com/egoist/mygo/internal/text/dwrite_windows.go b/vendor/github.com/egoist/mygo/internal/text/dwrite_windows.go
-index d1e462d..7664f01 100644
---- a/vendor/github.com/egoist/mygo/internal/text/dwrite_windows.go
-+++ b/vendor/github.com/egoist/mygo/internal/text/dwrite_windows.go
-@@ -3,6 +3,7 @@
- package text
- 
- import (
-+	"cmp"
- 	"errors"
- 	"fmt"
- 	"hash/maphash"
-@@ -81,12 +82,14 @@ var (
- 	iidIDWriteFont1         = guid{0xacd16696, 0x8c14, 0x4f5d, [8]byte{0x87, 0x7e, 0xfe, 0x3f, 0xc1, 0xd3, 0x27, 0x38}}
- 	iidIDWriteFontFace2     = guid{0xd8b768ff, 0x64bc, 0x4e66, [8]byte{0x98, 0x2b, 0xec, 0x8e, 0x87, 0xf6, 0x93, 0xf7}}
- 	iidIDWriteFontFace3     = guid{0xd37d7598, 0x09be, 0x4222, [8]byte{0xa2, 0x36, 0x20, 0x81, 0x34, 0x1c, 0xc1, 0xf2}}
-+	iidIDWriteFontFace5     = guid{0x98eff3a5, 0xb667, 0x479a, [8]byte{0xb1, 0x45, 0xe2, 0xfa, 0x5b, 0x9f, 0xdc, 0x29}}
- 	iidIDWriteFactory3      = guid{0x9a1b41c3, 0xd3bb, 0x466a, [8]byte{0x87, 0xfc, 0xfe, 0x67, 0x55, 0x6a, 0x3b, 0x65}}
- 	iidIDWriteRendParams1   = guid{0x94413cf4, 0xa6fc, 0x4248, [8]byte{0x8b, 0x50, 0x66, 0x74, 0x34, 0x8f, 0xca, 0xd3}}
- 	iidIDWritePixelSnapping = guid{0xeaf3a2da, 0xecf4, 0x4d24, [8]byte{0xb6, 0x44, 0xb3, 0x4f, 0x68, 0x42, 0x02, 0x4b}}
- 	iidIDWriteTextRenderer  = guid{0xef8a8135, 0x5cc6, 0x45fe, [8]byte{0x88, 0x25, 0xc5, 0xa0, 0x72, 0x4e, 0xb8, 0x19}}
- 	iidIDWriteTextLayout1   = guid{0x9064d822, 0x80a7, 0x465c, [8]byte{0xa9, 0x86, 0xdf, 0x65, 0xf7, 0x8b, 0x8f, 0xeb}}
- 	iidIDWriteTextFormat1   = guid{0x5f174b49, 0x0d8b, 0x4cfb, [8]byte{0x8b, 0xca, 0xf1, 0xcc, 0xe9, 0xd0, 0x6c, 0x67}}
-+	iidIDWriteTextLayout4   = guid{0x05a9bf42, 0x223f, 0x4441, [8]byte{0xb5, 0xfb, 0x82, 0x63, 0x68, 0x5f, 0x55, 0xe9}}
- )
- 
- // Vtable indices, from the Windows SDK headers.
-@@ -134,6 +137,7 @@ const (
- 	// IDWriteFont1
- 	font1IsMonospacedFont = 17
- 	// IDWriteFontFace
-+	faceGetSimulations        = 6
- 	faceGetMetrics            = 8
- 	faceGetDesignGlyphMetrics = 10
- 	faceGetGlyphIndices       = 11
-@@ -142,6 +146,14 @@ const (
- 	face2GetRecommendedRenderingMode = 34
- 	// IDWriteFontFace3
- 	face3GetRecommendedRenderingMode = 44
-+	// IDWriteFontFace5
-+	face5GetFontAxisValueCount = 53
-+	face5GetFontAxisValues     = 54
-+	face5GetFontResource       = 56
-+	// IDWriteFontResource
-+	resourceGetFontAxisCount  = 5
-+	resourceGetFontAxisRanges = 7
-+	resourceCreateFontFace    = 13
- 	// IDWriteRenderingParams, and IDWriteRenderingParams1
- 	paramsGetGamma                      = 3
- 	paramsGetEnhancedContrast           = 4
-@@ -175,6 +187,7 @@ const (
- 	layoutGetClusterMetrics    = 62
- 	layoutHitTestTextPosition  = 65
- 	layout1SetCharacterSpacing = 69
-+	layout4SetFontAxisValues   = 84
- 	typographyAddFontFeature   = 3
- 	glyphsGetAlphaTextureBound = 3
- 	glyphsCreateAlphaTexture   = 4
-@@ -404,7 +417,7 @@ type dwrite struct {
- 	// fallbacks are the font fallbacks of family lists, 0 for a list of
- 	// one family.
- 	fallbacks map[string]uintptr
--	faces     map[faceKey]uintptr
-+	faces     map[faceKey]dwFace
- 	// fonts are the Fonts of faces at sizes, which hold a reference to
- 	// their face until they are unreachable (nativeFonts).
- 	fonts map[fontKey]*Font
-@@ -485,6 +498,17 @@ type faceKey struct {
- 	italic bool
- }
- 
-+// dwFace is the face of a family that a weight and style match.
-+type dwFace struct {
-+	face uintptr
-+	// axis says the face is an instance of a variable font at the weight,
-+	// on its weight axis, which none of the family's named instances has:
-+	// DirectWrite matches weights against those (Segoe UI Variable's 500
-+	// draws its Semibold, 600), so the text it draws takes the weight as
-+	// the axis's value too (weightAxes, #2137).
-+	axis bool
+diff --git a/vendor/github.com/egoist/mygo/cloudmusic_backports_test.go b/vendor/github.com/egoist/mygo/cloudmusic_backports_test.go
+new file mode 100644
+index 0000000..e0ba2b1
+--- /dev/null
++++ b/vendor/github.com/egoist/mygo/cloudmusic_backports_test.go
+@@ -0,0 +1,58 @@
++package mygo
++
++import (
++	"io"
++	"net"
++	"os"
++	"path/filepath"
++	"testing"
++	"time"
++)
++
++// A later instance's message is accepted even while it keeps its connection open.
++func TestReadSecondInstanceWithoutEOF(t *testing.T) {
++	first, next := net.Pipe()
++	defer first.Close()
++	defer next.Close()
++	if err := next.SetDeadline(time.Now().Add(5 * time.Second)); err != nil {
++		t.Fatal(err)
++	}
++	result := make(chan secondInstanceMessage, 1)
++	go func() {
++		msg, _ := readSecondInstance(first)
++		result <- msg
++	}()
++	if _, err := io.WriteString(next, `{"workingDir":"/work"}`); err != nil {
++		t.Fatal(err)
++	}
++	var ack [1]byte
++	if _, err := io.ReadFull(next, ack[:]); err != nil {
++		t.Fatalf("reading acknowledgement with connection open: %v", err)
++	}
++	if msg := <-result; ack[0] != 1 || msg.WorkingDir != "/work" {
++		t.Fatalf("acknowledgement %v, message %+v", ack, msg)
++	}
 +}
 +
- type fontKey struct {
- 	face uintptr
- 	size float32
-@@ -502,7 +526,7 @@ func newDWrite() (*dwrite, error) {
- 		exists:    map[string]bool{},
- 		formats:   map[formatKey]uintptr{},
- 		fallbacks: map[string]uintptr{},
--		faces:     map[faceKey]uintptr{},
-+		faces:     map[faceKey]dwFace{},
- 		fonts:     map[fontKey]*Font{},
- 		numbers:   map[formatKey]*numberFont{},
- 		wholes:    map[wholeKey]*keptWhole{},
-@@ -758,18 +782,94 @@ func (e *dwrite) fallback(list string) uintptr {
- 
- func (e *dwrite) font(style Style) *Font {
- 	family, custom := e.family(style.Family)
--	key := faceKey{family, custom, style.weight(), style.Italic}
--	face, ok := e.faces[key]
--	if !ok {
--		face = e.matchFace(e.collection(custom), family, key.weight, key.italic)
--		e.faces[key] = face
--	}
-+	face := e.face(family, custom, style.weight(), style.Italic).face
- 	if face == 0 {
- 		return nil
- 	}
- 	return e.fontOf(face, style.FontSize(), false, false)
- }
- 
-+// face returns the face of a family that a weight and style match: the
-+// face DirectWrite matches, or the instance of its variable font at the
-+// weight, when its named instances lack the weight and its weight axis
-+// has it.
-+func (e *dwrite) face(family string, custom bool, weight int, italic bool) dwFace {
-+	key := faceKey{family, custom, weight, italic}
-+	f, ok := e.faces[key]
-+	if !ok {
-+		f.face = e.matchFace(e.collection(custom), family, weight, italic)
-+		if inst := weightInstance(f.face, weight); inst != 0 {
-+			release(f.face)
-+			f = dwFace{inst, true}
-+		}
-+		e.faces[key] = f
++// A portable build with no update configuration keeps neighbouring files.
++func TestCleanUpdateLeftoversKeepsFilesWithUpdatesDisabled(t *testing.T) {
++	dir := t.TempDir()
++	feed, key, exe := packageUpdateFeed, packageUpdateKey, startExe
++	t.Cleanup(func() { packageUpdateFeed, packageUpdateKey, startExe = feed, key, exe })
++	packageUpdateFeed, packageUpdateKey, startExe = "", "", filepath.Join(dir, "app")
++	folder := filepath.Join(dir, ".folder.old-1234")
++	if err := os.Mkdir(folder, 0o700); err != nil {
++		t.Fatal(err)
 +	}
-+	return f
-+}
-+
-+// axisValue is a DWRITE_FONT_AXIS_VALUE, and axisRange a
-+// DWRITE_FONT_AXIS_RANGE.
-+type axisValue struct {
-+	tag   uint32
-+	value float32
-+}
-+
-+type axisRange struct {
-+	tag      uint32
-+	min, max float32
-+}
-+
-+const tagWght = 'w' | 'g'<<8 | 'h'<<16 | 't'<<24
-+
-+func weightAxis(weight int) axisValue {
-+	return axisValue{tagWght, float32(weight)}
-+}
-+
-+// weightInstance returns the instance of a variable font face at a value
-+// of its weight axis other than its own, with the face's values of the
-+// other axes (Segoe UI Variable Display's optical size among them); 0
-+// when the face is not variable (or Windows older than 10 1803), its
-+// weight axis lacks the weight, or the face is of the weight.
-+func weightInstance(face uintptr, weight int) uintptr {
-+	if face == 0 {
-+		return 0
-+	}
-+	f5 := queryInterface(face, &iidIDWriteFontFace5)
-+	if f5 == 0 {
-+		return 0
-+	}
-+	defer release(f5)
-+	n := uint32(call(f5, face5GetFontAxisValueCount))
-+	if n == 0 {
-+		return 0
-+	}
-+	values := make([]axisValue, n)
-+	if failed(call(f5, face5GetFontAxisValues, uintptr(unsafe.Pointer(&values[0])), uintptr(n))) {
-+		return 0
-+	}
-+	var res uintptr
-+	if failed(call(f5, face5GetFontResource, uintptr(unsafe.Pointer(&res)))) {
-+		return 0
-+	}
-+	defer release(res)
-+	ranges := make([]axisRange, call(res, resourceGetFontAxisCount))
-+	if len(ranges) == 0 || failed(call(res, resourceGetFontAxisRanges, uintptr(unsafe.Pointer(&ranges[0])), uintptr(len(ranges)))) {
-+		return 0
-+	}
-+	w := float32(weight)
-+	r := slices.IndexFunc(ranges, func(r axisRange) bool { return r.tag == tagWght })
-+	v := slices.IndexFunc(values, func(v axisValue) bool { return v.tag == tagWght })
-+	if r < 0 || v < 0 || w < ranges[r].min || w > ranges[r].max || values[v].value == w {
-+		return 0
-+	}
-+	values[v].value = w
-+	var inst uintptr
-+	if failed(call(res, resourceCreateFontFace, call(face, faceGetSimulations), uintptr(unsafe.Pointer(&values[0])), uintptr(n), uintptr(unsafe.Pointer(&inst)))) {
-+		return 0
-+	}
-+	return inst
-+}
-+
- // matchFace returns the face of a family that best matches a weight and
- // style.
- func (e *dwrite) matchFace(coll uintptr, family string, weight int, italic bool) uintptr {
-@@ -1236,6 +1336,7 @@ func (e *dwrite) typeset(layout uintptr, style Style, spans []Span, text []rune)
- 		return uintptr(units[from]) | uintptr(units[to]-units[from])<<32
- 	}
- 	all := textRange(0, len(text))
-+	e.weightAxes(layout, style, spans, text, textRange)
- 	e.spacing(layout, style.LetterSpacing, false, all)
- 	e.typography(layout, style.Features, all)
- 	from := 0
-@@ -1288,6 +1389,80 @@ func (e *dwrite) typeset(layout uintptr, style Style, spans []Span, text []rune)
- 	setObjects(layout, spans, units)
- }
- 
-+// weightAxes gives the runes that a variable font draws at a weight none
-+// of its named instances has (dwFace.axis) that weight as the value of
-+// its weight axis, which DirectWrite instances the font at. Only those
-+// runes: the axis's value takes part in matching too, and families
-+// without the axis match a weight differently with it, the fallback's
-+// among them (Yu Gothic UI's 650 would draw its Semilight, 350, rather
-+// than its Bold).
-+func (e *dwrite) weightAxes(layout uintptr, style Style, spans []Span, text []rune, textRange func(from, to int) uintptr) {
-+	faceOf := func(list string, weight int, italic bool) dwFace {
-+		family, custom := e.family(list)
-+		return e.face(family, custom, weight, italic)
-+	}
-+	type segment struct {
-+		from, to, weight int
-+		face             dwFace
-+	}
-+	base := segment{weight: style.weight(), face: faceOf(style.Family, style.weight(), style.Italic)}
-+	var segments []segment
-+	add := func(sg segment) {
-+		if sg.face.axis && sg.to > sg.from {
-+			segments = append(segments, sg)
++	for _, path := range []string{filepath.Join(dir, ".notes.old-backup"), filepath.Join(folder, "notes.txt")} {
++		if err := os.WriteFile(path, []byte("keep"), 0o600); err != nil {
++			t.Fatal(err)
 +		}
 +	}
-+	from := 0
-+	for _, sp := range spans {
-+		to := max(from, min(sp.End, len(text)))
-+		sg := base
-+		if sp.Family != "" || sp.Weight > 0 || sp.Italic {
-+			list := cmp.Or(sp.Family, style.Family)
-+			if sp.Weight > 0 {
-+				sg.weight = min(sp.Weight, 999)
-+			}
-+			sg.face = faceOf(list, sg.weight, style.Italic || sp.Italic)
-+		}
-+		sg.from, sg.to = from, to
-+		add(sg)
-+		from = to
-+	}
-+	base.from, base.to = from, len(text)
-+	add(base)
-+	if len(segments) == 0 {
-+		return
-+	}
-+	l4 := queryInterface(layout, &iidIDWriteTextLayout4) // Windows 10 1803
-+	if l4 == 0 {
-+		return
-+	}
-+	defer release(l4)
-+	for _, sg := range segments {
-+		// The runes the face has a glyph for, which it draws.
-+		runes := make([]uint32, sg.to-sg.from)
-+		for i, r := range text[sg.from:sg.to] {
-+			runes[i] = uint32(r)
-+		}
-+		glyphs := make([]uint16, len(runes))
-+		if failed(call(sg.face.face, faceGetGlyphIndices, uintptr(unsafe.Pointer(&runes[0])), uintptr(len(runes)), uintptr(unsafe.Pointer(&glyphs[0])))) {
-+			continue
-+		}
-+		v := weightAxis(sg.weight)
-+		for i := 0; i < len(glyphs); {
-+			if glyphs[i] == 0 {
-+				i++
-+				continue
-+			}
-+			j := i + 1
-+			for j < len(glyphs) && glyphs[j] != 0 {
-+				j++
-+			}
-+			call(l4, layout4SetFontAxisValues, uintptr(unsafe.Pointer(&v)), 1, textRange(sg.from+i, sg.from+j))
-+			i = j
++	cleanUpdateLeftovers()
++	for _, path := range []string{filepath.Join(dir, ".notes.old-backup"), filepath.Join(folder, "notes.txt")} {
++		if data, err := os.ReadFile(path); err != nil || string(data) != "keep" {
++			t.Errorf("neighbour %s: got %q, %v", path, data, err)
 +		}
 +	}
 +}
-+
- // spacing adds letter spacing to a range of a text layout, or, set, makes
- // it that of the range, zero included.
- func (e *dwrite) spacing(layout uintptr, spacing float32, set bool, r uintptr) {
 diff --git a/vendor/github.com/egoist/mygo/internal/text/han_windows_test.go b/vendor/github.com/egoist/mygo/internal/text/han_windows_test.go
 new file mode 100644
 index 0000000..cdef6e8
@@ -3177,11 +2957,99 @@ index 0000000..39cf0a6
 +	t.Cleanup(cancel)
 +	return ctx
 +}
+diff --git a/vendor/github.com/egoist/mygo/ui/cloudmusic_transition_test.go b/vendor/github.com/egoist/mygo/ui/cloudmusic_transition_test.go
+new file mode 100644
+index 0000000..a6a3208
+--- /dev/null
++++ b/vendor/github.com/egoist/mygo/ui/cloudmusic_transition_test.go
+@@ -0,0 +1,52 @@
++package ui
++
++import (
++	"testing"
++	"time"
++)
++
++// A completed exit releases its temporary layers even if its former frame is still referenced.
++func TestExitTransitionDropsRetainedLayers(t *testing.T) {
++	show := true
++	tt := NewTester(func(c *Context) {
++		if !show {
++			return
++		}
++		Box(c.Key("page")).Transition(ElementTransition{Exit: &Motion{}, Duration: 100 * time.Millisecond}).
++			Background(RGB(255, 255, 255)).Children(func() {
++			for i := range 5 {
++				Row(c.Key(i)).Padding(6, 12).Radius(12).Opacity(0.5).Background(RGB(251, 235, 225)).Children(func() {
++					Text(c, "the quick brown fox jumps over the lazy dog")
++				})
++			}
++		})
++	}, 200, 150)
++	defer tt.rt.close()
++	show = false
++	tt.Frame()
++	tt.Advance(50 * time.Millisecond)
++	var layers []*node
++	var collect func(*node)
++	collect = func(n *node) {
++		if n.st.effectLayer != nil {
++			layers = append(layers, n)
++		}
++		for child := n.first; child != nil; child = child.next {
++			collect(child)
++		}
++	}
++	for _, r := range tt.rt.trans {
++		if r.ghost != nil {
++			collect(r.ghost)
++		}
++	}
++	if len(layers) == 0 {
++		t.Fatal("the exiting element painted no temporary layers")
++	}
++	tt.Advance(250 * time.Millisecond)
++	for _, n := range layers {
++		if n.st.effectLayer != nil {
++			t.Error("a completed exit still owns a temporary layer")
++		}
++	}
++}
+diff --git a/vendor/github.com/egoist/mygo/ui/cloudmusic_undo_test.go b/vendor/github.com/egoist/mygo/ui/cloudmusic_undo_test.go
+new file mode 100644
+index 0000000..fe63d13
+--- /dev/null
++++ b/vendor/github.com/egoist/mygo/ui/cloudmusic_undo_test.go
+@@ -0,0 +1,24 @@
++package ui
++
++import "testing"
++
++// Undo skips the empty history entry left by a cancelled IME composition.
++func TestUndoSkipsCancelledCompositionStep(t *testing.T) {
++	ed := &editor{}
++	ed.buf.set("你!")
++	ed.undo = []undoStep{
++		{changes: []change{{at: 1, inserted: "!"}}},
++		{changes: []change{{at: 2}}},
++	}
++	if !ed.canTakeBack(false) {
++		t.Fatal("undo disabled with an earlier edit")
++	}
++	ed.takeBack(false)
++	if ed.buf.s != "你" || ed.canTakeBack(false) {
++		t.Fatalf("after undo: text %q, undo enabled %v", ed.buf.s, ed.canTakeBack(false))
++	}
++	ed.takeBack(true)
++	if ed.buf.s != "你!" {
++		t.Fatalf("after redo: %q", ed.buf.s)
++	}
++}
 diff --git a/vendor/github.com/egoist/mygo/ui/headless.go b/vendor/github.com/egoist/mygo/ui/headless.go
-index 08f7802..7fe91a3 100644
+index 46c4195..303f330 100644
 --- a/vendor/github.com/egoist/mygo/ui/headless.go
 +++ b/vendor/github.com/egoist/mygo/ui/headless.go
-@@ -633,26 +633,33 @@ func (t *Tester) HasText(s string) bool {
+@@ -660,26 +660,33 @@ func (t *Tester) HasText(s string) bool {
  // targetCenter checks the named element before sending any input. Labels
  // include clipped boxes, and a visible box may be covered by another control.
  func (t *Tester) targetCenter(s string, button int) (float32, float32, error) {
@@ -3280,19 +3148,10 @@ index 0000000..bc6028d
 +	}
 +}
 diff --git a/vendor/github.com/egoist/mygo/ui/window.go b/vendor/github.com/egoist/mygo/ui/window.go
-index 61948a2..4211dac 100644
+index 4a0147b..2a9f8de 100644
 --- a/vendor/github.com/egoist/mygo/ui/window.go
 +++ b/vendor/github.com/egoist/mygo/ui/window.go
-@@ -382,7 +382,7 @@ func (h *windowHost) event(ev platform.SurfaceEvent) bool {
- // refresh after a frame drawn in memory (waiter): rather than wait on
- // the main thread, as for a drawable the display holds most of a refresh,
- // the frame draws once it can, built with the input that came meanwhile,
--// at the time it was asked for, so that what moves keeps its pace.
-+// at its refresh's time, or when drawing starts on an immediate surface.
- func (h *windowHost) waitDisplay(at time.Time) bool {
- 	w := h.waiter()
- 	p, paced := h.conn.Surface.(platform.PacedSurface)
-@@ -400,6 +400,11 @@ func (h *windowHost) waitDisplay(at time.Time) bool {
+@@ -424,6 +424,11 @@ func (h *windowHost) waitDisplay(at time.Time) bool {
  			}
  			h.waiting, h.waitingOn = false, nil
  			h.rt.frameAt = h.waitedAt
@@ -3368,7 +3227,7 @@ index 0000000..948036d
 +}
 diff --git a/vendor/github.com/mewkiz/pkg/UNLICENSE b/vendor/github.com/mewkiz/pkg/UNLICENSE
 new file mode 100644
-index 0000000..3ce22da
+index 0000000..cf1ab25
 --- /dev/null
 +++ b/vendor/github.com/mewkiz/pkg/UNLICENSE
 @@ -0,0 +1,24 @@
@@ -3397,297 +3256,14 @@ index 0000000..3ce22da
 +
 +For more information, please refer to <http://unlicense.org>
 diff --git a/vendor/modules.txt b/vendor/modules.txt
-index 3db4710..0fee566 100644
+index dfedbbe..3b50b17 100644
 --- a/vendor/modules.txt
 +++ b/vendor/modules.txt
-@@ -103,6 +103,7 @@ github.com/egoist/mygo/internal/vec
+@@ -100,6 +100,7 @@ github.com/egoist/mygo/internal/uivet
+ github.com/egoist/mygo/internal/unsupported
+ github.com/egoist/mygo/internal/update
+ github.com/egoist/mygo/internal/vec
++github.com/egoist/mygo/internal/wait
  github.com/egoist/mygo/internal/viewhost
  github.com/egoist/mygo/internal/watchdriver
  github.com/egoist/mygo/internal/web
-+github.com/egoist/mygo/internal/wait
- github.com/egoist/mygo/internal/webview2
- github.com/egoist/mygo/internal/windows
- github.com/egoist/mygo/locales/ja
-diff --git a/vendor/github.com/egoist/mygo/single_instance.go b/vendor/github.com/egoist/mygo/single_instance.go
-index 3d655b4..25a699a 100644
---- a/vendor/github.com/egoist/mygo/single_instance.go
-+++ b/vendor/github.com/egoist/mygo/single_instance.go
-@@ -5,6 +5,7 @@ package mygo
- import (
- 	"crypto/sha256"
- 	"encoding/hex"
-+	"encoding/json/jsontext"
- 	"encoding/json/v2"
- 	"io"
- 	"log"
-@@ -159,14 +160,34 @@ func forwardToFirstInstance(path string, msg []byte) bool {
- 	backend().App().AllowForeground()
- 	_ = conn.SetDeadline(time.Now().Add(2 * time.Second))
- 	_, _ = conn.Write(msg)
-+	// The end of the message, for an instance of an older MyGo, which
-+	// reads until it.
- 	if uc, ok := conn.(*net.UnixConn); ok {
- 		_ = uc.CloseWrite()
- 	}
--	_, _ = io.Copy(io.Discard, conn) // wait until it was read
-+	// Wait until it was read: the first instance answers a byte once it
-+	// has the message, and an older one closes the connection. Windows
-+	// sometimes never tells a reader of a Unix socket that the other end
-+	// was shut down or closed, so the answer is what ends the wait.
-+	var ack [1]byte
-+	_, _ = conn.Read(ack[:])
- 	conn.Close()
- 	return true
- }
- 
-+// readSecondInstance reads the message of a later instance from conn and
-+// answers it (see forwardToFirstInstance). It reads the one JSON value
-+// the message is, not until the end of the connection, which Windows may
-+// never report.
-+func readSecondInstance(conn net.Conn) (secondInstanceMessage, error) {
-+	var msg secondInstanceMessage
-+	if err := json.UnmarshalDecode(jsontext.NewDecoder(io.LimitReader(conn, 1<<20)), &msg); err != nil {
-+		return msg, err
-+	}
-+	_, _ = conn.Write([]byte{1})
-+	return msg, nil
-+}
-+
- // listenSecondInstances takes the command lines of later instances on the
- // socket. The lock is held, so a socket file there is a stale one, left
- // by an instance that crashed. singleInstance is locked.
-@@ -204,14 +225,10 @@ func acceptSecondInstances(ln net.Listener) {
- 		go func() {
- 			defer conn.Close()
- 			_ = conn.SetDeadline(time.Now().Add(2 * time.Second))
--			data, err := io.ReadAll(io.LimitReader(conn, 1<<20))
-+			msg, err := readSecondInstance(conn)
- 			if err != nil {
- 				return
- 			}
--			var msg secondInstanceMessage
--			if json.Unmarshal(data, &msg) != nil {
--				return
--			}
- 			postMain(func() {
- 				backend().App().WithActivationToken(msg.ActivationToken, func() {
- 					for _, fn := range singleInstance.handlers.snapshot() {
-diff --git a/vendor/github.com/egoist/mygo/ui/editor_history.go b/vendor/github.com/egoist/mygo/ui/editor_history.go
-index 80a4e19..3f5b0ca 100644
---- a/vendor/github.com/egoist/mygo/ui/editor_history.go
-+++ b/vendor/github.com/egoist/mygo/ui/editor_history.go
-@@ -41,6 +41,18 @@ func (s *undoStep) before(text string) string {
- 	return text
- }
- 
-+// unchanged reports whether the step neither removed nor inserted text.
-+// One that typed over a selection what it held is kept: undoing it
-+// selects that again.
-+func (s *undoStep) unchanged() bool {
-+	for _, c := range s.changes {
-+		if c.removed != "" || c.inserted != "" {
-+			return false
-+		}
-+	}
-+	return true
-+}
-+
- // setText gives the editor a text the app set. Undoing the last step takes
- // it back with the step, as when the app reformats what the user typed:
- // the step becomes one change, from the text before it, so that it keeps
-@@ -161,6 +173,21 @@ func (ed *editor) fit(start, end int, s string) string {
- 	return s[:UTF16ByteOffset(s, room)]
- }
- 
-+// canTakeBack reports whether undo, or redo with redo, has a step that
-+// changes the text, as takeBack takes back.
-+func (ed *editor) canTakeBack(redo bool) bool {
-+	steps := ed.undo
-+	if redo {
-+		steps = ed.redo
-+	}
-+	for i := len(steps) - 1; i >= 0; i-- {
-+		if !steps[i].unchanged() {
-+			return true
-+		}
-+	}
-+	return false
-+}
-+
- // takeBack undoes the last step of undo, or redoes the last undone with
- // redo.
- func (ed *editor) takeBack(redo bool) {
-@@ -168,6 +195,12 @@ func (ed *editor) takeBack(redo bool) {
- 	if redo {
- 		from, to = to, from
- 	}
-+	// A step that changes nothing, as a cancelled composition leaves, is
-+	// dropped: undo goes on to the edit before it.
-+	for n := len(*from); n > 0 && (*from)[n-1].unchanged(); n-- {
-+		(*from)[n-1] = undoStep{}
-+		*from = (*from)[:n-1]
-+	}
- 	n := len(*from)
- 	if n == 0 {
- 		return
-diff --git a/vendor/github.com/egoist/mygo/ui/menu.go b/vendor/github.com/egoist/mygo/ui/menu.go
-index 60c4192..3c8c2f2 100644
---- a/vendor/github.com/egoist/mygo/ui/menu.go
-+++ b/vendor/github.com/egoist/mygo/ui/menu.go
-@@ -986,9 +986,9 @@ func (rt *engine) editCommandOn(s *state, name string) bool {
- 	}
- 	switch name {
- 	case "undo":
--		return len(ed.undo) > 0
-+		return ed.canTakeBack(false)
- 	case "redo":
--		return len(ed.redo) > 0
-+		return ed.canTakeBack(true)
- 	case "cut", "copy":
- 		return selected
- 	case "paste", "pasteAndMatchStyle":
-diff --git a/vendor/github.com/egoist/mygo/updater.go b/vendor/github.com/egoist/mygo/updater.go
-index 791f152..383c498 100644
---- a/vendor/github.com/egoist/mygo/updater.go
-+++ b/vendor/github.com/egoist/mygo/updater.go
-@@ -665,15 +665,44 @@ func openBundle(args []string) bool {
- }
- 
- // cleanUpdateLeftovers removes what an update could not remove while the
--// previous version ran (Windows keeps running executables).
-+// previous version ran (Windows keeps running executables). Only a build
-+// with updates can own such entries — they are made by swapFiles during an
-+// update — so a build without updates touches nothing: matching names
-+// beside its executable belong to whoever made them. Even then only the
-+// names swapFiles gives are removed, and not those of this process, which
-+// may be updating.
- func cleanUpdateLeftovers() {
-+	if packageUpdateFeed == "" || packageUpdateKey == "" {
-+		return
-+	}
- 	if runtime.GOOS == "darwin" || startExe == "" {
- 		return
- 	}
- 	olds, _ := filepath.Glob(filepath.Join(filepath.Dir(startExe), ".*.old-*"))
- 	for _, p := range olds {
--		_ = os.RemoveAll(p)
-+		if isUpdateLeftover(filepath.Base(p), os.Getpid()) {
-+			_ = os.RemoveAll(p)
-+		}
-+	}
-+}
-+
-+// isUpdateLeftover reports whether name is one that swapFiles gives an
-+// entry it moves aside, .<name>.old-<pid>, of a process other than pid.
-+func isUpdateLeftover(name string, pid int) bool {
-+	i := strings.LastIndex(name, ".old-")
-+	if i < 2 || name[0] != '.' {
-+		return false
-+	}
-+	digits := name[i+len(".old-"):]
-+	if digits == "" || len(digits) > 10 {
-+		return false
-+	}
-+	for _, c := range digits {
-+		if c < '0' || c > '9' {
-+			return false
-+		}
- 	}
-+	return digits != strconv.Itoa(pid)
- }
- 
- // httpGet fetches a URL over HTTPS (or plain HTTP from the loopback
-diff --git a/vendor/github.com/egoist/mygo/cloudmusic_backports_test.go b/vendor/github.com/egoist/mygo/cloudmusic_backports_test.go
-new file mode 100644
-index 0000000..e0ba2b1
---- /dev/null
-+++ b/vendor/github.com/egoist/mygo/cloudmusic_backports_test.go
-@@ -0,0 +1,58 @@
-+package mygo
-+
-+import (
-+	"io"
-+	"net"
-+	"os"
-+	"path/filepath"
-+	"testing"
-+	"time"
-+)
-+
-+// A later instance's message is accepted even while it keeps its connection open.
-+func TestReadSecondInstanceWithoutEOF(t *testing.T) {
-+	first, next := net.Pipe()
-+	defer first.Close()
-+	defer next.Close()
-+	if err := next.SetDeadline(time.Now().Add(5 * time.Second)); err != nil {
-+		t.Fatal(err)
-+	}
-+	result := make(chan secondInstanceMessage, 1)
-+	go func() {
-+		msg, _ := readSecondInstance(first)
-+		result <- msg
-+	}()
-+	if _, err := io.WriteString(next, `{"workingDir":"/work"}`); err != nil {
-+		t.Fatal(err)
-+	}
-+	var ack [1]byte
-+	if _, err := io.ReadFull(next, ack[:]); err != nil {
-+		t.Fatalf("reading acknowledgement with connection open: %v", err)
-+	}
-+	if msg := <-result; ack[0] != 1 || msg.WorkingDir != "/work" {
-+		t.Fatalf("acknowledgement %v, message %+v", ack, msg)
-+	}
-+}
-+
-+// A portable build with no update configuration keeps neighbouring files.
-+func TestCleanUpdateLeftoversKeepsFilesWithUpdatesDisabled(t *testing.T) {
-+	dir := t.TempDir()
-+	feed, key, exe := packageUpdateFeed, packageUpdateKey, startExe
-+	t.Cleanup(func() { packageUpdateFeed, packageUpdateKey, startExe = feed, key, exe })
-+	packageUpdateFeed, packageUpdateKey, startExe = "", "", filepath.Join(dir, "app")
-+	folder := filepath.Join(dir, ".folder.old-1234")
-+	if err := os.Mkdir(folder, 0o700); err != nil {
-+		t.Fatal(err)
-+	}
-+	for _, path := range []string{filepath.Join(dir, ".notes.old-backup"), filepath.Join(folder, "notes.txt")} {
-+		if err := os.WriteFile(path, []byte("keep"), 0o600); err != nil {
-+			t.Fatal(err)
-+		}
-+	}
-+	cleanUpdateLeftovers()
-+	for _, path := range []string{filepath.Join(dir, ".notes.old-backup"), filepath.Join(folder, "notes.txt")} {
-+		if data, err := os.ReadFile(path); err != nil || string(data) != "keep" {
-+			t.Errorf("neighbour %s: got %q, %v", path, data, err)
-+		}
-+	}
-+}
-diff --git a/vendor/github.com/egoist/mygo/ui/cloudmusic_undo_test.go b/vendor/github.com/egoist/mygo/ui/cloudmusic_undo_test.go
-new file mode 100644
-index 0000000..fe63d13
---- /dev/null
-+++ b/vendor/github.com/egoist/mygo/ui/cloudmusic_undo_test.go
-@@ -0,0 +1,24 @@
-+package ui
-+
-+import "testing"
-+
-+// Undo skips the empty history entry left by a cancelled IME composition.
-+func TestUndoSkipsCancelledCompositionStep(t *testing.T) {
-+	ed := &editor{}
-+	ed.buf.set("你!")
-+	ed.undo = []undoStep{
-+		{changes: []change{{at: 1, inserted: "!"}}},
-+		{changes: []change{{at: 2}}},
-+	}
-+	if !ed.canTakeBack(false) {
-+		t.Fatal("undo disabled with an earlier edit")
-+	}
-+	ed.takeBack(false)
-+	if ed.buf.s != "你" || ed.canTakeBack(false) {
-+		t.Fatalf("after undo: text %q, undo enabled %v", ed.buf.s, ed.canTakeBack(false))
-+	}
-+	ed.takeBack(true)
-+	if ed.buf.s != "你!" {
-+		t.Fatalf("after redo: %q", ed.buf.s)
-+	}
-+}

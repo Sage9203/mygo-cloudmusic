@@ -5,7 +5,7 @@ The following components retain their own notices and licenses. This file does n
 
 ## MyGo / Ebitengine shader compiler
 
-MyGo is pinned to github.com/egoist/mygo v0.10.0, with the Windows variable font fix from upstream PR #2142 backported locally.
+MyGo is pinned to github.com/egoist/mygo v0.11.1, which includes the Windows variable font fix from upstream PR #2142. Local changes are recorded in patches/mygo-v0.11.1-local.patch.
 Its internal/shader package documents a fork of Ebitengine's Kage compiler and internal/shaderir at commit 16f18b0.
 Copyright 2020-2023 The Ebiten / Ebitengine Authors, as recorded in the upstream source headers.
 These packages and the shaderir backends retain their Apache License 2.0 source headers.

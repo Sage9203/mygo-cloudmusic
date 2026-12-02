@@ -235,20 +235,16 @@ func acceptSecondInstances(ln net.Listener) {
 			if err != nil {
 				return
 			}
-			deliverSecondInstance(msg)
+			App.WhenReady(func() {
+				backend().App().WithActivationToken(msg.ActivationToken, func() {
+					for _, fn := range singleInstance.handlers.snapshot() {
+						fn(msg.Args, msg.WorkingDir)
+					}
+					deliverArgs(msg.Args, msg.WorkingDir)
+				})
+			})
 		}()
 	}
-}
-
-func deliverSecondInstance(msg secondInstanceMessage) {
-	App.WhenReady(func() {
-		backend().App().WithActivationToken(msg.ActivationToken, func() {
-			for _, fn := range singleInstance.handlers.snapshot() {
-				fn(msg.Args, msg.WorkingDir)
-			}
-			deliverArgs(msg.Args, msg.WorkingDir)
-		})
-	})
 }
 
 // stopSecondInstances stops taking the command lines of later instances,

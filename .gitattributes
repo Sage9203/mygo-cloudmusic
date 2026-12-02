@@ -1,1 +1,2 @@
 vendor/** -text
+patches/*.patch text eol=lf

@@ -1,8 +1,8 @@
 [
   {
     "path": "third_party/NOTICE.md",
-    "sha256": "d733349dbcbd373120718d924efd70e5eea753a1feba149e1dbba9db81672f5c",
-    "bytes": 3170
+    "sha256": "0f168434b27731cfb5522d8c0d85166dc99f68bb51b77159a750896e3572ff0c",
+    "bytes": 3224
   },
   {
     "path": "third_party/go/LICENSE",

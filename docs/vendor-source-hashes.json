@@ -805,7 +805,7 @@
   },
   {
     "path": "github.com/egoist/mygo/.gitattributes",
-    "sha256": "d60f352d0db1404c70afb4bb8b2ca3fd1c610572aa40720e8a0b7baa7885418c"
+    "sha256": "7bde4bec079cfb2f2ad334ba29019db429284523dbdcbe3643976d8fc97a3e45"
   },
   {
     "path": "github.com/egoist/mygo/.gitignore",
@@ -817,11 +817,11 @@
   },
   {
     "path": "github.com/egoist/mygo/AGENTS.md",
-    "sha256": "9f79b41eeea407dd3f76c1e7a7331c7eeeb3bfbd38fee161bd27e4515de03317"
+    "sha256": "14c0f5b8ed550753c0c74050f708a17673ff5b06b51e6767cad2a104f05e855a"
   },
   {
     "path": "github.com/egoist/mygo/app.go",
-    "sha256": "41742a7e66d47b0a1f2cdbacaadeb6a90b4b6545a816f9c20259abb65e4c94a5"
+    "sha256": "28f9636476c40405402c73b534857c49157d82ff2b1903bfd9701b5802662981"
   },
   {
     "path": "github.com/egoist/mygo/appfile_other.go",
@@ -833,7 +833,7 @@
   },
   {
     "path": "github.com/egoist/mygo/appfile.go",
-    "sha256": "20f35ae8ed39e04d6221b21f1a5b6c592820a912f79af99f9b07ee1a762d6b01"
+    "sha256": "43ec3a56e421e2e8e83f026c5482e613a660ff44636b68dd98f3648002dc9ade"
   },
   {
     "path": "github.com/egoist/mygo/audio/audio_test.go",
@@ -908,6 +908,10 @@
     "sha256": "048bf345580936170a70a8ddcd95889f57bd66fec0ce732588828ff4571b058f"
   },
   {
+    "path": "github.com/egoist/mygo/audio/peaks.go",
+    "sha256": "052b16fb41208b723134f98b1f901ae4118c07f3c1b97740bdf38564ab6ff745"
+  },
+  {
     "path": "github.com/egoist/mygo/audio/position_test.go",
     "sha256": "1b7c510cbe38dcf1b3f69387ec461691f7744a995febd9e08ce28596c7a5ca32"
   },
@@ -933,7 +937,7 @@
   },
   {
     "path": "github.com/egoist/mygo/audio/wav.go",
-    "sha256": "a74f80f857ca1e0709d071121eebbe53f96c320bde44b5eb8a8b08040a266502"
+    "sha256": "22208884210d870df076aa3e7adf3fc3122baa44e8d81cc8344282ff7ab27c65"
   },
   {
     "path": "github.com/egoist/mygo/auth.go",
@@ -941,7 +945,7 @@
   },
   {
     "path": "github.com/egoist/mygo/backend_darwin.go",
-    "sha256": "41ff2fa656251fced8d3cb4bbcdfdbc1dab8eaf11531905d1fa6707e3785166a"
+    "sha256": "bbd916125b52b557a436862df395cdb6f64ca102866505e90935c4d573bb40a9"
   },
   {
     "path": "github.com/egoist/mygo/backend_js.go",
@@ -949,7 +953,7 @@
   },
   {
     "path": "github.com/egoist/mygo/backend_linux.go",
-    "sha256": "a0b502d84c4bf96acb5b75e87c2be55afe6e0af278936f3da1e7c373575572e2"
+    "sha256": "2bc8dfd5d881d44743fc6a9e70911e9d6e69a5e477d697a38293413a82aa4833"
   },
   {
     "path": "github.com/egoist/mygo/backend_mobile.go",
@@ -961,7 +965,11 @@
   },
   {
     "path": "github.com/egoist/mygo/backend_windows.go",
-    "sha256": "b1ebcb4dce62bab900c6ea27e265376d0d01b36620c48bf043c796ad209ee595"
+    "sha256": "7cfee6dac681baffc30aed2820f87b45a5c2031d589307ec9eb75577f79f9c0c"
+  },
+  {
+    "path": "github.com/egoist/mygo/badge_other.go",
+    "sha256": "81b704e8534c249985f2d4655d16919bb347eb51d3c88fd10adc46ada585ee99"
   },
   {
     "path": "github.com/egoist/mygo/bridge_js.go",
@@ -969,11 +977,11 @@
   },
   {
     "path": "github.com/egoist/mygo/bridge.go",
-    "sha256": "b79861eb6c18367fb34691d8c016f5c5007d024ddcaa3f2676b68172f3298c8d"
+    "sha256": "d541109939e92db661762f80e2eeb0be3797e79a6ff649ffbba1b36ac72fb04c"
   },
   {
     "path": "github.com/egoist/mygo/bun.lock",
-    "sha256": "7c857f6e93fbd023fb5e5b5daa0c9ec9d38b1cfe63ce301baf70fc01cd9f9d4d"
+    "sha256": "8f0c577e5c4af602f2c24753fac9bb916bd46b9633d359b2558f5a18fdb0c73f"
   },
   {
     "path": "github.com/egoist/mygo/channel_js.go",
@@ -996,20 +1004,20 @@
     "sha256": "40a52dbf9df8c8f50878dd4407bbff6f5e31a88ec6afe9d9081da8feff21f31e"
   },
   {
-    "path": "github.com/egoist/mygo/cloudmusic_ready_test.go",
-    "sha256": "562139cd785b96687bbb86530e2d8347d3364abcfa80e792fe9d0a187837a68a"
+    "path": "github.com/egoist/mygo/cmd/mygo/android_pagesize.go",
+    "sha256": "140dafb7eac400f646eaa5f7ea04e5f1a2a1abdc363feef3c5303d42e183abce"
   },
   {
     "path": "github.com/egoist/mygo/cmd/mygo/android.go",
-    "sha256": "201c869983d244773b8a96fbbebb9d7c1160f5ce00202e83ee4bfbfa9037a54d"
+    "sha256": "6e0fb728320b4c950bfd3c3a770b19d4f692553eba33d2e51f30acb8f94c2eca"
   },
   {
     "path": "github.com/egoist/mygo/cmd/mygo/build.go",
-    "sha256": "e0e5731875caf499f87bcbf54c3d611918d27c8a1fa49815959535aee751f9e4"
+    "sha256": "a5d1e6720d6b2d7cc9d8a96ca63359c5df1a41833044e24dfab0539976014f61"
   },
   {
     "path": "github.com/egoist/mygo/cmd/mygo/bundle.go",
-    "sha256": "e44f849833ca6ede666f498cbabe9d6c782f02de722d610731f599ee0ddcb508"
+    "sha256": "bbe36bd4f2eac0f30489c87e3d993aa86ab31c1553cef008602cc16763d02ea5"
   },
   {
     "path": "github.com/egoist/mygo/cmd/mygo/checksums.go",
@@ -1025,7 +1033,7 @@
   },
   {
     "path": "github.com/egoist/mygo/cmd/mygo/config.go",
-    "sha256": "75e4365bd4d357aba0e79a9014728bb2379976794c2013f3a2c87388da44454e"
+    "sha256": "08c41a147fb8aea0feb81dfe6432fcd62ee88054b224e22398a4f0c45a456dab"
   },
   {
     "path": "github.com/egoist/mygo/cmd/mygo/console.go",
@@ -1037,7 +1045,7 @@
   },
   {
     "path": "github.com/egoist/mygo/cmd/mygo/dev.go",
-    "sha256": "766962ef4ee817bf325b69a8e787e13d7b688cf100e04cefbbeec04efa769424"
+    "sha256": "62a8e37e5c9448dac4b7edc1e5239db553838a08ea3bf01a106900f761f11532"
   },
   {
     "path": "github.com/egoist/mygo/cmd/mygo/devices.go",
@@ -1045,11 +1053,11 @@
   },
   {
     "path": "github.com/egoist/mygo/cmd/mygo/devsign.go",
-    "sha256": "85a6a902644dd0e8572dfb9548cf8233d368f36aab7065239c8df24b281b505d"
+    "sha256": "1be791e0faeaf07614455acf134bbce10c0dc1a50f508845cb0accc54ce3d499"
   },
   {
     "path": "github.com/egoist/mygo/cmd/mygo/dmg.go",
-    "sha256": "8633fef1a3d860705266a39db1731abb6a210d54708b6104d09719f30b525fd6"
+    "sha256": "a05fd57316761714435501b8de68c5367abcd41726ae4b4925c3c227039b779c"
   },
   {
     "path": "github.com/egoist/mygo/cmd/mygo/doctor_mobile.go",
@@ -1073,7 +1081,7 @@
   },
   {
     "path": "github.com/egoist/mygo/cmd/mygo/i18n.go",
-    "sha256": "a6c97a8560d4af86f19044494993f49007cf86d1416fccf9aabf3638f0aaa9de"
+    "sha256": "2d5ced88f45fc02aa17036cb64760442667d00a4ae5ceb066e83cf991db54479"
   },
   {
     "path": "github.com/egoist/mygo/cmd/mygo/icon.go",
@@ -1092,12 +1100,16 @@
     "sha256": "8ac748c7eafef90a5bd40ef33ece9e66dd2d86c28bff95d74a6654338929bfe1"
   },
   {
+    "path": "github.com/egoist/mygo/cmd/mygo/ios_extensions.go",
+    "sha256": "c80bd1ea13bead45b11cc085278231c2a368e2ea41d7aa36d65f6cdd8748c3d5"
+  },
+  {
     "path": "github.com/egoist/mygo/cmd/mygo/ios_sign.go",
-    "sha256": "079955bbd715494fd1878faf040089e19d477a313dbf1a8a462b35dc74dfe94b"
+    "sha256": "566b21efd59cfd4daaeba19cc9d9c8252fb9427c7af4ea6eab4d0660f54f2513"
   },
   {
     "path": "github.com/egoist/mygo/cmd/mygo/ios.go",
-    "sha256": "390a1c0b9781d3c4635d0505c89ea41f81ea47aa72841105aa10f90a3f014fe0"
+    "sha256": "c2c2964f8163fb5f7b7388089e9e092cc0452049751ae06800dc3961689eab4a"
   },
   {
     "path": "github.com/egoist/mygo/cmd/mygo/languages.go",
@@ -1108,8 +1120,12 @@
     "sha256": "d93af7de0067f2e9f37597a7718bff951acdcff4462bddcdcf3684c03d2d305b"
   },
   {
+    "path": "github.com/egoist/mygo/cmd/mygo/macos_extensions.go",
+    "sha256": "8c9d8a590136a3932066c2a2970d6682277078d145281ef9c3a82756bc3893d8"
+  },
+  {
     "path": "github.com/egoist/mygo/cmd/mygo/main.go",
-    "sha256": "b77f4089d66cfdca37ee775ba1862f7f1217cd8d2ff04638961ddde248753508"
+    "sha256": "3d58bf0d4a95a88a8eef914668b278822238b4f4f32e3291ed818b51b9a029da"
   },
   {
     "path": "github.com/egoist/mygo/cmd/mygo/migrate_ui.go",
@@ -1117,11 +1133,11 @@
   },
   {
     "path": "github.com/egoist/mygo/cmd/mygo/mobile_dev.go",
-    "sha256": "070dd8f7d687a8c68ca1c8506b0f5730f8f0aca29cee3ccc6a08a9d036d9418e"
+    "sha256": "39a712638c8e56577ad0d5fb2536879638149faaaa18f8dd893f7e7b2ded5f76"
   },
   {
     "path": "github.com/egoist/mygo/cmd/mygo/mobile_modules.go",
-    "sha256": "39a02938f6e8c66bc80871e621c7c8bf6871e06c080d509b14265c2e9afe54b5"
+    "sha256": "6953c0977f17dc074ef991ddbad132f41b80f802b965febbdfefca2dba470169"
   },
   {
     "path": "github.com/egoist/mygo/cmd/mygo/mobile_plugins.go",
@@ -1133,7 +1149,7 @@
   },
   {
     "path": "github.com/egoist/mygo/cmd/mygo/native_lib.go",
-    "sha256": "aecc403b837acbc95ce0b860a5165a70ebdf4dc2fc69f34b257b2bf701a9d220"
+    "sha256": "686bd82659bb28df895b2af15bc4767fb8e9a1079c6d333685fd96da39fbfe07"
   },
   {
     "path": "github.com/egoist/mygo/cmd/mygo/native_module.go",
@@ -1157,11 +1173,11 @@
   },
   {
     "path": "github.com/egoist/mygo/cmd/mygo/natives.go",
-    "sha256": "f4bf68e2c2ea1a15f69fad27e3604ab009386b23c0352bced81435779985374f"
+    "sha256": "2929b50b9d61a57ef2e6d8a637036e02811a82dd89d5eb376768e13580a9819d"
   },
   {
     "path": "github.com/egoist/mygo/cmd/mygo/nsis.go",
-    "sha256": "1a666c780024f42d80b5659e251e519aa21a7727bfdff809c019add37b4b1adb"
+    "sha256": "6bb70b993168cc7b8bdeabbb178a9aef0ef053dcda589f36045920eb5d669a87"
   },
   {
     "path": "github.com/egoist/mygo/cmd/mygo/opendir_unix.go",
@@ -1189,7 +1205,7 @@
   },
   {
     "path": "github.com/egoist/mygo/cmd/mygo/proc.go",
-    "sha256": "2847ee05d4d14ebd37bef3b1fe7a26464ab7b1ce1822bfa5c2f7d53cd26e070d"
+    "sha256": "bbf228be6de07b4e359f8f4fd752d58d6fe86b89d2ce02676a008b2bbc63472e"
   },
   {
     "path": "github.com/egoist/mygo/cmd/mygo/publish.go",
@@ -1205,7 +1221,7 @@
   },
   {
     "path": "github.com/egoist/mygo/cmd/mygo/resources.go",
-    "sha256": "bf43dd41389ae631cbeb085d33769cd7e7b5cf7d33b2f2f075cf52dadbe55726"
+    "sha256": "46967ecdeb48c0934f280994b72bb8b076f83497f7dde3f5f52d86232286d4c1"
   },
   {
     "path": "github.com/egoist/mygo/cmd/mygo/rpm.go",
@@ -1214,6 +1230,14 @@
   {
     "path": "github.com/egoist/mygo/cmd/mygo/s3.go",
     "sha256": "e38d25194b97b9c834334494c05b16c3805d4d911525978f084ef1102f6aa998"
+  },
+  {
+    "path": "github.com/egoist/mygo/cmd/mygo/simulator_arch_darwin.go",
+    "sha256": "182f8ebe0b9224b9334a283da0bdd7112ffc4a03b80f7b21a9eb5cc41c3f9eea"
+  },
+  {
+    "path": "github.com/egoist/mygo/cmd/mygo/simulator_arch_other.go",
+    "sha256": "2f81260f729e6102523408a2f272809a5f7d3848dea40e41a4c9a5d933065904"
   },
   {
     "path": "github.com/egoist/mygo/cmd/mygo/skills.go",
@@ -1225,7 +1249,7 @@
   },
   {
     "path": "github.com/egoist/mygo/cmd/mygo/store.go",
-    "sha256": "4c9db8fb1a03af9c6de70978536ee4ebc321f610fb3341f2d5b6fd3f73d7e1cc"
+    "sha256": "0c011ad234d4a71c3677ca6a9fecbc0cba2043a4ec54285458834e822dedd6aa"
   },
   {
     "path": "github.com/egoist/mygo/cmd/mygo/strings.go",
@@ -1257,11 +1281,11 @@
   },
   {
     "path": "github.com/egoist/mygo/cmd/mygo/template/shared/.agents/skills/mygo-native-modules/agents/openai.yaml",
-    "sha256": "0aa0ed5b39e959ea193e8c57765cf1a296bfae3dcbcd9241c106aae733a72f86"
+    "sha256": "aaa5fefa82867a5013bb2ff6da4c4bc3a87e7a4221d33a929ff3ad48db2338de"
   },
   {
     "path": "github.com/egoist/mygo/cmd/mygo/template/shared/.agents/skills/mygo-native-modules/SKILL.md",
-    "sha256": "0e644e3150690a4752c7748143727d244f741a9ba5a4bf6c03b7d98b60551ce1"
+    "sha256": "c9f450c8ccc168f824a18c94e72ded87facf20946c1d289aa8973661238e3553"
   },
   {
     "path": "github.com/egoist/mygo/cmd/mygo/template/web/gitignore.tmpl",
@@ -1313,7 +1337,7 @@
   },
   {
     "path": "github.com/egoist/mygo/cmd/mygo/updates.go",
-    "sha256": "3d4c29c6a9aa02ce73a55e02023ff57a99640e5a2f51370c1632e150fb823934"
+    "sha256": "5c1993314a75d4e54c15dd5aa641cbb9c08abddd619fcf045ab133cb034e8ccc"
   },
   {
     "path": "github.com/egoist/mygo/cmd/mygo/vet_ui.go",
@@ -1325,7 +1349,7 @@
   },
   {
     "path": "github.com/egoist/mygo/cmd/mygo/web.go",
-    "sha256": "404bb2321f7d08e9080b27f48421958093438413f95b4b2caf5a332174b91eaa"
+    "sha256": "96400837d3fba1a7132078cc6918578bb8d05098fd5211cc71fedf252579aa27"
   },
   {
     "path": "github.com/egoist/mygo/cmd/mygo/winres.go",
@@ -1333,7 +1357,7 @@
   },
   {
     "path": "github.com/egoist/mygo/cmd/mygo/winsign.go",
-    "sha256": "c1febc9227a9f2969965a58b03b124069653fa0a5623a76b6f61e793dc3101ad"
+    "sha256": "b71f734c30e6d028b191ce5d010e11c313a91bcc3f781ebf92710286cefb16b0"
   },
   {
     "path": "github.com/egoist/mygo/color.go",
@@ -1349,7 +1373,7 @@
   },
   {
     "path": "github.com/egoist/mygo/content.go",
-    "sha256": "07b5bd56740be514510686b95036eaa64cc8c9e99d1e1d7f343993bae916f0be"
+    "sha256": "6d1bb5ba902090f4f2ea8ba0d738d40c0a941d1530ed4504692bebf9383c0b4d"
   },
   {
     "path": "github.com/egoist/mygo/context_menu_other.go",
@@ -1364,8 +1388,24 @@
     "sha256": "5514a55334bb5c54600f7da1e5062a912d7be8a62fc5c425de945512057f5922"
   },
   {
+    "path": "github.com/egoist/mygo/corners_other.go",
+    "sha256": "38584f6722e8bb430a06a232a9951e8e37851a2b093fc7c12875641a6a81ff4b"
+  },
+  {
+    "path": "github.com/egoist/mygo/corners_square.go",
+    "sha256": "56e42a1119636d569db9ddaed88953926347ad0216ebb54b8532f24abff10b26"
+  },
+  {
+    "path": "github.com/egoist/mygo/crash_js.go",
+    "sha256": "b0b2fa4114cd1b7a8dc092e4932a0f533994efef1d1f8e2223a6a71efe6dcc94"
+  },
+  {
+    "path": "github.com/egoist/mygo/crash.go",
+    "sha256": "8bdae98603d8dacb938003f1ecd683ea9e3bd462502c1e002fe4a6fe56ff8a19"
+  },
+  {
     "path": "github.com/egoist/mygo/deeplink.go",
-    "sha256": "03bc1b09b6226c939c129ffa4872f4a2afc5bbd7a34c4993b42252193892a9c4"
+    "sha256": "bd33976c31b3ca0020eaf013e7165ed40fcf74a5d0f45c27d6509aa2e1a36c80"
   },
   {
     "path": "github.com/egoist/mygo/dev.go",
@@ -1377,7 +1417,7 @@
   },
   {
     "path": "github.com/egoist/mygo/dialog.go",
-    "sha256": "99854161bfc1db09ac566b9d5cc71d6b6989bde6bcd7330b98a53faecf69c651"
+    "sha256": "42bb405abc800ec83918737d058a9b230a674c136d119acbd1e7fb60008fa173"
   },
   {
     "path": "github.com/egoist/mygo/dmabuf_other.go",
@@ -1385,11 +1425,11 @@
   },
   {
     "path": "github.com/egoist/mygo/document_file.go",
-    "sha256": "1b52987d367b617fb95aaafbea136bc1e427acb5b0205a539dca45c3ac010683"
+    "sha256": "219ab0cf176fe0b661beaaf4b2fcafcc07be21252751fee5fed4affdab28e8bc"
   },
   {
     "path": "github.com/egoist/mygo/document_flow.go",
-    "sha256": "ef226f9768f009b80ff0a35724bbdcafc94d68afc4d95dfc95826d30fc2bc95b"
+    "sha256": "04371f0fe445c2f53614b2e1a8b77d5a9d81c0ab9d262882cb9d7a68141851f8"
   },
   {
     "path": "github.com/egoist/mygo/document_menu.go",
@@ -1401,7 +1441,7 @@
   },
   {
     "path": "github.com/egoist/mygo/document_recovery.go",
-    "sha256": "985b8dc2b16f84b414be011b5fa8c410fab1460aa5dd1da1f21cb12268aa0569"
+    "sha256": "be9d8debd301989e64233b762ffb2c66bcaf93ffb94b0df42b12913a0ce236ea"
   },
   {
     "path": "github.com/egoist/mygo/document_service.go",
@@ -1413,7 +1453,7 @@
   },
   {
     "path": "github.com/egoist/mygo/document_watch.go",
-    "sha256": "f734f4bf88fe283b8d0c4d938d44a2b2bda4090113c77f568a5aa9c8c4530315"
+    "sha256": "88af7c96181174924b0e28b318454bc066f69f0dd7e3e2899ba0f5db5cfaaf21"
   },
   {
     "path": "github.com/egoist/mygo/document_windows.go",
@@ -1421,11 +1461,15 @@
   },
   {
     "path": "github.com/egoist/mygo/document.go",
-    "sha256": "124d6c52cc03070d5f0919b4d491bc1a4d97cddc9238c99b19ee656e7370b538"
+    "sha256": "064e2e39fb94f67fa2ffd0a9f7a6bca3c08c44718b0227dac31f1b35ddb9c735"
+  },
+  {
+    "path": "github.com/egoist/mygo/download_controls_other.go",
+    "sha256": "9f7d2920117f88927426a534508322ff3891f8aed5ad7141e223a67e39187939"
   },
   {
     "path": "github.com/egoist/mygo/downloads.go",
-    "sha256": "1c35163456b49c108a69ce5380f27215c37e89cd2db2d7f67f0e5bc0d05732bb"
+    "sha256": "c0a92ad356d18a487c0625aff9c92d53df9334c0b310705f8f496a4435912761"
   },
   {
     "path": "github.com/egoist/mygo/drag.go",
@@ -1445,7 +1489,7 @@
   },
   {
     "path": "github.com/egoist/mygo/flyout.go",
-    "sha256": "fdb3e38c958dc5e86e94c12e7d06150e3a261769dba9a06d6d9062f17867e1a4"
+    "sha256": "908391853c0b93243c92dbbff6e31306ca23b9e208c6b15becc18886b013c293"
   },
   {
     "path": "github.com/egoist/mygo/frontend.go",
@@ -1457,7 +1501,7 @@
   },
   {
     "path": "github.com/egoist/mygo/i18n/cldr.go",
-    "sha256": "7c9dd7f38d50066f7fd8ae9dcdc1a45865831f3b0f164d46b74b1b46b1168637"
+    "sha256": "2ad1af723ffa96dcbf0b4aaa5ffbd8721c5cd09b4d34a12255208d2a0599c42c"
   },
   {
     "path": "github.com/egoist/mygo/i18n/compact.go",
@@ -1469,15 +1513,15 @@
   },
   {
     "path": "github.com/egoist/mygo/i18n/date.go",
-    "sha256": "4823f619664f281c4f8988f72285d7b8dc53316282474a9ea53949f35921d7fa"
+    "sha256": "0ac034d8a67fa9267a9f69a2893c056bf7eb229b46dc366476e067350fc5931a"
   },
   {
     "path": "github.com/egoist/mygo/i18n/dtpg.go",
-    "sha256": "f5a3a19392d0aa69af41576b1784d52e35fc561fbc6ec1fb828cc6efdf51a4ea"
+    "sha256": "b41045943a5a33aed8d690113b6e8a7d0c5443dc8539829fcd6812d8ed32beda"
   },
   {
     "path": "github.com/egoist/mygo/i18n/format_tables.go",
-    "sha256": "dd618957e10f09b2e455a02819ef3938fa330f8f624743f665983dc3102c9ad7"
+    "sha256": "e37a04542073535edbd19622c0a48ef71d6b9ac24226e61035909bf865378b54"
   },
   {
     "path": "github.com/egoist/mygo/i18n/format.go",
@@ -1537,7 +1581,7 @@
   },
   {
     "path": "github.com/egoist/mygo/internal/accelerator/accelerator.go",
-    "sha256": "83672e838b11ea02c9326e4cd35885275dc6c3d57cf65278eabf49273a6f1bf1"
+    "sha256": "846ea4dc763d9044ee9597a5c578fc129f64ec31c6c2697657308e0bdb95905c"
   },
   {
     "path": "github.com/egoist/mygo/internal/accelerator/keysym.go",
@@ -1549,7 +1593,7 @@
   },
   {
     "path": "github.com/egoist/mygo/internal/bridge/bridge.js",
-    "sha256": "de3a77ae9766a6534911eb2ba10e21aa29f4ff61284560416819c0c435284c34"
+    "sha256": "586933bdb2fe39fd69b9d46d96a4a72de62e0194188008c536c4e2f7f422735c"
   },
   {
     "path": "github.com/egoist/mygo/internal/contentrules/contentrules.go",
@@ -1565,11 +1609,11 @@
   },
   {
     "path": "github.com/egoist/mygo/internal/darwin/access.go",
-    "sha256": "d3bfa7ad9b77736f18483e969d179eb91257a0077f2703a3cb633ca20976bbed"
+    "sha256": "85f86e8c99e210c8ba90b8b95c58ab2a97695a793f1f601170f1737e42963673"
   },
   {
     "path": "github.com/egoist/mygo/internal/darwin/app.go",
-    "sha256": "413dbd6295f43910ce707022426f34f6fbc13e092d0140ea69162a10f5b0ab49"
+    "sha256": "7841ae388b30554cc5ab3e58b3e83d5e9822df643e0d7fa59043d689fafc0f34"
   },
   {
     "path": "github.com/egoist/mygo/internal/darwin/apps.go",
@@ -1585,7 +1629,7 @@
   },
   {
     "path": "github.com/egoist/mygo/internal/darwin/child_window.go",
-    "sha256": "afe6732a5fcfd8be417c377aef55fd809f0dd6ac15e912a49e0f8ff6b9b4992f"
+    "sha256": "a28c5190b41b208f9b6102d70fe46fd1bf832015931ecbedbcfa12b7bf975f30"
   },
   {
     "path": "github.com/egoist/mygo/internal/darwin/clipboard_watch.go",
@@ -1606,6 +1650,10 @@
   {
     "path": "github.com/egoist/mygo/internal/darwin/cookies.go",
     "sha256": "ac52a68132774c8e1bfe468ea3ac8cc556cfb7db69ed5b0ba55948eec56b696d"
+  },
+  {
+    "path": "github.com/egoist/mygo/internal/darwin/corners.go",
+    "sha256": "4dd05d3f3178894e3d94433bcd7c308c9603545cb4edeb1662d9b1650ada79b7"
   },
   {
     "path": "github.com/egoist/mygo/internal/darwin/deeplink.go",
@@ -1641,11 +1689,11 @@
   },
   {
     "path": "github.com/egoist/mygo/internal/darwin/login.go",
-    "sha256": "5eea2ff771a335ef38363c88349d0446de13f5aecb523c9e8e0c2c49553cbfcd"
+    "sha256": "2c0c8c7addd83b72e24015014e6fd992448498b7be7d0e5e1ba744ad03e82b38"
   },
   {
     "path": "github.com/egoist/mygo/internal/darwin/menu.go",
-    "sha256": "b50211ee22d97fef1261b4aedfb88fd9b404b0beac01952b93c5b423826256eb"
+    "sha256": "c85a892f682a841a53b9394459373c17ab7b6396a90291ca474556e0a81eb47f"
   },
   {
     "path": "github.com/egoist/mygo/internal/darwin/network.go",
@@ -1669,11 +1717,11 @@
   },
   {
     "path": "github.com/egoist/mygo/internal/darwin/objc.go",
-    "sha256": "5e3d31fd9d7bac361ffc8ec1d3d45607f07a93013b0ee465459175ef7f742560"
+    "sha256": "6a12eefcd7061b96af784967112be7dcca4f1cb1b334a949302aca788ff52cb2"
   },
   {
     "path": "github.com/egoist/mygo/internal/darwin/popover.go",
-    "sha256": "e021a0c4a523840c3cd03a03feed31cf749ce5453a372e352cd36998fb8c25ff"
+    "sha256": "da3e462f664f79fd1410e314bf1ff11850bff7a2217fcee4a6b2255dde9598fd"
   },
   {
     "path": "github.com/egoist/mygo/internal/darwin/power.go",
@@ -1685,7 +1733,7 @@
   },
   {
     "path": "github.com/egoist/mygo/internal/darwin/scheme.go",
-    "sha256": "71399b76218c38d884d223417898fa6473cf65d91401d9837760c37a09e9edca"
+    "sha256": "dfa829c4b68fbd94aa433fef8c6fffa658ee8f050126c1922caf6b57322b663e"
   },
   {
     "path": "github.com/egoist/mygo/internal/darwin/secrets.go",
@@ -1697,15 +1745,19 @@
   },
   {
     "path": "github.com/egoist/mygo/internal/darwin/surface_drag.go",
-    "sha256": "d57b00256ab78b02de673fa8de4aaf79f226789fa8f363ba69299b2757679ba1"
+    "sha256": "ec30f79b57228827f23e98defd2078649e6a57a6ee1f72dce76ba55f50650229"
   },
   {
     "path": "github.com/egoist/mygo/internal/darwin/surface_input.go",
-    "sha256": "c288665527bc2b125faf4306dc69a686f64b184b10b61035ac4505a927b3643c"
+    "sha256": "7ccf3ba6a017a32fa53ce6549d650caa78d7eab9462fd72afd86cc86ed891641"
   },
   {
     "path": "github.com/egoist/mygo/internal/darwin/surface.go",
-    "sha256": "b5ff32e985acfafa725a2298860971f23a37816bd288839a288e130b5e81647d"
+    "sha256": "81d8a00589d008b0c3710430bd7e2a1c9958fb2ebd612b9dc940c582d04ac11d"
+  },
+  {
+    "path": "github.com/egoist/mygo/internal/darwin/swipe.go",
+    "sha256": "e42989421826a7f67a96652f4df3f64bbee5cef1b214827baf5f3fdf3883556f"
   },
   {
     "path": "github.com/egoist/mygo/internal/darwin/system.go",
@@ -1713,7 +1765,7 @@
   },
   {
     "path": "github.com/egoist/mygo/internal/darwin/testhooks.go",
-    "sha256": "759e19f1cf2f72d1a71f37a31b9eea42af11deee95a3a8076988f3c545c6f08e"
+    "sha256": "fa9adf3b2d27dc3f7c639d9b83ded7ec008edda96f92a434ec572ce4dd0eff33"
   },
   {
     "path": "github.com/egoist/mygo/internal/darwin/watch.go",
@@ -1721,7 +1773,7 @@
   },
   {
     "path": "github.com/egoist/mygo/internal/darwin/webview.go",
-    "sha256": "94a884efbb0878081ac2b1e7a9f37791557dfb6b4adc933d2ae839894c0020bc"
+    "sha256": "186f121b950352e5e37aee36c2e33d2a07d2ed1cae6e2bfe1109062db24cb477"
   },
   {
     "path": "github.com/egoist/mygo/internal/darwin/window_drag.go",
@@ -1729,11 +1781,11 @@
   },
   {
     "path": "github.com/egoist/mygo/internal/darwin/window.go",
-    "sha256": "c676adcf011df7e9f53431a10779ad64950c709fb8f19deeefc0e5dce1399a1e"
+    "sha256": "4ba12ea89624d5536f8827ea59606b1dd8ab1c07c92dc106b4cddc8cdf02053d"
   },
   {
     "path": "github.com/egoist/mygo/internal/download/download.go",
-    "sha256": "9d27657e8e584f08b8a693770b6ef35ed30e106cb728613deef37cf852ee26b5"
+    "sha256": "887cd05a799fb63b59e440fc9c93e5df78f17641049ea2218abc8460e71b539e"
   },
   {
     "path": "github.com/egoist/mygo/internal/download/lock_other.go",
@@ -1769,11 +1821,15 @@
   },
   {
     "path": "github.com/egoist/mygo/internal/gpu/d3d11/d3d11.go",
-    "sha256": "0bdd9f3088c5944a4db9476005bf8cec9e83e5aacf691781b539ace73b37e4f3"
+    "sha256": "7e18fcb883bb3c747201b03001d5b8451f426d659578340273940caa876ac87a"
   },
   {
     "path": "github.com/egoist/mygo/internal/gpu/d3d11/device/device.go",
     "sha256": "408c0e8e9d6f2e147b1fa78c4e137f05889854b021b386fe6a2499888224400a"
+  },
+  {
+    "path": "github.com/egoist/mygo/internal/gpu/d3d11/device/shared.go",
+    "sha256": "aaeee265556a5aad111291fe04636fbf0d00281d5274aeed47f7c86b0ff3752a"
   },
   {
     "path": "github.com/egoist/mygo/internal/gpu/d3d11/effect.hlsl",
@@ -1789,7 +1845,7 @@
   },
   {
     "path": "github.com/egoist/mygo/internal/gpu/d3d11/offscreen.go",
-    "sha256": "708d1a7d86b8478a54f5f16bf9cf5642ab31b7cfd80c6123e0c7ca80922cc2b5"
+    "sha256": "a5c1e8dd731adc67ce90af6daf13216447f02f11effaf0b038306d7b7bd1bec3"
   },
   {
     "path": "github.com/egoist/mygo/internal/gpu/d3d11/shader.go",
@@ -1805,7 +1861,7 @@
   },
   {
     "path": "github.com/egoist/mygo/internal/gpu/d3d11/shared.go",
-    "sha256": "dda2359c2e4a6e2d0d610be632ec5f33219fa156cc683e1578ae877eb993c134"
+    "sha256": "e82ef0bb86a8e17c9561f866996673cb45553153c6e6874cfe6dc54dc98e3789"
   },
   {
     "path": "github.com/egoist/mygo/internal/gpu/d3d11/uncapped.go",
@@ -1825,11 +1881,11 @@
   },
   {
     "path": "github.com/egoist/mygo/internal/gpu/gl/egl_android.go",
-    "sha256": "e6c313d9c0d9eafcc5210e2c3d859b1fba22d3af55fc924ae784189245bd18bd"
+    "sha256": "a3b5e8237969a4b09b46207220983d282d86a1a7df1f1a16fb6fb691fed2117d"
   },
   {
     "path": "github.com/egoist/mygo/internal/gpu/gl/gl.go",
-    "sha256": "64ec2cca416760456dfc06371e5fc76274ff8cce4cd5b2dadc10aa6c29afb358"
+    "sha256": "5b18f4b08102351ef69ba877b1ef6fb565ac3dad7b2844e570a66a283451ceb8"
   },
   {
     "path": "github.com/egoist/mygo/internal/gpu/gl/load_android.go",
@@ -1845,7 +1901,7 @@
   },
   {
     "path": "github.com/egoist/mygo/internal/gpu/gl/offscreen.go",
-    "sha256": "41aece2e88ae858a582d689bc7bf4946bf36e7d8f92dbd474153080159facb9b"
+    "sha256": "8ec5bbdc6cedc20f65cc0fda51e18763b704b33c83e9304f35661952f89c9225"
   },
   {
     "path": "github.com/egoist/mygo/internal/gpu/gl/present.go",
@@ -1881,7 +1937,7 @@
   },
   {
     "path": "github.com/egoist/mygo/internal/gpu/metal/metal.go",
-    "sha256": "e610742bf2012dc6f9e58cff2fb172582ccd65c897ddc893d88c6c52439ff7e3"
+    "sha256": "a470514bb932dedc3eb2bb6c5945a62d2dbdeba2f1c9222f7997b621fd8e20ff"
   },
   {
     "path": "github.com/egoist/mygo/internal/gpu/metal/offscreen.go",
@@ -1897,7 +1953,7 @@
   },
   {
     "path": "github.com/egoist/mygo/internal/gpu/metal/present.go",
-    "sha256": "4a6b5feb8dcb7f84a3653587b823b08c72421922bfeb27f69b497b4e362fd7dd"
+    "sha256": "bc361e2f54ee38c144c94d018c9b083e6a59daee9aa223f08b07bba23fa29772"
   },
   {
     "path": "github.com/egoist/mygo/internal/gpu/metal/shader.metal",
@@ -1957,11 +2013,11 @@
   },
   {
     "path": "github.com/egoist/mygo/internal/inotify/inotify.go",
-    "sha256": "e95888f6b081db16ef56d23f56f9cb7d5d606da4afd2f73a7bf74e693aed1654"
+    "sha256": "0c7af92106bbcf6b446fa63b96df7464684833d1b081d130acca0d463a54c6c6"
   },
   {
     "path": "github.com/egoist/mygo/internal/keepstate/keepstate.go",
-    "sha256": "4438c013b3a68e1d26e3b3b1961d49aff78ac0ea4e300685239001d5dc69671b"
+    "sha256": "e5ea12617859b3a8828be29634dfbad6a2f87b172aa0fbf8b56a0d113a02cef0"
   },
   {
     "path": "github.com/egoist/mygo/internal/kqueue/kqueue.go",
@@ -1969,11 +2025,11 @@
   },
   {
     "path": "github.com/egoist/mygo/internal/l10n/catalog_gen.go",
-    "sha256": "b1cac224060fbe30585745eaf8f747003e4bcec69a2f436251e083add0a1c14d"
+    "sha256": "eead9d0a24e288cb19ebccc758b85f3145433d3814b63af160dd6814628d47ee"
   },
   {
     "path": "github.com/egoist/mygo/internal/l10n/en.json",
-    "sha256": "633defe1f93b6fbc2f991911b7a0ab38c02ab469ba9b134772386c5f49c907bc"
+    "sha256": "39ab1d0223b0aa58bf861dee1f4f4e179b54913a96866ac4f1f0e8b15dbe5eb1"
   },
   {
     "path": "github.com/egoist/mygo/internal/l10n/l10n.go",
@@ -1985,11 +2041,11 @@
   },
   {
     "path": "github.com/egoist/mygo/internal/l10n/messages/en.json",
-    "sha256": "d756a37524f5ae8ce57ccf00c5ddfce0719673cd6bd452329de35af68897eedb"
+    "sha256": "993cecb1ff28a78ec102f5773287ab3b049e7683334647db4cbec0770e51936e"
   },
   {
     "path": "github.com/egoist/mygo/internal/linux/app.go",
-    "sha256": "55beeedda3409f06d439469fa0e5d49a666d8486ab670c0c00eb86d5cd51c6f6"
+    "sha256": "db7fdbd4570d24d165b57173703f2bf7ea38e15e45c8e1729dee34a704013d0b"
   },
   {
     "path": "github.com/egoist/mygo/internal/linux/apps.go",
@@ -2017,7 +2073,7 @@
   },
   {
     "path": "github.com/egoist/mygo/internal/linux/deeplink.go",
-    "sha256": "e0601b8f70db2a230d86de598aacb98e81d3ef1bf18021788da0d3f5300caafa"
+    "sha256": "96886521092071115f86fcde730aae72087e2abac219f2a0bf3330eac16f15f6"
   },
   {
     "path": "github.com/egoist/mygo/internal/linux/dialog.go",
@@ -2029,11 +2085,11 @@
   },
   {
     "path": "github.com/egoist/mygo/internal/linux/download.go",
-    "sha256": "4b293c8833a228ffb7707dc7e52c74ada9a2f91e516d3bb655ffd39f6f022cdd"
+    "sha256": "fd2b1fc78a09885f8c8f791d753656b6d3919487a2393c257cad582875a5d787"
   },
   {
     "path": "github.com/egoist/mygo/internal/linux/ffi.go",
-    "sha256": "1f9fbfabff515cb9b0d91e9a94b68044ca7b796f985cc940b70dc370b3fa20e2"
+    "sha256": "654ce186751c7eaf2d76d18f8a55efaf557f7c032545a2a1e8e6c722a56677cf"
   },
   {
     "path": "github.com/egoist/mygo/internal/linux/flyout.go",
@@ -2065,7 +2121,7 @@
   },
   {
     "path": "github.com/egoist/mygo/internal/linux/layer.go",
-    "sha256": "8cf9bf275af749617bdfb153c3552a59e3d122487833cdc9e3f4c8276447846e"
+    "sha256": "02877fb1805ec2dbe25f441fb12b2f43db0e47413fb55adcc0d356c8f4edf917"
   },
   {
     "path": "github.com/egoist/mygo/internal/linux/locale.go",
@@ -2077,7 +2133,7 @@
   },
   {
     "path": "github.com/egoist/mygo/internal/linux/menu.go",
-    "sha256": "a093e96896927a8aa8bbbbcb95a0996334266dca022cc678822c1ec58dff11d7"
+    "sha256": "9308844fa686022e301595c4c14218e6c14cf038232bd9d26035d1adf41f671c"
   },
   {
     "path": "github.com/egoist/mygo/internal/linux/menuicon.go",
@@ -2101,7 +2157,7 @@
   },
   {
     "path": "github.com/egoist/mygo/internal/linux/portal.go",
-    "sha256": "d77dbfba04354ef166648e5c4b837da0ba57e77e17e1cde68f13efa800cb68b1"
+    "sha256": "f2cc929e1f8459379162a64922eb4e58290529736e1a546871fb78687e2e1004"
   },
   {
     "path": "github.com/egoist/mygo/internal/linux/power.go",
@@ -2112,8 +2168,12 @@
     "sha256": "80be887bdd0a8dddfb8f3a1ebd608d953aef11553937ff2731276fc5c46dab76"
   },
   {
+    "path": "github.com/egoist/mygo/internal/linux/resolution.go",
+    "sha256": "9abc3e74710ed5cf2241e4dcc4062ca506d422189d08c5fb206ea4c7e852f567"
+  },
+  {
     "path": "github.com/egoist/mygo/internal/linux/scheme.go",
-    "sha256": "d851d909cd4556d22c13d88029621d859a475c3c1febb2cb7b9a6322e17cb3f8"
+    "sha256": "a71c83aded15a44577c6a276d09f28294307aaa584d6a8696f4f550eb1f2b98b"
   },
   {
     "path": "github.com/egoist/mygo/internal/linux/secrets.go",
@@ -2133,7 +2193,7 @@
   },
   {
     "path": "github.com/egoist/mygo/internal/linux/surface_access.go",
-    "sha256": "55c4048429f912c22df3fe0c30cc46725867f1779e7509e69b2d86f2b8908b7b"
+    "sha256": "628090f2041ea5e17d5e5271e63ff65fbc236a22b97b02c36f55121269a97c97"
   },
   {
     "path": "github.com/egoist/mygo/internal/linux/surface_drop.go",
@@ -2145,11 +2205,11 @@
   },
   {
     "path": "github.com/egoist/mygo/internal/linux/surface.go",
-    "sha256": "c237ca2fa47ae19e19d77b69ad8f5ccdbfa2d3202b9f94e7cef874cc3c244481"
+    "sha256": "01fde289b72afcbecf52d6f41ef855b98a85bffad2d98b48d80ecef400911a97"
   },
   {
     "path": "github.com/egoist/mygo/internal/linux/system.go",
-    "sha256": "3ff7a5187347f2e309f8a3cfe1131a2932b1723c2d0a9633667a775de0eaf7bf"
+    "sha256": "9b7fae0f5900792afa2c14cb81f2738855dd50e4a777111c12e5827bf34cfd4c"
   },
   {
     "path": "github.com/egoist/mygo/internal/linux/testhooks_gl.go",
@@ -2165,11 +2225,15 @@
   },
   {
     "path": "github.com/egoist/mygo/internal/linux/titlebar.go",
-    "sha256": "b472451cfd9a66a771024a2c37884b00039d1b7fd3ebc8a3d10c3038050babf8"
+    "sha256": "54d8c159187bba7e0e3b59973ecccfbd9e269938ae82d079b79677940e118baa"
   },
   {
     "path": "github.com/egoist/mygo/internal/linux/touch.go",
     "sha256": "39098ea35fe08f3cec551e56cf82d7e90e725d46d408e319bc91cfa18e5038cf"
+  },
+  {
+    "path": "github.com/egoist/mygo/internal/linux/trash.go",
+    "sha256": "8c60ac1ec52b0b61748208b1c2f85606f3a0d2938c10791da7fc7252b47f9ed9"
   },
   {
     "path": "github.com/egoist/mygo/internal/linux/trayhost.go",
@@ -2185,7 +2249,7 @@
   },
   {
     "path": "github.com/egoist/mygo/internal/linux/window.go",
-    "sha256": "6daca09642185068201a1220b1efe08a93a39fd337fa1cc88cb8ced5afacd1fc"
+    "sha256": "e78266b1146cbe53f0088726831103e49ee55aaf9aa12c75925c574774b1f976"
   },
   {
     "path": "github.com/egoist/mygo/internal/media/element_js.go",
@@ -2201,7 +2265,7 @@
   },
   {
     "path": "github.com/egoist/mygo/internal/mobile/android/app/build.gradle.kts",
-    "sha256": "30f5144e0a6cc2bf227c9e1ab9faec9fd47b6b76063de79a78dee0951cdfbe30"
+    "sha256": "5d71fcdf65e89f2b4d8daa8b4289fa5d2a16ccce7734077162874849e9ed8958"
   },
   {
     "path": "github.com/egoist/mygo/internal/mobile/android/app/src/main/AndroidManifest.xml",
@@ -2213,11 +2277,11 @@
   },
   {
     "path": "github.com/egoist/mygo/internal/mobile/android/build.gradle.kts",
-    "sha256": "cd264d83593e2b43ab40b0d7fb6a1cbdda30f749cf33badbf5cf7d8908b5bc74"
+    "sha256": "6020df58a5dc400607f4c3f410e79bba5851c2eb63d0268da5e6b4823c7817b9"
   },
   {
     "path": "github.com/egoist/mygo/internal/mobile/android/embed.go",
-    "sha256": "90998ea9bab4973496676f9f3b7079d9e4c45bc6924c6520ca133d8d6d1d30ee"
+    "sha256": "f90703ed216c614f1f2dc0b8f0f0cf175f1731aab0b0ebe82e9ab36ce7dc845e"
   },
   {
     "path": "github.com/egoist/mygo/internal/mobile/android/gradle.properties",
@@ -2225,19 +2289,23 @@
   },
   {
     "path": "github.com/egoist/mygo/internal/mobile/android/gradle/wrapper/gradle-wrapper.jar",
-    "sha256": "55243ef57851f12b070ad14f7f5bb8302daceeebc5bce5ece5fa6edb23e1145c"
+    "sha256": "76805e32c009c0cf0dd5d206bddc9fb22ea42e84db904b764f3047de095493f3"
   },
   {
     "path": "github.com/egoist/mygo/internal/mobile/android/gradle/wrapper/gradle-wrapper.properties",
-    "sha256": "7e0821d895908883350587c74476b717016ab416320c44dc82a10def916c6fb5"
+    "sha256": "6009cea91ce8dbcc62cb2ea6dec6ddd4c87b65fc326872f5abfc7e77fd24aa36"
   },
   {
     "path": "github.com/egoist/mygo/internal/mobile/android/gradlew",
-    "sha256": "aed171fb114f82e6eaea4970a245a200e0582a7dcc8ec0891ca41b6e4a62b754"
+    "sha256": "fb68debc1b1acf8ec55dc0d5e5495e1dedd0bd6b61f304bee61613eeb2bd9b92"
+  },
+  {
+    "path": "github.com/egoist/mygo/internal/mobile/android/gradlew.bat",
+    "sha256": "fedad02c18e266ec094995a5751b7fe1eb6e74f66bf75db64fae2e50eb22c234"
   },
   {
     "path": "github.com/egoist/mygo/internal/mobile/android/mygo/build.gradle.kts",
-    "sha256": "cc1a0b6ee753f86f3b88aa2dceeba79167a3f1543b2b8968cadb27eb3c89f95d"
+    "sha256": "7d46efa99b06c09651f3c9facec099bf164c1b700e9029d842b3675f8a647458"
   },
   {
     "path": "github.com/egoist/mygo/internal/mobile/android/mygo/consumer-rules.pro",
@@ -2249,11 +2317,11 @@
   },
   {
     "path": "github.com/egoist/mygo/internal/mobile/android/mygo/src/main/java/dev/mygo/Go.kt",
-    "sha256": "7c77d52423126ed4f128e732fcc2f5da4c4d62c6979e1fcbbc993411dc2c28be"
+    "sha256": "0144d887f9decf1b03acac8433e7bb50d72ea88d9217c294a06e402c9494b173"
   },
   {
     "path": "github.com/egoist/mygo/internal/mobile/android/mygo/src/main/java/dev/mygo/HostImpl.kt",
-    "sha256": "1ac758b47c8413d93941fe1c070ae2c46c287c87118e212fd56e622f6f5cd493"
+    "sha256": "cb5d80ace046a30a6c2871e92024a47104e5b145530fc3ac9eb189277f07bdef"
   },
   {
     "path": "github.com/egoist/mygo/internal/mobile/android/mygo/src/main/java/dev/mygo/HostWindow.kt",
@@ -2261,7 +2329,7 @@
   },
   {
     "path": "github.com/egoist/mygo/internal/mobile/android/mygo/src/main/java/dev/mygo/MyGoActivity.kt",
-    "sha256": "2f014b19ea2341b8d2a3a01ae8d4151d71de26b8f61761c7fb61c19fbac03245"
+    "sha256": "b58d26bf611955f759abc26afe483e13e1c56d5947b6c882735c334b014e4166"
   },
   {
     "path": "github.com/egoist/mygo/internal/mobile/android/mygo/src/main/java/dev/mygo/Native.kt",
@@ -2269,7 +2337,7 @@
   },
   {
     "path": "github.com/egoist/mygo/internal/mobile/android/mygo/src/main/java/dev/mygo/Navigation.kt",
-    "sha256": "6ef1a4a7bb4e01a37a06e6f5dd0f9a26ea767b8526b1c0bb11213ca3cdbbf415"
+    "sha256": "3e5d8452900ad2c152c9d81f3b11449fe69940ad5567e63fcab345949835294d"
   },
   {
     "path": "github.com/egoist/mygo/internal/mobile/android/mygo/src/main/java/dev/mygo/PluginRegistry.kt",
@@ -2277,11 +2345,11 @@
   },
   {
     "path": "github.com/egoist/mygo/internal/mobile/android/mygo/src/main/java/dev/mygo/Plugins.kt",
-    "sha256": "df414463f623ccf8bebfaf425eba026791ed2bdacb2a9eccd23903c61f0bc71e"
+    "sha256": "04ab6d7b647bc1bc88820a124ed90ac82cc6df28f9fe84a9cf36caa75a1f06a8"
   },
   {
     "path": "github.com/egoist/mygo/internal/mobile/android/mygo/src/main/java/dev/mygo/Resources.kt",
-    "sha256": "be26ee12592baa3da1a1ab84294041ab8512ad82607bee704d363ad47dcf1b17"
+    "sha256": "319e01cdbe3791a8c72d6849700e0817bcd0bcab1be78123a3d4cb53e7c5f890"
   },
   {
     "path": "github.com/egoist/mygo/internal/mobile/android/mygo/src/main/java/dev/mygo/Secrets.kt",
@@ -2293,19 +2361,19 @@
   },
   {
     "path": "github.com/egoist/mygo/internal/mobile/android/mygo/src/main/java/dev/mygo/SurfaceWindow.kt",
-    "sha256": "6f4ce0eada5493135612ba7ec7c152e97f942be27665fea5ef2598b758e2e26c"
+    "sha256": "5dc05126acef51dcc50acd39214304e36b60c3b9c80bab0fc43224d1154666e9"
   },
   {
     "path": "github.com/egoist/mygo/internal/mobile/android/mygo/src/main/java/dev/mygo/Text.kt",
-    "sha256": "f30d4846ce1045cce4e4205459cd9754591704c36fd082af154562f85fa399a9"
+    "sha256": "145ba3113612b3074008c908d93c0762f1f3aee7beea807bcd83994120946d73"
   },
   {
     "path": "github.com/egoist/mygo/internal/mobile/android/mygo/src/main/java/dev/mygo/WebWindow.kt",
-    "sha256": "044789b4bc822723808c27254adbeeec482fa409ba1075c62832dbb7a0ee1090"
+    "sha256": "898b9b4cae25322bcc8ab1e8343bd9bc83fc1810067e84b683bcd1fd79ae9285"
   },
   {
     "path": "github.com/egoist/mygo/internal/mobile/android/mygo/src/main/java/dev/mygo/Wire.kt",
-    "sha256": "7aa396e06cfd15f70046955c1fdbbfc51997eefc0da038d7542245f2fb738582"
+    "sha256": "a799c4ecc024dec8bf1cf1a3512aabebeafc73076b7d011ae20cf6700546ffe3"
   },
   {
     "path": "github.com/egoist/mygo/internal/mobile/android/mygo/src/main/res/xml/mygo_file_paths.xml",
@@ -2317,7 +2385,7 @@
   },
   {
     "path": "github.com/egoist/mygo/internal/mobile/backend.go",
-    "sha256": "907c299d1bba6a63d20c8e34fd8765319351b9abd161f5256aa01ae3baa66ac7"
+    "sha256": "f7b20b728d1bd8addcc9d1d5634051c4fa38af961accce1895779acf67032793"
   },
   {
     "path": "github.com/egoist/mygo/internal/mobile/device.go",
@@ -2325,23 +2393,23 @@
   },
   {
     "path": "github.com/egoist/mygo/internal/mobile/dup_android.go",
-    "sha256": "a20067d87011bd798154450de387646b58cb84d2a11777dff63fd4f856d2cff5"
+    "sha256": "b22446b4fd7ff6acda64e9e6e68dedd531334ef6b07ca95113137419480a00ae"
   },
   {
     "path": "github.com/egoist/mygo/internal/mobile/dup_ios.go",
-    "sha256": "f668594fdd4a87490966009828399355be67f3760f86dea42eaa745da791b442"
+    "sha256": "f9f36d7ffa35ca76ad00da49a727cb4f613229b6e077352d0b0405e1f96e544a"
   },
   {
     "path": "github.com/egoist/mygo/internal/mobile/dup_other.go",
-    "sha256": "47c34149cb8ee938f2021caa235a1227f6398067e7af7a4b2ced096193326784"
+    "sha256": "06c797735cae5f1156fe76f62c720b792ee2c0ccc894442c7313ce288905c78c"
   },
   {
     "path": "github.com/egoist/mygo/internal/mobile/events.go",
-    "sha256": "0e6f6276e3e07200249c69f23bd3dc53034f731e21c6c3a4058c058e995d8b30"
+    "sha256": "5a5b7814561bd4b81286abefd1057cf8ff09475b842558e828ede503a421690b"
   },
   {
     "path": "github.com/egoist/mygo/internal/mobile/glue_android.go",
-    "sha256": "9208e977c5c8bf06a6a8f57913f9fc2791480e94913e283da59be463bf03cc55"
+    "sha256": "93d91dee0cb23920d886eed0841daf2697c775d12461a8f44e8b6d7579eb06b5"
   },
   {
     "path": "github.com/egoist/mygo/internal/mobile/glue_ios.go",
@@ -2361,11 +2429,11 @@
   },
   {
     "path": "github.com/egoist/mygo/internal/mobile/ios/Sources/MyGoHost/Host.swift",
-    "sha256": "2f46941719180f1113c94c3c772d06420d685d393595cae9425665c15ad48839"
+    "sha256": "d95013a69b224324d3067c83f7c7b2818d914388aaf22d9a25de471e2f5c77dc"
   },
   {
     "path": "github.com/egoist/mygo/internal/mobile/ios/Sources/MyGoHost/Navigation.swift",
-    "sha256": "010bc6570d7b9968f7dd85be2ddc14e85e5d075c56f7abcdaa2760d883734689"
+    "sha256": "b0bdcf187da63a5118eebcd6b9028dd21cf25d5165289722e8851cd0150a9938"
   },
   {
     "path": "github.com/egoist/mygo/internal/mobile/ios/Sources/MyGoHost/PluginRegistry.swift",
@@ -2381,7 +2449,7 @@
   },
   {
     "path": "github.com/egoist/mygo/internal/mobile/ios/Sources/MyGoHost/SurfaceWindow.swift",
-    "sha256": "dc885994dcaedc5926f51c4af73545948e29fd265aca61ed5e489215eb139957"
+    "sha256": "abf7dfbff71e2fe5a0399fda3a2772fee5ee4fa460a4fb720841e9f28ff9680c"
   },
   {
     "path": "github.com/egoist/mygo/internal/mobile/ios/Sources/MyGoHost/WebWindow.swift",
@@ -2389,11 +2457,11 @@
   },
   {
     "path": "github.com/egoist/mygo/internal/mobile/ios/Sources/MyGoHost/Wire.swift",
-    "sha256": "e6aef758909cd9b09c180a66bbcdf8081b64f37c07be5469f504e8bfebd4a2de"
+    "sha256": "6f0bbdf165e1f4d9b049d9f426cb8c4da7cc6eea9ccad45fdd1e39e964be3734"
   },
   {
     "path": "github.com/egoist/mygo/internal/mobile/jni_android.c",
-    "sha256": "04a83a503c5a5d1b3abf2e8975b1c500a34d88f12aeb862fe4cfe8172229b3dc"
+    "sha256": "b5c363ef14749a650cce9db54a169afbbf1851bb40cecd198c166854530a1fe6"
   },
   {
     "path": "github.com/egoist/mygo/internal/mobile/native_android.go",
@@ -2405,7 +2473,7 @@
   },
   {
     "path": "github.com/egoist/mygo/internal/mobile/navigation.go",
-    "sha256": "c4d2ecbeee07ee370dada27e21f708f6254dce6a011c4051fc8535eebde9fd9b"
+    "sha256": "e9201043d06232c1248dfe3c9ca58fc9134fa85a5aab0faca2b2c6c3f1d482a4"
   },
   {
     "path": "github.com/egoist/mygo/internal/mobile/services.go",
@@ -2413,15 +2481,15 @@
   },
   {
     "path": "github.com/egoist/mygo/internal/mobile/start.go",
-    "sha256": "00c3bce2938592949debc3ab6f5eaa25892db83a073b5deaf139b98c8d667ec9"
+    "sha256": "72eeec964e438c4ce12f1e78733af159748e927e179bee19a525deaef2a1ce16"
   },
   {
     "path": "github.com/egoist/mygo/internal/mobile/surface.go",
-    "sha256": "f54b0459462ffe6a94d9776ae9ce03043350b6fcec633969cb874a2ed1f12f3f"
+    "sha256": "c424614aa37545d4d64debe3bd22a9379a98eb3ca856dd7827cb35bea43b7b2c"
   },
   {
     "path": "github.com/egoist/mygo/internal/mobile/text.go",
-    "sha256": "cbb102165d17b7d7bf0d93e34da91f6bf98e180375977621ab11b35d5e31c32a"
+    "sha256": "9107d34b2afbbedbae311c1546f790db61fec803281e4eb866ca9886c0cc18b3"
   },
   {
     "path": "github.com/egoist/mygo/internal/mobile/textinput.go",
@@ -2449,11 +2517,11 @@
   },
   {
     "path": "github.com/egoist/mygo/internal/mobile/window.go",
-    "sha256": "b5b01334be1fa697cbb8b7a993d3d4165b6a735633a3ca2d4ab0ba61e4b49b07"
+    "sha256": "17e1ffd42a711a2bd9737bf64f01527179f556c1d096c09fd5441bf13cdf9bc2"
   },
   {
     "path": "github.com/egoist/mygo/internal/mobile/wire/msgs.go",
-    "sha256": "4023a407da2ca9d489829f6cf6db86850435f953babd9039885c6d3662db6646"
+    "sha256": "0c597be45f818de7fcc1b055cb7fbdf2c3e7b0f50bf773898ed2ef937e6595e7"
   },
   {
     "path": "github.com/egoist/mygo/internal/mobile/wire/wire.go",
@@ -2529,7 +2597,7 @@
   },
   {
     "path": "github.com/egoist/mygo/internal/platform/access.go",
-    "sha256": "7ca9319e3e570863eabdbacda00292fb98801eb7fc6e80b1c6008fc949c2c8b3"
+    "sha256": "8a64a998c726c585c3c4a5bb52d3473964fbd87370ff1eee7f6686c5fe19cd32"
   },
   {
     "path": "github.com/egoist/mygo/internal/platform/auth.go",
@@ -2564,6 +2632,10 @@
     "sha256": "d4244afda022a66f509d661bff5cc68bf24fc946fec3983a850061302d46def2"
   },
   {
+    "path": "github.com/egoist/mygo/internal/platform/fit.go",
+    "sha256": "8b027a45ab11360bfb126743f83fd2b266e66acf348aa236135a3738c71e3192"
+  },
+  {
     "path": "github.com/egoist/mygo/internal/platform/flyout.go",
     "sha256": "d2d25c8bb9c8b7f89818a0773974c69468f7fba3169d0c101308f1439245153a"
   },
@@ -2580,6 +2652,10 @@
     "sha256": "b1f561f94903c1cc04a342f85eb51088c43e2051f142a6f28b9675875be6090e"
   },
   {
+    "path": "github.com/egoist/mygo/internal/platform/mackeys.go",
+    "sha256": "8d57b48c5e6bb5c45f8c3c323b386d7957563943442e60606442c238ce176705"
+  },
+  {
     "path": "github.com/egoist/mygo/internal/platform/menu.go",
     "sha256": "b584035eb27aea02eca9281f9bddeb6fc305ff4ed3a65fe4efc8e5530373bbe1"
   },
@@ -2589,11 +2665,11 @@
   },
   {
     "path": "github.com/egoist/mygo/internal/platform/platform.go",
-    "sha256": "d605bb9e312fd23fd541cc994f139b21bd115804a59dc1a2bb336d285f2a2acf"
+    "sha256": "ac66af125dd83189864d25a7b82132239799930be5ae631f5fd81a9b0d16ca42"
   },
   {
     "path": "github.com/egoist/mygo/internal/platform/surface.go",
-    "sha256": "2e621816258ca793b255d0b707b31f317420c8cc9dfe3f4907ccf7ab042704b4"
+    "sha256": "842a9280cb264a8cb56144dfc5de66ecfdd7487feb6b270fa9e87e290bfe3a4e"
   },
   {
     "path": "github.com/egoist/mygo/internal/platform/text_input_runes.go",
@@ -2605,7 +2681,7 @@
   },
   {
     "path": "github.com/egoist/mygo/internal/platform/texts.go",
-    "sha256": "dec1e29775c5f0f306842a96b31b1f690ce0041741c19523981aa3df405d2595"
+    "sha256": "6d863b90539179e87e4aefa1faaf0cdbcbef09797627891e5f6680866d4ade58"
   },
   {
     "path": "github.com/egoist/mygo/internal/platform/touch.go",
@@ -2673,7 +2749,7 @@
   },
   {
     "path": "github.com/egoist/mygo/internal/raster/transform.go",
-    "sha256": "8e8023a1e0916efc30b76ecb7109a1626521f48a1ef724e4ac2b4cd1e4a58318"
+    "sha256": "43b1e77fc2ea986c681e40eaf3ddad129bdadcf4ea0630dbb0095a67ce997c85"
   },
   {
     "path": "github.com/egoist/mygo/internal/rope/rope.go",
@@ -2704,8 +2780,12 @@
     "sha256": "071f1eda2fd1af3466c9db2a507711e3f2094776a9572390664400a8f497b8be"
   },
   {
+    "path": "github.com/egoist/mygo/internal/scene/own.go",
+    "sha256": "05bdbfe4200ee437dc907e99c7530a715254494e2f4377c940b73a4fc4686ea9"
+  },
+  {
     "path": "github.com/egoist/mygo/internal/scene/scene.go",
-    "sha256": "787cf64bc178d519d61d778191c8823035ad81a2bc8f2c026d0789b94b09cea5"
+    "sha256": "445c48ee619fe01a222d5f1607a9a6a37d38ad7bcc230b03d9b28a20ff728b6f"
   },
   {
     "path": "github.com/egoist/mygo/internal/scene/surface.go",
@@ -2845,7 +2925,7 @@
   },
   {
     "path": "github.com/egoist/mygo/internal/surface/surface.go",
-    "sha256": "8dcdd799f48f49986ad8705dda37028d0a2c083e584bd526627e4975025e2ffe"
+    "sha256": "fa5ef5f76d7cc1353c7403e695c011533156cbc7ed8042b56ebd4275aa50995c"
   },
   {
     "path": "github.com/egoist/mygo/internal/svg/colors.go",
@@ -2853,7 +2933,7 @@
   },
   {
     "path": "github.com/egoist/mygo/internal/svg/compile.go",
-    "sha256": "d696cc72346dc2137058b369c093a387aee31c13203ce50342dfc87f04401e4b"
+    "sha256": "436ef95388e8c17b95ca42450b62617fde38ff5f7d69e30c9925d91b69edabed"
   },
   {
     "path": "github.com/egoist/mygo/internal/svg/css.go",
@@ -2881,7 +2961,7 @@
   },
   {
     "path": "github.com/egoist/mygo/internal/svg/style.go",
-    "sha256": "e8f1bf18764b3acb8f63b14b5ec116544a093b8ff1d6e3f18604ea641f411685"
+    "sha256": "1dd25dadef05a289f9c0b6c0e197c4ab9b8a559fa305d82bf5c89395ac2fc2b5"
   },
   {
     "path": "github.com/egoist/mygo/internal/svg/svg.go",
@@ -2893,19 +2973,19 @@
   },
   {
     "path": "github.com/egoist/mygo/internal/text/canvas_js.go",
-    "sha256": "8f07ef4114205c1f78a1838d9aad21d3b1e00a596633526d3bffe03081712528"
+    "sha256": "bbcc358021b44a7d45939f388c38bedb8e8b4ed5c721127a554afaabc0187fd2"
   },
   {
     "path": "github.com/egoist/mygo/internal/text/caret.go",
-    "sha256": "4cd6b633d44ffae3e88e0e593413167191a077e3b3e8d2ba42a8b3a51f1223c2"
+    "sha256": "985415bf52a0610fead508e8de621b4af1fb98f466d4c71df2b648fa91a88d6d"
   },
   {
     "path": "github.com/egoist/mygo/internal/text/clusters.go",
-    "sha256": "5d0bdb9d888cc846d821a7db78eeb55464e42bd44f1508c71cf3cd40ab7f364d"
+    "sha256": "d3b2cdab8f1614c2fb70a2553f32a23e8dc49329e928d39101d5b6b704917b62"
   },
   {
     "path": "github.com/egoist/mygo/internal/text/coretext_darwin.go",
-    "sha256": "0e9739fa540b7a9603fa84501d75add6228336f8b492c3c7554f4adf9b996304"
+    "sha256": "9b5915fe99ced7342b4cc5a93342b140f2cce775bb527ffb5503bbd7b183e2e3"
   },
   {
     "path": "github.com/egoist/mygo/internal/text/decoration.go",
@@ -2913,11 +2993,11 @@
   },
   {
     "path": "github.com/egoist/mygo/internal/text/dwrite_objects_windows.go",
-    "sha256": "efa8db27d3dfb88c678d2257094d0a40f89bab6051deb2dcd714bc3d367a518a"
+    "sha256": "0ad706af6b0d051d51c02e8f786b541ba6ad4b88957436b88f4f929b846b21e5"
   },
   {
     "path": "github.com/egoist/mygo/internal/text/dwrite_windows.go",
-    "sha256": "f37745382580297769ad8e16845363f18da6056e670f629b6fffaace431638df"
+    "sha256": "3ad8fda43d6579e17f36be4f5bb85fd6e18e7ed516e7d9772a196ef916909ae8"
   },
   {
     "path": "github.com/egoist/mygo/internal/text/edit.go",
@@ -2929,7 +3009,19 @@
   },
   {
     "path": "github.com/egoist/mygo/internal/text/engine.go",
-    "sha256": "1ec33a977797fa4d7ac3f554c4c7a6148b7e1d49de98df979d4a3381ee8502ae"
+    "sha256": "e463b56f0fb36849eae842101c5d3a4ca89e2c89df46ce10dc3260973eacd41e"
+  },
+  {
+    "path": "github.com/egoist/mygo/internal/text/fontface.go",
+    "sha256": "8d5719ddb17cedd33f6688250ef6688d58174714d4b3ff8f4ebde14bb4e5b5ed"
+  },
+  {
+    "path": "github.com/egoist/mygo/internal/text/fontload_js.go",
+    "sha256": "206b9972ff10f90564e912bcd10707e04377614c284b8acf386888c7e8bd63c1"
+  },
+  {
+    "path": "github.com/egoist/mygo/internal/text/fontload_other.go",
+    "sha256": "9d57450591c08527f14dab427d15f898f26798f393eb55c39b639e4b4b40b2a2"
   },
   {
     "path": "github.com/egoist/mygo/internal/text/han_windows_test.go",
@@ -2945,7 +3037,7 @@
   },
   {
     "path": "github.com/egoist/mygo/internal/text/layout.go",
-    "sha256": "f30995447fac943810a0c81fa1d337949c64f146a4a330719055510a6826ce1b"
+    "sha256": "5789c75078827542401d4a27477812ddbcd80a01df5df27e8550d96dc39edeb8"
   },
   {
     "path": "github.com/egoist/mygo/internal/text/numbers_darwin.go",
@@ -2961,15 +3053,15 @@
   },
   {
     "path": "github.com/egoist/mygo/internal/text/paint_android.go",
-    "sha256": "e18863daf2de6155393993217e8f032187c621fcf46b9cd6f77a3a1c38d03dd3"
+    "sha256": "6ebc8167b330609a750637f37230316804559ce458adb18360335a1cc3ebf053"
   },
   {
     "path": "github.com/egoist/mygo/internal/text/pango_linux.go",
-    "sha256": "a863f054cfa821abe19be801a3e4a2786f79fbb16d46cdd63669f96d12c7c7b3"
+    "sha256": "3bf3a4c75ce31dca056e69dcaeeb30e3990450a0171f1935bf19dd0015e30388"
   },
   {
     "path": "github.com/egoist/mygo/internal/text/paragraph.go",
-    "sha256": "b709e9043825cc6c0271068d25388111860cb151a9d47de370fc3569e9f22eb6"
+    "sha256": "3b7fc077653880b6a76a538be245ff909c1da40e27e88b66c999070be4d15b3c"
   },
   {
     "path": "github.com/egoist/mygo/internal/text/raster.go",
@@ -2985,7 +3077,7 @@
   },
   {
     "path": "github.com/egoist/mygo/internal/text/rundelegate_darwin.go",
-    "sha256": "11ecd2811fd7ec3a0db6c4e6a0cb32d2e82328c85112e2057459a0f613dcec4f"
+    "sha256": "c67808e798449bce95acbb9b4833a51d1190ad4ec30de6d4d6aec841740f64ef"
   },
   {
     "path": "github.com/egoist/mygo/internal/text/shadow.go",
@@ -3005,7 +3097,7 @@
   },
   {
     "path": "github.com/egoist/mygo/internal/text/wrap_darwin.go",
-    "sha256": "04c8b81615c92b6892a28f54d3046cd1b78200e6cfc8ba5204de4680d0d41a6e"
+    "sha256": "b7b8675a09510b2b4187856e68547332418f4a27bfa3cda93b3681ac35fbfe1d"
   },
   {
     "path": "github.com/egoist/mygo/internal/text/wrap_windows.go",
@@ -3017,7 +3109,7 @@
   },
   {
     "path": "github.com/egoist/mygo/internal/tsgen/generate.go",
-    "sha256": "744889c61ae17e9c8cd92e62632915a2e05ed406a345e1cb7e63d7d2a6e964bb"
+    "sha256": "b583bf57a5e17c8f17fb01a4536a10747472d747cd0dceb8e4ea1ff49c9cb204"
   },
   {
     "path": "github.com/egoist/mygo/internal/tsgen/names.go",
@@ -3025,11 +3117,11 @@
   },
   {
     "path": "github.com/egoist/mygo/internal/tsgen/source.go",
-    "sha256": "48a82836dad4fd37b568521715f71442926e9f8214001fcfcf0a7069a2f9c555"
+    "sha256": "1ff831f3f6c117a5e13840c5ca52c7254ee51faee8a5fd8b53c0c6da854ee367"
   },
   {
     "path": "github.com/egoist/mygo/internal/tsgen/types.go",
-    "sha256": "b2e0017724cfb3800bda2fa3de4eea7498520a58d7944e44bcd8d4284a3d3913"
+    "sha256": "46b74b2caaf7ac3119d71a7e51c7925096be7d2f3cf19a46fa778e7f62f46af5"
   },
   {
     "path": "github.com/egoist/mygo/internal/uimigrate/migrate.go",
@@ -3037,7 +3129,7 @@
   },
   {
     "path": "github.com/egoist/mygo/internal/uimigrate/uiapi.go",
-    "sha256": "6eb8ff0e19c8fa3393585e3b7ab783e81976186e66f446062dfaf1d266412721"
+    "sha256": "a79504df96ebe158ec54b50069903c2e7886bcc8948b45d3d70616357dde2d4e"
   },
   {
     "path": "github.com/egoist/mygo/internal/uivet/analyze.go",
@@ -3045,7 +3137,7 @@
   },
   {
     "path": "github.com/egoist/mygo/internal/unsupported/unsupported.go",
-    "sha256": "9c4a1c853ed54f46870378ce28be5583f0f2e8427324d616ef327d7e6f25bccb"
+    "sha256": "15312f7f5623458baed376b76df81f5c760847591c624914ac5f71ee0a7551d5"
   },
   {
     "path": "github.com/egoist/mygo/internal/unsupported/watch.go",
@@ -3076,8 +3168,16 @@
     "sha256": "2ec1c109b32ecde9adc0e226f8914c8b8fd6b995b96499aeca3c55561a8efd6e"
   },
   {
+    "path": "github.com/egoist/mygo/internal/update/uninstall_other.go",
+    "sha256": "055f66ee0838a7631e5b18146e7121847b0c77f7ad7c322e6fc759aea8b63f6a"
+  },
+  {
+    "path": "github.com/egoist/mygo/internal/update/uninstall_windows.go",
+    "sha256": "c22abdec38169dda8e3568e33cdade77bdeeaebd381e86c8b7aa15d07d667ee6"
+  },
+  {
     "path": "github.com/egoist/mygo/internal/update/update.go",
-    "sha256": "de0d738941780d78481b32f111f1346ee33e33f65a8014b5082c324b9535ceb5"
+    "sha256": "0cb058538655d2c02809b1362cc140fa30590494c245b7c3313e2521ff56d052"
   },
   {
     "path": "github.com/egoist/mygo/internal/vec/vec.go",
@@ -3105,7 +3205,7 @@
   },
   {
     "path": "github.com/egoist/mygo/internal/web/menu.go",
-    "sha256": "690a814e228dec22f164eb8efc57b2a2f7b9b9470031b1b6554ba3499e5ab4ec"
+    "sha256": "63e0fce49dc262376f322083149a383a288a7d992d9b2a2cf1c3be23c7b96faa"
   },
   {
     "path": "github.com/egoist/mygo/internal/web/network.go",
@@ -3125,7 +3225,7 @@
   },
   {
     "path": "github.com/egoist/mygo/internal/web/surface.go",
-    "sha256": "95ccbf5cf7ab517853a53fced6471868540a0d403a3a4812d048e1c23048fbf9"
+    "sha256": "7bec7c81299f7f9c3084d9fe5d5f74d758cb7969775fc7e0b177f5501c68784d"
   },
   {
     "path": "github.com/egoist/mygo/internal/web/watch.go",
@@ -3133,11 +3233,11 @@
   },
   {
     "path": "github.com/egoist/mygo/internal/web/web.go",
-    "sha256": "aec9f364005688dc4403d4320d14f4f4543b2822ee0ead68c86d48ec63e43e41"
+    "sha256": "a98a4174ed74f46c93cd9c1f3d05d7a6ac2f8b246a0ee63b78e674625315b9d1"
   },
   {
     "path": "github.com/egoist/mygo/internal/web/window.go",
-    "sha256": "71fecc047fe646e10808056c643684b3c2f690d6d357a4604aeaedba7e25a90e"
+    "sha256": "e5d4b9a740176f77a5a9be1a41b8a3e8281bc1ddb719130574c41dffe6ab13e3"
   },
   {
     "path": "github.com/egoist/mygo/internal/webview2/registry_other.go",
@@ -3153,15 +3253,15 @@
   },
   {
     "path": "github.com/egoist/mygo/internal/windows/abi_amd64.go",
-    "sha256": "71280f73ebdbbc5a062b35faa25e4672b912d1d280c152736f1e4f5bc5583663"
+    "sha256": "77a3b457d244613b3e67ebca8deafc412055e20c28b2a50c6b7861c5ac23dc60"
   },
   {
     "path": "github.com/egoist/mygo/internal/windows/abi_arm64.go",
-    "sha256": "b17d337bbd08f254d3cfe21737690f5ae6313a20c52bbd7196fa876e22d13829"
+    "sha256": "f84b91e578c8f0d8514de4862ac2bbca07bf4b80c5f020b651a8c3c35d9debb7"
   },
   {
     "path": "github.com/egoist/mygo/internal/windows/app.go",
-    "sha256": "464d3a3811214ea2bbc70f013ab5e869c145978fd6cc37322f3f670cf9a6d25c"
+    "sha256": "a5422f18d01304cd08d26d1a213962714b7941d280f6c9b80ff22fa5868ae3e5"
   },
   {
     "path": "github.com/egoist/mygo/internal/windows/apps_match.go",
@@ -3170,6 +3270,10 @@
   {
     "path": "github.com/egoist/mygo/internal/windows/apps.go",
     "sha256": "969851111a1161355f13ccaac703588b295de596537a594d5116be5d6aa74350"
+  },
+  {
+    "path": "github.com/egoist/mygo/internal/windows/aspect.go",
+    "sha256": "6346dc16f882f9b0008391314670534d99baae846ea2abf693c5cd1252bb85d7"
   },
   {
     "path": "github.com/egoist/mygo/internal/windows/auth.go",
@@ -3181,7 +3285,7 @@
   },
   {
     "path": "github.com/egoist/mygo/internal/windows/clipboard.go",
-    "sha256": "e5f11b81d67d240f357004dd49f28c5e57d6c55e63e300f5d368100b5996e569"
+    "sha256": "702ea2cb8757d6d12437ef5f6a2be4ef9c7edc17c435495d3eb0d6f935396f2d"
   },
   {
     "path": "github.com/egoist/mygo/internal/windows/com.go",
@@ -3189,7 +3293,7 @@
   },
   {
     "path": "github.com/egoist/mygo/internal/windows/compositor.go",
-    "sha256": "d57161773cb1f7d21c24dd955b2ca3ac2ee0657122b614663fa5ace81afc9bd4"
+    "sha256": "bda4be6b592db77965d6fc68cd50ecbf27299fc0e8be3e92b203cc95a200942d"
   },
   {
     "path": "github.com/egoist/mygo/internal/windows/content_rules.go",
@@ -3217,11 +3321,15 @@
   },
   {
     "path": "github.com/egoist/mygo/internal/windows/dialog.go",
-    "sha256": "595c560166e0a929aaf4eb75c6b6db3e5982660c73ba47dd9570ea1d1bb97ba2"
+    "sha256": "91357fee76eb8f17841d8dc1aaeb268d4658fae72a9ae12b908174906deee18f"
   },
   {
     "path": "github.com/egoist/mygo/internal/windows/dips.go",
     "sha256": "556669d44abc50050143c3044de01304e978b4e07154a65a2287ec21500bfd93"
+  },
+  {
+    "path": "github.com/egoist/mygo/internal/windows/download.go",
+    "sha256": "c5c2e34c31bf3f37aa01f07c164f2491da42fab6bb3381c24c479ec6fc764956"
   },
   {
     "path": "github.com/egoist/mygo/internal/windows/flyout.go",
@@ -3253,11 +3361,11 @@
   },
   {
     "path": "github.com/egoist/mygo/internal/windows/menu.go",
-    "sha256": "92b12c4874b6c5795dfa2c9adc3ff82e1f314dfab9264fafd6df3c5bd6531424"
+    "sha256": "a24a11f9099724b47aef3028703a93bc59b191f1a1f87b1a245359cc90c95d09"
   },
   {
     "path": "github.com/egoist/mygo/internal/windows/menudraw.go",
-    "sha256": "4b3e9006379538d4739dd7a5cc8189cef7718742ccc3c7054f7a234aff78f7b6"
+    "sha256": "af2e4b4a21a7e990a5f1532dfb93603f6b01b62bc7f6d348fddd12c0880df6cd"
   },
   {
     "path": "github.com/egoist/mygo/internal/windows/menuicon.go",
@@ -3281,11 +3389,11 @@
   },
   {
     "path": "github.com/egoist/mygo/internal/windows/pointer.go",
-    "sha256": "4b38abadf02826a4a1b6bafef36f2b11e7e3ca0f5a9d3d1dac7f620819fd20e5"
+    "sha256": "8b77e1928d2cab8a89cc5108e3efc262ca91b528e6111162234268dd3799d98a"
   },
   {
     "path": "github.com/egoist/mygo/internal/windows/power.go",
-    "sha256": "19f825689b9ce089a98396653a28051481648d41c92dcb87284e2f55fefdfa36"
+    "sha256": "dc41968ba48db61f635fc561741fa0dff4d93b23b6b8531bc27e025b57720ed8"
   },
   {
     "path": "github.com/egoist/mygo/internal/windows/registry.go",
@@ -3309,15 +3417,15 @@
   },
   {
     "path": "github.com/egoist/mygo/internal/windows/surface_access.go",
-    "sha256": "40603c42eeea9b99ceb09e6181e590e5d2f7d93e94e2392801280ca83965b81c"
+    "sha256": "18ae5aa1ba48997dc1a55695f7a718b6dd724218fcc340b3ff886d8a4e9dcb1b"
   },
   {
     "path": "github.com/egoist/mygo/internal/windows/surface_drag.go",
-    "sha256": "5f303aa5d877f679d964acf3f665b20e575df7c3238bd75b1deaa12faee46d4e"
+    "sha256": "74565c515fb4e37180b1c4c7054d26e3c47cebb5e47603ed43786662a420b7be"
   },
   {
     "path": "github.com/egoist/mygo/internal/windows/surface_drop.go",
-    "sha256": "5c9b10202b11855fa234e2cbbfa8aaade106c18f260c6fca469b374da0eaceb5"
+    "sha256": "f64aa7c9682cfc0ec513f2a76fd900b930ba8bc31df0dd32c63db569804f29b2"
   },
   {
     "path": "github.com/egoist/mygo/internal/windows/surface_input.go",
@@ -3325,15 +3433,15 @@
   },
   {
     "path": "github.com/egoist/mygo/internal/windows/surface.go",
-    "sha256": "6b9cdb85684b730a94081b632ad82d0affab38310aa2da91e2ca0d9b3d14cf95"
+    "sha256": "69c941235c60ef5569405f3caf5eebbbfaa01df23f5c169d15cf9d712487ad6c"
   },
   {
     "path": "github.com/egoist/mygo/internal/windows/system.go",
-    "sha256": "5e9e3ae82f22a6deb4a54bb7ec127bf03e5133f17842d1230526a1cb47f5f538"
+    "sha256": "60194f2d43b72ca6a14559690981eaf2be314b449dc1967de6797c7a05e9bd7b"
   },
   {
     "path": "github.com/egoist/mygo/internal/windows/taskbar.go",
-    "sha256": "807b01ce81c3b369d7b022e66ccb72b540dd430ca4d096803937e97212e91bf6"
+    "sha256": "79d2b6b4b196cdc57eac4ce06c21321a73a3a0ead83ab1670aea3fc67070d8c1"
   },
   {
     "path": "github.com/egoist/mygo/internal/windows/testhooks_surface.go",
@@ -3341,7 +3449,11 @@
   },
   {
     "path": "github.com/egoist/mygo/internal/windows/testhooks.go",
-    "sha256": "18bc68c17229ec3074df1e553ba36ceb326bc745d36cd6d93f49ef903ccf6fd9"
+    "sha256": "453feffe7a7082bdc11dec679ea26e40659d843b5f23ec7602d784aec7b092c8"
+  },
+  {
+    "path": "github.com/egoist/mygo/internal/windows/thumbbar.go",
+    "sha256": "46af3ddeda9a8524103a0f435bfd0810bbc956ec3362e6ac7c2fcb655d92f08c"
   },
   {
     "path": "github.com/egoist/mygo/internal/windows/titlebar.go",
@@ -3353,11 +3465,11 @@
   },
   {
     "path": "github.com/egoist/mygo/internal/windows/trash.go",
-    "sha256": "99d5a08927a163b91d9a865a24473f566cc980ae98703690f89bf553c3725f70"
+    "sha256": "917e09c2cabab5714205f493e91004e839c5e6fc19f493b0e62d25c8516128a8"
   },
   {
     "path": "github.com/egoist/mygo/internal/windows/tray.go",
-    "sha256": "e808df739ba28aa5f5c01ec8817dc5421034c6d0dbd1f0677d868c2ce267edf6"
+    "sha256": "154cc0af37e46af35d74cd5f45c6482cc1db69f519c54384cb79288d66e421b3"
   },
   {
     "path": "github.com/egoist/mygo/internal/windows/uia_amd64.s",
@@ -3381,7 +3493,7 @@
   },
   {
     "path": "github.com/egoist/mygo/internal/windows/webview_embed.go",
-    "sha256": "320bd425677a94525861fd4b16458831605078eaab01dcc72107d626020cc5ce"
+    "sha256": "8a9144b4c03e0ce34f3ce1b376525aeeebb08fccd5ce768b5d7bbca675c6c154"
   },
   {
     "path": "github.com/egoist/mygo/internal/windows/webview_keys.go",
@@ -3389,7 +3501,7 @@
   },
   {
     "path": "github.com/egoist/mygo/internal/windows/webview.go",
-    "sha256": "a55813bbd33f7901f3345bc9e9110927a95b5093791e299d269d5f8dee1c45b8"
+    "sha256": "f90b359901c593206ce0fe78c005ff39348610f8b50b1e0c1d5bb411271bee70"
   },
   {
     "path": "github.com/egoist/mygo/internal/windows/webview2_env_off.go",
@@ -3405,31 +3517,47 @@
   },
   {
     "path": "github.com/egoist/mygo/internal/windows/webview2.go",
-    "sha256": "fd0bc912df0485d83f12bd5bf1567578383938fdc462ce5f1c3ed4788fd42c3e"
+    "sha256": "e304be9af29fe68c13878bf824e2d5b67be6588ddbc2b5edf78c12f0b1d3007d"
   },
   {
     "path": "github.com/egoist/mygo/internal/windows/win32.go",
-    "sha256": "c807386f9f91ef1a62ce7e6ebfe01ab8c80aa25fb2aa206fd4bb416a19e1256f"
+    "sha256": "a6effefb5d049d0acb504f4b3abb0b0fada01cffda445517efb29b1a6045d583"
+  },
+  {
+    "path": "github.com/egoist/mygo/internal/windows/window_inactive.go",
+    "sha256": "d49f7012283ceac19cf089d06b189761f8025e1d6388aacf9861318029fef8e5"
   },
   {
     "path": "github.com/egoist/mygo/internal/windows/window_state.go",
-    "sha256": "406eaa8dea51870e031d19147a30d2f5547531d4e2af3b9d88b564d798f4796b"
+    "sha256": "e715247c33cc1649c962a02ea14278e1e7d2c13ae59230ebcf7aede2fae38806"
   },
   {
     "path": "github.com/egoist/mygo/internal/windows/window.go",
-    "sha256": "3684e7e8cab7878d4bf24c88c7b5534ee7a3a3c082ca2503fce1608ec19a6452"
+    "sha256": "39ee049c10833421fcf74c258ea5107b131d8cc22a80d4bc6874e26ceaeccdc2"
   },
   {
     "path": "github.com/egoist/mygo/ipc_js.go",
-    "sha256": "9a6a4252e2d824fee9eb7616a30454ef5c44bda708edf8c1a80ff1c8b6c2ce5a"
+    "sha256": "869751545f61379795bea147b3c18eb3610ea9cb103322fdd65a91c87f4e9a4d"
   },
   {
     "path": "github.com/egoist/mygo/ipc.go",
-    "sha256": "441cc9e1fa9d76639fdf42ee7ff19ac76bed920a55db716f02304d14a16be718"
+    "sha256": "04243af27d7a6386b75d992f96af76ae79786b9d08b9a309078f12e63b346c18"
   },
   {
     "path": "github.com/egoist/mygo/jumplist.go",
     "sha256": "8bea1f7befde74aed8388ac274222834ea7397481b0fc1933910a3c68f187a11"
+  },
+  {
+    "path": "github.com/egoist/mygo/jvm_android.go",
+    "sha256": "045897a48d2d35378cdf1b6de63ac68cb022474f2ac9fd3d4c3499e4af278eb2"
+  },
+  {
+    "path": "github.com/egoist/mygo/jvm_other.go",
+    "sha256": "d1a4d6f952fd506f9d1f14df4ecc721d83a7ab4e128b7f807bae288416a09b52"
+  },
+  {
+    "path": "github.com/egoist/mygo/jvm.go",
+    "sha256": "9c9ec9d4aaf68882d6d353b76c5cb0c253e5d0ed1626cfcfddfb17dc34bdf926"
   },
   {
     "path": "github.com/egoist/mygo/LICENSE",
@@ -3449,7 +3577,7 @@
   },
   {
     "path": "github.com/egoist/mygo/locales/ja/ja.json",
-    "sha256": "039a6203290e5c393a55aa88cc1de14c38df1be767cdb6e963cd4588c7573669"
+    "sha256": "42e4063d525fd3692d8e5ead4edf2c11173cf7969b3bc966867b699911c0d15a"
   },
   {
     "path": "github.com/egoist/mygo/locales/ja/locale_gen.go",
@@ -3461,7 +3589,7 @@
   },
   {
     "path": "github.com/egoist/mygo/locales/zh-Hans/zh-Hans.json",
-    "sha256": "4e9a354e2253c563e1a9080e15fb8454f14b27c8a91367bd2cb390beb43af9bd"
+    "sha256": "17309f1c7d4b11b918ef72f527902c81a5b65b267c3380141905bad797616d43"
   },
   {
     "path": "github.com/egoist/mygo/locales/zh-Hant/locale_gen.go",
@@ -3469,7 +3597,7 @@
   },
   {
     "path": "github.com/egoist/mygo/locales/zh-Hant/zh-Hant.json",
-    "sha256": "9dc1bad46166207ca4e52890a7ea7942286276c2745f03757e82cc1e85efd4c6"
+    "sha256": "159266cb777fbb3a4749419763c4ea207487d174699e8fb5a4b1814191d3d9f3"
   },
   {
     "path": "github.com/egoist/mygo/login.go",
@@ -3485,7 +3613,7 @@
   },
   {
     "path": "github.com/egoist/mygo/menu_text.go",
-    "sha256": "ea3239dfec3b384a62779d443929b97937af987a30af327af864bef6b9aeac42"
+    "sha256": "a3149b6ba2c6c808f5a648e5a745cab6598873852866b854c93e8716b1c75e75"
   },
   {
     "path": "github.com/egoist/mygo/menu.go",
@@ -3496,16 +3624,24 @@
     "sha256": "f270355e7edf79f59bc918c0347a5f97af1c49140ba52455ede4aa25fdf843da"
   },
   {
+    "path": "github.com/egoist/mygo/middleware_js.go",
+    "sha256": "e14ebba8a44309432e5191eda445061a848b99c6c833800b93fdf02081e57d07"
+  },
+  {
+    "path": "github.com/egoist/mygo/middleware.go",
+    "sha256": "fdcf099faa737f7063c77536f2e2c4509385de3b9dca3b96c3b86b850fae05ab"
+  },
+  {
     "path": "github.com/egoist/mygo/mise.toml",
     "sha256": "019e2b8e4363e7f87b942d341438bd54d93ecaf905a35391b10493d257a188e3"
   },
   {
     "path": "github.com/egoist/mygo/modules.go",
-    "sha256": "ee75430d2b584a3804bdad7df6bd7e027d6dc67397333e790486ef510d487367"
+    "sha256": "81442a0aa75a3f76cd0e506c8b9d50ad5b3734d0dc864265d42555af9ef28921"
   },
   {
     "path": "github.com/egoist/mygo/mygo.go",
-    "sha256": "34b7f5bad89a0afb2cde43dccb392d62fc622440a6e22d2c4fe97745677f826a"
+    "sha256": "483236eac1cea80c6b362cf47b15b81b59172347689e6fbf97a3555d43b29872"
   },
   {
     "path": "github.com/egoist/mygo/native.go",
@@ -3513,7 +3649,7 @@
   },
   {
     "path": "github.com/egoist/mygo/navigation.go",
-    "sha256": "b93c39f310b0691942405e736d68e9209ffb0a7538446732dc1c39c48f17b9a1"
+    "sha256": "f21d57f09dfb1d312b4e46de2756a07ca8d9765782242b3764f5c3af68bd95b9"
   },
   {
     "path": "github.com/egoist/mygo/netproxy/netproxy.go",
@@ -3565,11 +3701,11 @@
   },
   {
     "path": "github.com/egoist/mygo/page.go",
-    "sha256": "a1e3a1bad015c7ca2f128a7440f2a141f21854f8d0e54418da677b3942cfe003"
+    "sha256": "b869a68c62d26298265f1d26e161d8c467b57be76c6db0e7b07a512a05febd9b"
   },
   {
     "path": "github.com/egoist/mygo/paths.go",
-    "sha256": "f702b2b90e54253f47b42f2ee96ef9ce209301e676a6efaa4581f88f93c088a5"
+    "sha256": "ee3acd6e9440b075518860ddc76308ee330496d655fe0d537b70af7c5f826dac"
   },
   {
     "path": "github.com/egoist/mygo/pdf_text_darwin.go",
@@ -3593,7 +3729,7 @@
   },
   {
     "path": "github.com/egoist/mygo/plugin.go",
-    "sha256": "ae5007b121c9a45176785b33047311fc5ce022c9583eab36e323ad17b1c6836f"
+    "sha256": "fd74830b44da2b0dc4633358c368c1f37cc9de4a7ccde0fc905f4b25a1f3f6f6"
   },
   {
     "path": "github.com/egoist/mygo/plugins/glass/blur.glsl",
@@ -3665,15 +3801,15 @@
   },
   {
     "path": "github.com/egoist/mygo/power.go",
-    "sha256": "c7933957285fbfdf77767cd3f391d23db13c919422d976b236465ae5334f891d"
+    "sha256": "85ffe28a859f955765656a8f1dfb7ff9be77adb98684a596486acacbbbf1f041"
   },
   {
     "path": "github.com/egoist/mygo/protocol_js.go",
-    "sha256": "5598ddaea6d251457bc474f8acea60cd2eace6938ffcb6d8e53298dc373b3b26"
+    "sha256": "a1728619db19491c2a40aea02a2937d7dc636311afac802456a209359091305b"
   },
   {
     "path": "github.com/egoist/mygo/protocol.go",
-    "sha256": "e0ec7665b1172b18581a573401ff9f94d6f5357bfce2caf4df84d8931eebf750"
+    "sha256": "95946a7d1636bffd1409402c5a102a143c48dbf8309dd94a27dd7820b01beb01"
   },
   {
     "path": "github.com/egoist/mygo/random_js.go",
@@ -3689,7 +3825,7 @@
   },
   {
     "path": "github.com/egoist/mygo/recent_docs.go",
-    "sha256": "43e090c9948121b2772fe0e5efdac106ca0916fa4d73f926009297022a9c8b2b"
+    "sha256": "9eb2945b2e48fad2a305921b3cb4c9ad493b54aff312c59b301b2a37dbe64dec"
   },
   {
     "path": "github.com/egoist/mygo/restore.go",
@@ -3721,7 +3857,15 @@
   },
   {
     "path": "github.com/egoist/mygo/single_instance.go",
-    "sha256": "6a47d6d54efa26aeb89710773ecb748789d11841ae54bc75c20533f0609cd1c6"
+    "sha256": "b4eca2c6e1eb595bacb895e2d02d117ef0b0638989290876804f01b6120af397"
+  },
+  {
+    "path": "github.com/egoist/mygo/source_js.go",
+    "sha256": "d065b815c1cab84c8c20bd7f4c9bb3312cad57b56ba403022f13d491321f7d2a"
+  },
+  {
+    "path": "github.com/egoist/mygo/source.go",
+    "sha256": "a1463b16b999dd01d76994467f0f4372eeb7506c1105d97bfd1386c5a036555e"
   },
   {
     "path": "github.com/egoist/mygo/stat_identity_other.go",
@@ -3734,6 +3878,10 @@
   {
     "path": "github.com/egoist/mygo/stat_identity.go",
     "sha256": "549d7169795be8344a770c8e280ced5b7b4db98d4906f65d1622131ff9e2d20b"
+  },
+  {
+    "path": "github.com/egoist/mygo/thumbbar_other.go",
+    "sha256": "5ac860071cf0f26c48001d45587ba936eeac82ac9d6d9802ccf996c2628e8d69"
   },
   {
     "path": "github.com/egoist/mygo/transfer/data.go",
@@ -3753,7 +3901,7 @@
   },
   {
     "path": "github.com/egoist/mygo/typescript.go",
-    "sha256": "15c735990a7c8655c6d3282eed5ece2643e7ee176052f331d33b4ab355c6dfef"
+    "sha256": "01a5ee3f1adfbd214c045f63caef9c7a163ba706c14c6d11a796375bfbf712f8"
   },
   {
     "path": "github.com/egoist/mygo/ui/access_live.go",
@@ -3761,7 +3909,7 @@
   },
   {
     "path": "github.com/egoist/mygo/ui/access.go",
-    "sha256": "79c8350f3b29470d509f6be5f339bf91a5f356b98635dc7256c2852646eed8c5"
+    "sha256": "de8df3dd33d914e13bd883ba2f4569ca0e0faa2d59ff54818e364362607e93e2"
   },
   {
     "path": "github.com/egoist/mygo/ui/actions.go",
@@ -3769,7 +3917,7 @@
   },
   {
     "path": "github.com/egoist/mygo/ui/api_gen.go",
-    "sha256": "f867043afe7c8d0b49fb3467acadeb5b2b399a0026408ac978e5a56924b0cef2"
+    "sha256": "3f77a59a34b532ce6f76b12c48833336e135be3b903b7478a8e6e573802ab99f"
   },
   {
     "path": "github.com/egoist/mygo/ui/apng.go",
@@ -3785,7 +3933,7 @@
   },
   {
     "path": "github.com/egoist/mygo/ui/base.go",
-    "sha256": "8fbabb4fdb3be040dd4be7fe8baf62b8faac51097d5835a5a14af8cb2c1a0536"
+    "sha256": "f645c036de0e47e0f9302f7fce5fbfd974cdd9885c5080463eb38767e42a11c1"
   },
   {
     "path": "github.com/egoist/mygo/ui/bitmap.go",
@@ -3801,11 +3949,11 @@
   },
   {
     "path": "github.com/egoist/mygo/ui/canvas.go",
-    "sha256": "d28a1c77026d995c068478eaf77d33d08f337d14bf4365ef265f150ba87942d4"
+    "sha256": "0a8759b08998bc729286284b6de270919ae21098239777bba88e587920fa8022"
   },
   {
     "path": "github.com/egoist/mygo/ui/cellselect.go",
-    "sha256": "aa778e2934c5cb62e36d3a4abf6d04cd3a45b916200e6eb8199aa08773374c23"
+    "sha256": "5012a306ba18681755c798293e94f0f5c93a59f4168c8b3a6017c5ce3133a767"
   },
   {
     "path": "github.com/egoist/mygo/ui/cloudmusic_transition_test.go",
@@ -3817,7 +3965,7 @@
   },
   {
     "path": "github.com/egoist/mygo/ui/collapsible.go",
-    "sha256": "1dd7137db62908ca762c93b1e5c641def175b288d5511821dad97c35f2c0884e"
+    "sha256": "dc9c00c3bef6fcb597d6ef0be932bb81366d638cf13501e2d40dd279711b0000"
   },
   {
     "path": "github.com/egoist/mygo/ui/color.go",
@@ -3825,19 +3973,19 @@
   },
   {
     "path": "github.com/egoist/mygo/ui/colorpicker.go",
-    "sha256": "55af325a8ce48d4e5813c2a1c90bca31091cf9184b7779c6b31bacbc3e5f5f70"
+    "sha256": "ad8c14f5c9791f74d003b2841e07f2debb2cd7cfb468c351755d5c4711ca0e02"
   },
   {
     "path": "github.com/egoist/mygo/ui/combobox.go",
-    "sha256": "3143112f99cda81bfb88e2fe623039495ac6b3ef89fe3e86bccd4c310cc75f29"
+    "sha256": "c031bee8a09cc220ce5b2b4d7df7e0d09efc169cdacca086ee73eeca7691afc8"
   },
   {
     "path": "github.com/egoist/mygo/ui/content.go",
-    "sha256": "df04c5916eee241d08ce28a17d9a058517c2540c783e228fb1c89b2bb20ed74e"
+    "sha256": "f0da618291299f585cf6ccf378b45fb05c0c781d34130c09809401f3185f5497"
   },
   {
     "path": "github.com/egoist/mygo/ui/context.go",
-    "sha256": "61a547cadf463a8c59046d568f3fb51200294a061d979fdf3cff9c97961dc4ab"
+    "sha256": "35cf3818f8f871a245e6ce19618f9900c48ed678e41f5a1ce37ff9ad71154a8f"
   },
   {
     "path": "github.com/egoist/mygo/ui/data_drag.go",
@@ -3845,7 +3993,7 @@
   },
   {
     "path": "github.com/egoist/mygo/ui/date.go",
-    "sha256": "412bc10ae8ababc13f1c7a1754656c1ad5ef912fc9a85741365b881b3581c48a"
+    "sha256": "3289c11fed30e2e03553ae7a05d9de94d855be0a53ae3dfce10ecb6b73cff04c"
   },
   {
     "path": "github.com/egoist/mygo/ui/decimal.go",
@@ -3861,11 +4009,11 @@
   },
   {
     "path": "github.com/egoist/mygo/ui/diagnostics.go",
-    "sha256": "50011ab742cf646467b757bc24e8795ee4c8f7f6bfc5c5ca660641dfb545c1d3"
+    "sha256": "85ebcf8bd6aa76260d8bf4fd480146a3f268ee9b1e8027903aec9b081021e7b1"
   },
   {
     "path": "github.com/egoist/mygo/ui/direction.go",
-    "sha256": "8b68f96d9b70cf488f81dead0ea95953153a4814474b6c3147c350c3867079ec"
+    "sha256": "5b74893581babbf352d40f73c2a9391df14bfd8cf2520e1d4cfe9cefaa684a8d"
   },
   {
     "path": "github.com/egoist/mygo/ui/doc.go",
@@ -3873,7 +4021,7 @@
   },
   {
     "path": "github.com/egoist/mygo/ui/dragdrop.go",
-    "sha256": "d4d90a23d5505b4d41f759991057b2976731d5d3c93e73849584d6434d51476e"
+    "sha256": "417e613f2566726c29d6617c45815961bbec1c980d603fc7ddb9d37079b2c805"
   },
   {
     "path": "github.com/egoist/mygo/ui/draggable.go",
@@ -3881,7 +4029,7 @@
   },
   {
     "path": "github.com/egoist/mygo/ui/dragselect.go",
-    "sha256": "31b0c9da1c679f62b8e9c6a915ca695b5fb5e6405ceb0cf92ddf0b3a03fd513e"
+    "sha256": "77a991fb4c8589f2d479cd3a383469d5f5f70912bc556282a4ee45f1261ff000"
   },
   {
     "path": "github.com/egoist/mygo/ui/drop.go",
@@ -3889,7 +4037,7 @@
   },
   {
     "path": "github.com/egoist/mygo/ui/editable.go",
-    "sha256": "868235d761241a394dbe3591b968798e88f56f4a20642ade7af8b417cce5abe2"
+    "sha256": "6c7bfee2c30341e345c34e78d69bccd18f7f146e256342ab34748c53bf0d6426"
   },
   {
     "path": "github.com/egoist/mygo/ui/editor_history.go",
@@ -3897,23 +4045,23 @@
   },
   {
     "path": "github.com/egoist/mygo/ui/editor_input.go",
-    "sha256": "4d6175ca4e2f49ff40077c58c181ae4f512736ff82b8c01c04847d137996d892"
+    "sha256": "b895ea507c70d517050b81e7c083024e22ec67af9edd64942dfb58b1f525a2a1"
   },
   {
     "path": "github.com/egoist/mygo/ui/editor_layout.go",
-    "sha256": "e6bec845539d9d669d5f6a39f740953812fcecfb1c1b6d292f625a880ba33379"
+    "sha256": "9073736bfc6baf168c02da678cb8c855df931215df33b2fc27dc4daa5b94decb"
   },
   {
     "path": "github.com/egoist/mygo/ui/editor_navigation.go",
-    "sha256": "d0d08245e189c595e658b5028d624487215a26ad4e9ba6b85063eb3fecfc5d35"
+    "sha256": "1859dbf616c0c88127116e2c42554e1ca5943ab8908906ef87fa0f0c91cf8bad"
   },
   {
     "path": "github.com/egoist/mygo/ui/editor_selection.go",
-    "sha256": "2bea94cf2b8c49adb5bba376c5673d42577c6e0996656769192320e8402cb726"
+    "sha256": "72cff55c9b8db019d74479b68e892efdeda3776a5813d294961244845df47f24"
   },
   {
     "path": "github.com/egoist/mygo/ui/editor.go",
-    "sha256": "5a360fb21ecbe171629a6f23c62facd270641a3915de606024490de3d8b0d671"
+    "sha256": "89782791fa9889752c2f107b60639fe88d67e67555e6ba0c4d60bca82fd4366a"
   },
   {
     "path": "github.com/egoist/mygo/ui/effect.go",
@@ -3921,7 +4069,7 @@
   },
   {
     "path": "github.com/egoist/mygo/ui/element.go",
-    "sha256": "6d9a29ff1ee44eb75f8364611b64bcaf95e214486814b01b0aeeb1ba5b55556d"
+    "sha256": "684ac58068657dc268694b3ff81480f398fe91e8726aa09838cba102043773f0"
   },
   {
     "path": "github.com/egoist/mygo/ui/engine_video.go",
@@ -3929,7 +4077,7 @@
   },
   {
     "path": "github.com/egoist/mygo/ui/feedback.go",
-    "sha256": "d7eb810e48b98b3c3814294e9d3178eb012fa988e9b755c795fd4c9b15f4472f"
+    "sha256": "5ed2aa8dadfc768eb4000ea54d4a7afb6d142566e4fb4083046d49ce1d56aa86"
   },
   {
     "path": "github.com/egoist/mygo/ui/fit.go",
@@ -3937,23 +4085,31 @@
   },
   {
     "path": "github.com/egoist/mygo/ui/focus_binding.go",
-    "sha256": "059d941716dc71626a16147bc131da1bcfccbacae9cb20b8ba8cabb149c575be"
+    "sha256": "8d937dc764def1321fc091a44de7035e6ff581167bab0fa2f0efb755ce2db8f0"
   },
   {
     "path": "github.com/egoist/mygo/ui/focus_events.go",
-    "sha256": "55e7db950816e63fcefd302e7ccb388d9d0f0c2edf3dc60df257c77e50689f8a"
+    "sha256": "5be7593568404fa7eb7aec2ef559739dd52bc7effd994121b3e0439a3697156f"
   },
   {
     "path": "github.com/egoist/mygo/ui/focusgroup.go",
     "sha256": "7058d39c104112c4e318db45f7c0d902bf64c9b175ae06a83475ea40be753dc5"
   },
   {
+    "path": "github.com/egoist/mygo/ui/fontload_js.go",
+    "sha256": "528d0efe4374d6aa9db2eecc2e581809e7f2dd309396870e9f774118971e28e3"
+  },
+  {
+    "path": "github.com/egoist/mygo/ui/fontload_other.go",
+    "sha256": "0bc356a4a62cf4ed0e09663d323bdd372e3ca09ce0a2193a965e763f634fbc74"
+  },
+  {
     "path": "github.com/egoist/mygo/ui/form.go",
-    "sha256": "97de46ecbcb4c9e91bbaa9ecf634d0e271bc6f9bc58bfa8b6106e5ee8edccc22"
+    "sha256": "da221db7374b04c0b5d25218e1fe30e8760c1eaf6a1df4bf2cf91c2c4dd09edd"
   },
   {
     "path": "github.com/egoist/mygo/ui/frame.go",
-    "sha256": "09ad9a65ee165305fae7b484740b55be1af28923abd4f47307706bc7d232ac7f"
+    "sha256": "e3ed63a19c7550466b9666f4eb515ea3f01259ba1afffa82b305ae069a91f509"
   },
   {
     "path": "github.com/egoist/mygo/ui/framestats.go",
@@ -3961,7 +4117,7 @@
   },
   {
     "path": "github.com/egoist/mygo/ui/gif.go",
-    "sha256": "d7dcfe0ae1a033f6b0ea562b49218e02ba7bcf8d91a9d16950b9f3a09e56f107"
+    "sha256": "af24209d4c7c510e1e138d7a4326cafaa1155be563f8e792dffb878523f639ce"
   },
   {
     "path": "github.com/egoist/mygo/ui/glyphs.go",
@@ -3969,7 +4125,7 @@
   },
   {
     "path": "github.com/egoist/mygo/ui/gpu_android.go",
-    "sha256": "b894df5239b7fe7ae99d8f66f9b1e6d9b36f51b0f05debad2224bbdade804ac8"
+    "sha256": "2c37711f37e69345192e093af1258b5f50b2d505e5724a9f18bce366ed7d4f61"
   },
   {
     "path": "github.com/egoist/mygo/ui/gpu_darwin.go",
@@ -3997,15 +4153,15 @@
   },
   {
     "path": "github.com/egoist/mygo/ui/gridview.go",
-    "sha256": "d710669e6df86a62af6cf717c62f61605883b6a9a07f8a6ed3ca834a45169347"
+    "sha256": "816d6a285c86113fbf783e3c118a5b6dad2d48ad64a6c0a9e7764ad6fddde434"
   },
   {
     "path": "github.com/egoist/mygo/ui/group.go",
-    "sha256": "dabc7c569e84d14e0040cf863388c2449064a5d4938f3f6498b4ef94db057960"
+    "sha256": "8c0a87da707c5ea7964a107797ca0bfe880ea232569ef186850f4658b1644ae9"
   },
   {
     "path": "github.com/egoist/mygo/ui/handler.go",
-    "sha256": "131f98b00180017b54b61bf197acc043a4b5c51dc02fed03d1ee902dbd11ed7a"
+    "sha256": "61b6a4c5a48e123e5ac9995c128654c341eb4ea65e8a605824cae2cee325567b"
   },
   {
     "path": "github.com/egoist/mygo/ui/handles_debug.go",
@@ -4017,19 +4173,19 @@
   },
   {
     "path": "github.com/egoist/mygo/ui/headless.go",
-    "sha256": "debdf465186f81922f54d8640da92774e4ddb922eb4bb9a8bb70c13aec00e6a0"
+    "sha256": "1b162b554c1896fc8e3ba6fa8bebdf2c10966c48a12750096eb59d0ec197b120"
   },
   {
     "path": "github.com/egoist/mygo/ui/indicators.go",
-    "sha256": "774b9b0458b7024c9fc57445c74a06806d608233b8f6523be84f04d488140682"
+    "sha256": "c15de337e7e047103b8efc38a8e6e3adfc67d061fa5e673058c3eb4ebc1ce9f8"
   },
   {
     "path": "github.com/egoist/mygo/ui/inline.go",
-    "sha256": "b3c843419f153ed2c416442f7a2ef0405361a219587a21d98fbade6c6b5f3c04"
+    "sha256": "0137f653837f16b6104e75631057ac9bae1cae23ea050250f3bad2d06fb502db"
   },
   {
     "path": "github.com/egoist/mygo/ui/input.go",
-    "sha256": "9d2bd9fbac0d01ef71c5454229f9d44f5b6f23a6dad8be586525d7c5f8e7ce9f"
+    "sha256": "600eee1f7216ab559fad8331ac50590dbf63fc2ee677f8b1d92d0e11bd052408"
   },
   {
     "path": "github.com/egoist/mygo/ui/inspector_copy.go",
@@ -4041,7 +4197,7 @@
   },
   {
     "path": "github.com/egoist/mygo/ui/inspector_edit.go",
-    "sha256": "a7a4c49f1ecd8517b432ebb761811bdb81510e7388ce1c7fd37ca5569c582814"
+    "sha256": "d782079c67d7252ee723d6b66325b3431d4ab16ed01e07c25a0293e637864403"
   },
   {
     "path": "github.com/egoist/mygo/ui/inspector_editor_exec.go",
@@ -4081,11 +4237,11 @@
   },
   {
     "path": "github.com/egoist/mygo/ui/inspector_panel.go",
-    "sha256": "1c5b5f31a4ce74c1130f49a9db61e6ce126b5980d3a206dbd974ad8893d1b518"
+    "sha256": "9cbd30c12b6dad518ee99491ddb30f1ccb48870a567cd74920236b081721c116"
   },
   {
     "path": "github.com/egoist/mygo/ui/inspector.go",
-    "sha256": "adce9332262f794246bd0f6d9e645d8abb3c5d2dc4d52ae0acdb5ec3dd2e00f4"
+    "sha256": "f37a8243951ae2feb5e44fb83bd04789d63439da9609869ed3c9c75da6db8d5d"
   },
   {
     "path": "github.com/egoist/mygo/ui/journal.go",
@@ -4093,19 +4249,19 @@
   },
   {
     "path": "github.com/egoist/mygo/ui/keys.go",
-    "sha256": "5d8fffd45d8a7fd0ff4a0125185509fd0e2a2ece04d5ff8cb16c8bbe09669050"
+    "sha256": "63fa59840a710ff4cde85784e01862ae3bb88ace559a7fea46140bc898bbd0dd"
   },
   {
     "path": "github.com/egoist/mygo/ui/layout.go",
-    "sha256": "c1266ab616057b56d0b73facf564cd1626027a605ed93efd791a211c2d1e0c8e"
+    "sha256": "a2b31ac6f70b6eccf11fc94219613416f6245cddc53eb34a527200daf120ca2f"
   },
   {
     "path": "github.com/egoist/mygo/ui/layoutcache.go",
-    "sha256": "fb5d2b4ac61c22f70412b6c15660c4e172e24c9dc78c362a69faefb3f5865c12"
+    "sha256": "710ff098d9a07a462a49eec43c5f6d8bbe82325caf58ca0511354db6cfa09dad"
   },
   {
     "path": "github.com/egoist/mygo/ui/list_builder.go",
-    "sha256": "2aa36064f5734d9d473eb793209e5d467ac8cae46c7afce72283cbbd2450efb2"
+    "sha256": "5c0c1ccf66a05488135146e57b7dc8b9c1d7e0c0c066ba2050d69932f99113a5"
   },
   {
     "path": "github.com/egoist/mygo/ui/list_move.go",
@@ -4113,7 +4269,7 @@
   },
   {
     "path": "github.com/egoist/mygo/ui/list.go",
-    "sha256": "7aaa3c3d75558cca05c06ee656729d1acb4fedc5810447967cdfb5cd728fe3a3"
+    "sha256": "571b34947a7042d82f292120842be82323bb9503a409240b65b3a5e70ab7bddd"
   },
   {
     "path": "github.com/egoist/mygo/ui/local_close.go",
@@ -4133,7 +4289,7 @@
   },
   {
     "path": "github.com/egoist/mygo/ui/match.go",
-    "sha256": "43d68a8f7738c01338a1d0309cdbf008e2825fcb5d7d2fd49202632994dc2ba6"
+    "sha256": "48a92867d399d4a3d0d890da3ea198009bc115a5fea747d0d5b10a2e9e354836"
   },
   {
     "path": "github.com/egoist/mygo/ui/material.go",
@@ -4141,7 +4297,7 @@
   },
   {
     "path": "github.com/egoist/mygo/ui/menu.go",
-    "sha256": "cf2454eb4069c725a3222c105622ff4b067f272585cd6e634759e567b1c1373e"
+    "sha256": "56c0ef9c3794a8977d675713b7993bc691cf8be0d022a18a7bb505e787c3eb12"
   },
   {
     "path": "github.com/egoist/mygo/ui/menupresentation.go",
@@ -4149,11 +4305,11 @@
   },
   {
     "path": "github.com/egoist/mygo/ui/morph.go",
-    "sha256": "abd2116871cc26bd7d49678453746985aa4dc164f731876e6adc9235bac981b6"
+    "sha256": "a15cb3508b35f266dddfa2ee818085bba8d6b60f063e6980b4864d72f4c0c739"
   },
   {
     "path": "github.com/egoist/mygo/ui/motion.go",
-    "sha256": "8e00582e238176c72ea453180bc4b69599aa2fa125bf60572c73c94d69e0ed8b"
+    "sha256": "5cb096fdc89aed769b152da46fcb27dc242a155fda833275aaf2675ea639c260"
   },
   {
     "path": "github.com/egoist/mygo/ui/nativeglass.go",
@@ -4161,15 +4317,15 @@
   },
   {
     "path": "github.com/egoist/mygo/ui/number.go",
-    "sha256": "f1255340efdd1c752ffe7b1477a91fab64bc54b0e0372d79d78bf4e05dffa9b5"
+    "sha256": "a67d836e278d941706e96fa642b48b7698e6f67cd34d1cba44a5f3ebfcc2fe9e"
   },
   {
     "path": "github.com/egoist/mygo/ui/outline.go",
-    "sha256": "054c813508affaf40236cd23e948d2b9ad6b253c5694b78ef7fcb6666d572878"
+    "sha256": "deed9b50675d8e5dafaa2d18635477ea325360fdc0ad85f46ae480939acad955"
   },
   {
     "path": "github.com/egoist/mygo/ui/paint.go",
-    "sha256": "fc64d75c13840e498e65f1b763d36b692a23b383c046b3a1c625f44942fda26e"
+    "sha256": "869c06899f2a580c0df830522cf7c0618bbdf47875859158e757be94f3b3018e"
   },
   {
     "path": "github.com/egoist/mygo/ui/path_spill.go",
@@ -4185,15 +4341,15 @@
   },
   {
     "path": "github.com/egoist/mygo/ui/popovermenu.go",
-    "sha256": "85955e48741352551a249d1b04b4f7e3bcc7311c6c4fb2842e5cc326f4037470"
+    "sha256": "a036d64622215b52975e6ed6155d47c19778e2ae4734855f725556fd1202cb2a"
   },
   {
     "path": "github.com/egoist/mygo/ui/pose.go",
-    "sha256": "097605c96c2dbd9e6fd9bdb1e84c1b64169c531df8207fab25dcceb932772028"
+    "sha256": "1c3e8675f1db4aa27ba8ab12085058c2d1f986f0b7de5b805d6c34f7c5c7f3a7"
   },
   {
     "path": "github.com/egoist/mygo/ui/preferences.go",
-    "sha256": "4f32f5f7115367f7c6c0f10a60f0a76c92d087586f52ef946bcc1297b65ec8d6"
+    "sha256": "2eddecb95a9b7de57b41a4653053459d4fdd9dfe378e857e801fdd0cb00616d3"
   },
   {
     "path": "github.com/egoist/mygo/ui/rasterscale.go",
@@ -4205,7 +4361,7 @@
   },
   {
     "path": "github.com/egoist/mygo/ui/ref.go",
-    "sha256": "c3a17c5ade9f41e5be68d95bbe49249cfb453f2e30bf7f563471fb35c1e27620"
+    "sha256": "28aa2caf4363fd9533f928e426a07bfc47d571996fff330147fa6edd64cf26a9"
   },
   {
     "path": "github.com/egoist/mygo/ui/refresh.go",
@@ -4217,11 +4373,11 @@
   },
   {
     "path": "github.com/egoist/mygo/ui/richtext.go",
-    "sha256": "cd618ac6b87cb5b56ae39b7b8b60187efe9cf3fb18c22374d26052a94becc151"
+    "sha256": "96c37374ceb84e74d51cff9726d978e994efed55aeb579189d4801cac79f43dd"
   },
   {
     "path": "github.com/egoist/mygo/ui/router_js.go",
-    "sha256": "a927ddfa9b1b6fc44d860b1b7f9468ab409c2ce21fbddbc6d84d249061daefa8"
+    "sha256": "fe83eb4ef2b7f70ca1fda56a47a599dcf3a0eb1fba966e310936a539a5c57298"
   },
   {
     "path": "github.com/egoist/mygo/ui/router_stack.go",
@@ -4229,23 +4385,23 @@
   },
   {
     "path": "github.com/egoist/mygo/ui/router.go",
-    "sha256": "a4dd4750e192cce3b61ec8e22b336a147cfc1d8a8100636570a22d4b3cb7f618"
+    "sha256": "0bcd1d3a546e1071d43fe2297539f26a215523996de7573575193f94bbc71f10"
   },
   {
     "path": "github.com/egoist/mygo/ui/rowclick.go",
-    "sha256": "0843e3def6bf1649e440c11f6b486f110460b95f04b3360914ff8f33173c0216"
+    "sha256": "9169fdca0a40f72940af201dc5b939db8f9007b93f06e0bd8c47170c664dafce"
   },
   {
     "path": "github.com/egoist/mygo/ui/runtime.go",
-    "sha256": "ba08e33f5c43cb8ee8cedf57b34c1f2f09505a56da835064623aedb7e09432dd"
+    "sha256": "7c41ca6c47d54680ef2f142c226f70a825795ff0980e8e03ee2f8e4901c0c795"
   },
   {
     "path": "github.com/egoist/mygo/ui/scope.go",
-    "sha256": "466c0504cd83cfdaee3f6e72b13d4142b7b84e4bc6107385ab393157ba848b2a"
+    "sha256": "cb03c4ea1e17fb3e767f0625937b8305d78f25059a88e918bf0adc76901cfebf"
   },
   {
     "path": "github.com/egoist/mygo/ui/scroll.go",
-    "sha256": "1fe89049731874491291b9557ca36d93f7c91ef525eadc0903a4cf81d1f6ed30"
+    "sha256": "1676f2fb160a5441050ce5435ebe107a63f6f43fd8fcc4f05040a3e3a4268193"
   },
   {
     "path": "github.com/egoist/mygo/ui/scrollbar.go",
@@ -4281,15 +4437,15 @@
   },
   {
     "path": "github.com/egoist/mygo/ui/sidebar.go",
-    "sha256": "e2a6fe527d0ee57bdb1ef58eecc1f014f26ee023ad39bdce908d216e2ab593d3"
+    "sha256": "7f1f02a733b05af1002189e27ba484f0cd1a1842cdeaabf73ab450707ae3e7a0"
   },
   {
     "path": "github.com/egoist/mygo/ui/snap.go",
-    "sha256": "0f8eaf185dc7256fe019de87c4a5ba06228cdc6616b5554986bb948697bdeb97"
+    "sha256": "5247369812050c4c0ca1d2866b2959791dcd06982c33893a677910a0bbb1192f"
   },
   {
     "path": "github.com/egoist/mygo/ui/split.go",
-    "sha256": "840610f3372efb71dcbf382715019ae71b32b5c26ada6b7bf4f4b0954aa18b9b"
+    "sha256": "538026b045403fb849257c9e2d3aaa84e362e7c19cd5215250087c28040e7c7b"
   },
   {
     "path": "github.com/egoist/mygo/ui/splitbutton.go",
@@ -4297,7 +4453,7 @@
   },
   {
     "path": "github.com/egoist/mygo/ui/sticky.go",
-    "sha256": "903b88692eb3ee9106fba572b9d1010f4a45f92c8f658789bb12fa8613f7e73e"
+    "sha256": "0d2a4b454d00781f32ff5f8a2317df2cc4dbfbaf832d5040bc494c0b9ea9b92f"
   },
   {
     "path": "github.com/egoist/mygo/ui/svg.go",
@@ -4305,7 +4461,7 @@
   },
   {
     "path": "github.com/egoist/mygo/ui/table.go",
-    "sha256": "e4e6987b1f7684bc8e3027bc92dd4604be3bb195a2551d4b4a22416b5be16144"
+    "sha256": "0605d76915423c1d7af55879cc706e9d885f955859ce137d7eebc08ee8a8fe9e"
   },
   {
     "path": "github.com/egoist/mygo/ui/tabs.go",
@@ -4313,11 +4469,15 @@
   },
   {
     "path": "github.com/egoist/mygo/ui/tester_access.go",
-    "sha256": "bcf75e27bb71f6e5f4a444cb2f292f9eac30ca7270388099a90f3933aa3a4d60"
+    "sha256": "f110d835c698b8c2560bf2ff34b0d6f966a7b92660fff5b6319f459514076404"
   },
   {
     "path": "github.com/egoist/mygo/ui/tester_inline_target_test.go",
     "sha256": "edae3b27f524e675525b7c5d5a475d1db2186414d3413ec4242c7e65fd5089ad"
+  },
+  {
+    "path": "github.com/egoist/mygo/ui/tester_text.go",
+    "sha256": "bde318d65bc21989e95a54e354516f65b37bf73c9f38c724298c029fb759af38"
   },
   {
     "path": "github.com/egoist/mygo/ui/text_buffer.go",
@@ -4325,7 +4485,7 @@
   },
   {
     "path": "github.com/egoist/mygo/ui/text_input_client.go",
-    "sha256": "c2b64be86d7b050d014c286e2874d686997e943c8dfd9f82cf6f95ca4f7306f0"
+    "sha256": "af7ab221721ec5051ce28132b66a7f824d9b9da54eff036079a403ce3cb61499"
   },
   {
     "path": "github.com/egoist/mygo/ui/text_layout.go",
@@ -4333,7 +4493,7 @@
   },
   {
     "path": "github.com/egoist/mygo/ui/textarea.go",
-    "sha256": "3f0962ebc6f73063cd872bd3b638df5c49f7b35283e287315cccc237873eda18"
+    "sha256": "11fc01182ef2b440812eb5f2ffab94e9f31b92a3c4b3f6de2d244c9190583af9"
   },
   {
     "path": "github.com/egoist/mygo/ui/textbuffer_input.go",
@@ -4345,7 +4505,7 @@
   },
   {
     "path": "github.com/egoist/mygo/ui/textinput.go",
-    "sha256": "6ff5a31053a72944ba31fc83744960028bf488f032b0420c5601fe89f971a40e"
+    "sha256": "84b3e7f556ec3b972cda6eb21e84a4e52279de80b870ea27287b88e83a2bfd03"
   },
   {
     "path": "github.com/egoist/mygo/ui/textlines.go",
@@ -4353,15 +4513,15 @@
   },
   {
     "path": "github.com/egoist/mygo/ui/textselection.go",
-    "sha256": "c5f8d3aa826a19b7fbac6a3bea6da5ab6d6d0149d4c9fc0a56925167e2e0c758"
+    "sha256": "a1735bdcc56066c51119667caa9f612671c89aa17601f0ded3fea58d6f1934f0"
   },
   {
     "path": "github.com/egoist/mygo/ui/theme.go",
-    "sha256": "7076b52563ce87b5803c8fa2a2490ba873d604c7353a8542363af0713649cf12"
+    "sha256": "ff55d612b7e6d89c3c4dc33bb8e4c63fb5a89c5714cd5da0e4c0164a9f95b655"
   },
   {
     "path": "github.com/egoist/mygo/ui/timeinput.go",
-    "sha256": "f2092825447666f2df403282a2705385a24e5eb9f837323d75a3fb658d41452b"
+    "sha256": "bc8669aa1c19850952bc91d31e562adc20f5f799d9c0cd943fdf36eb53755627"
   },
   {
     "path": "github.com/egoist/mygo/ui/timeline.go",
@@ -4369,7 +4529,7 @@
   },
   {
     "path": "github.com/egoist/mygo/ui/toast.go",
-    "sha256": "7200848d55a79de7f189369e4e5c7165ff7be3643942cbd4652f9da3cef779c6"
+    "sha256": "22f3b5458853bebc2c267e63fcb3370276e67eb2ca17fbb8cf4cd80dcf83cee6"
   },
   {
     "path": "github.com/egoist/mygo/ui/toggle.go",
@@ -4377,11 +4537,11 @@
   },
   {
     "path": "github.com/egoist/mygo/ui/toolbar.go",
-    "sha256": "10392bc6aedf582d05617cd43ddaf01f3cfcb97126a27c49776b7b46e3c7d8e1"
+    "sha256": "41c0612a935539a42d7e9a8bf6248f7deee3d9e65e949c9e963788a6bba278c7"
   },
   {
     "path": "github.com/egoist/mygo/ui/tooltip.go",
-    "sha256": "5c2678202046274a90e8c4a0119e7afc6a6953eebad3ae0360cc77cee637133d"
+    "sha256": "da5a21abc1f562465d2d61e6acdc0c57fa4e7d6d71aa3832e4ffdd03713842df"
   },
   {
     "path": "github.com/egoist/mygo/ui/touch_back.go",
@@ -4393,11 +4553,11 @@
   },
   {
     "path": "github.com/egoist/mygo/ui/touch_text.go",
-    "sha256": "c9d7ff15a500b3a0c2a82ac95122dde64c20a30e303386424a5030841a9e3b50"
+    "sha256": "00cf2b946dca0b4e0cadc06bf0aa9525669ed5374b4b3e7309bf1fde1e667578"
   },
   {
     "path": "github.com/egoist/mygo/ui/touch.go",
-    "sha256": "586a92e6712b73b56d2abc4d80d804ba8007e6dd2c6c24bb8d832ca335f3385e"
+    "sha256": "5cd83a02b0ff55eadb865c5c1b02e1af7c92f6919220129a9d24c0449ceeeac3"
   },
   {
     "path": "github.com/egoist/mygo/ui/touches.go",
@@ -4405,23 +4565,23 @@
   },
   {
     "path": "github.com/egoist/mygo/ui/transform.go",
-    "sha256": "e43dfde92c3e86ce525db5126f4759cdf8bbe80559adcfec2cdff151566c6885"
+    "sha256": "921379776afa1c347936148d9ec805d31e203adaa2e28c1f324031d31fba3728"
   },
   {
     "path": "github.com/egoist/mygo/ui/transition.go",
-    "sha256": "f004f98b496271cc30e17cebe2d42e372b6cd23746acaae1b30ef7fd91fee27c"
+    "sha256": "adf80e263157533d1155e5294fddfd118ac1fbc57581c98f0bf107612385accb"
   },
   {
     "path": "github.com/egoist/mygo/ui/tree.go",
-    "sha256": "6f5981a91529357fb8215db2da7d09075e153439a310e8ee46e8c5bf3c4b29cb"
+    "sha256": "208cd5234afebee24788ef012eccce700346ca1c71c01d55e228054b99427cda"
   },
   {
     "path": "github.com/egoist/mygo/ui/value_input.go",
-    "sha256": "8dd5db4a0af7e86e7abecffc482f3dff27295b68836ff86cbe3d2e519c1fa793"
+    "sha256": "1e94aafba28709ca9fae2f91dd6d3355925236a7235f0a79539770419aa6866e"
   },
   {
     "path": "github.com/egoist/mygo/ui/video.go",
-    "sha256": "efaf1db12b2d1e5642feb4ea4109786c5eea149af8e04fde749c11346eee0e38"
+    "sha256": "89ed703af88f12f4d0b7941d6435b700ef3a4a5f06cbda52455e404c49f3be07"
   },
   {
     "path": "github.com/egoist/mygo/ui/visibility.go",
@@ -4441,7 +4601,7 @@
   },
   {
     "path": "github.com/egoist/mygo/ui/widgets.go",
-    "sha256": "02a4239915f427560d91a25940070da1d478e92502c1b10de98351fe9b212551"
+    "sha256": "b5885986f0acc969d3584fa0872031d60bdf1c96713366fe954e503b7086cbaa"
   },
   {
     "path": "github.com/egoist/mygo/ui/window_frame_time_test.go",
@@ -4449,7 +4609,7 @@
   },
   {
     "path": "github.com/egoist/mygo/ui/window.go",
-    "sha256": "45169823346a7d33abe811ae89d90f207fcabb3fb439c424624f65e132a81375"
+    "sha256": "aa7b583c539230968e919976a3395f73f581ab0088b59380f0c7c35357b8acd4"
   },
   {
     "path": "github.com/egoist/mygo/ui/yuv.go",
@@ -4457,7 +4617,7 @@
   },
   {
     "path": "github.com/egoist/mygo/ui/zindex.go",
-    "sha256": "418879201983f91e32b2ed347b6beeca67a3493da627667245ca6f935d996edc"
+    "sha256": "1284073fdd68d62ef14985ec1c9ee084555618773e8188303639ddf14940b785"
   },
   {
     "path": "github.com/egoist/mygo/ui/zoom.go",
@@ -4469,7 +4629,7 @@
   },
   {
     "path": "github.com/egoist/mygo/updater.go",
-    "sha256": "42c7f7177ab8ca8905a372aad7c6d8011d1c27e784f8c3ff69203aa029143725"
+    "sha256": "7ae947a5f052bafec0fd535d36a1f08d6aaa3113d6657e3957f426269cc6849c"
   },
   {
     "path": "github.com/egoist/mygo/vibrancy.go",
@@ -4493,7 +4653,7 @@
   },
   {
     "path": "github.com/egoist/mygo/watch_hints.go",
-    "sha256": "3387e2be9fb07659c34851cc484f818a5a4c66ac86f0b25bbc65eeb32e7d71ac"
+    "sha256": "b3f9620dcb9a24051eb9e21232009dca0bc0e12f9b8656a725079268dfba333c"
   },
   {
     "path": "github.com/egoist/mygo/watch_identity_plan9.go",
@@ -4517,27 +4677,31 @@
   },
   {
     "path": "github.com/egoist/mygo/watch_scan.go",
-    "sha256": "e95753d92bc6c76a9e27be0bd552d778789d9fae66e906c321124a2683f01d3d"
+    "sha256": "6191586cf3712b68f4b5eefdeb0d828e0801acb89e05313a8f5915f35e95e4a2"
   },
   {
     "path": "github.com/egoist/mygo/watch.go",
-    "sha256": "e7d78b9f2b64fff10db6728e0d820d869abbfc50d0a9d4bc5374fadc8841d38d"
+    "sha256": "0fa2ba209149951f1948f8fd89910634dda42d8f0df7577c716e2c793b8b496e"
   },
   {
     "path": "github.com/egoist/mygo/webview.go",
     "sha256": "c84ea9e34ba647d67e39e97f66f959392e380c71c922376229393001c54b58c1"
   },
   {
+    "path": "github.com/egoist/mygo/window_state_dev.go",
+    "sha256": "ce0c03a1f8d6d784fed8f5dec5c26afbef95abf16f451cd934e5946f3a42aafd"
+  },
+  {
     "path": "github.com/egoist/mygo/window_state_js.go",
-    "sha256": "9dc5ce383d00273412495988ff667074d2d1fcffe74aacdee8e0128cf3198c7c"
+    "sha256": "026a99b7a222fdc1ec25a2677bbad8e5951e50e98f1307264c6bf281b553fe2b"
   },
   {
     "path": "github.com/egoist/mygo/window_state.go",
-    "sha256": "8d844ae6e1b9026f0a776065e5012d0bc9d2923fb473dbce99e79cb75ad20dc5"
+    "sha256": "136840b9c42060e5268aae1751329df90b5d5bc5ebd8cde6d25f8d4e3428a01c"
   },
   {
     "path": "github.com/egoist/mygo/window.go",
-    "sha256": "26750befc34219f2ef3f47addc4102d3beec906fee236abfbf9ba9c2d1fe9e55"
+    "sha256": "f9913cabbfffa48034061f26624cf4de4b4bae85e12b77e907ad1683329424c6"
   },
   {
     "path": "github.com/go-text/typesetting/bidi/bidi.go",
@@ -6545,7 +6709,7 @@
   },
   {
     "path": "modules.txt",
-    "sha256": "94c61d2b9afa51a84b4597ba711a28c71c0cbe62f2c5263416c15110733bda1e"
+    "sha256": "f93492cbc669628376c8358e5e9d8f67480b48718803cfe5152cc3380158a823"
   },
   {
     "path": "rsc.io/qr/coding/qr.go",

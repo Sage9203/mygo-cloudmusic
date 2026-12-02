@@ -13,7 +13,7 @@
   },
   {
     "review": "Module root notices; additional component notices are in third_party/NOTICE.md",
-    "version": "v0.10.0",
+    "version": "v0.11.1",
     "rootLicenseFiles": [
       {
         "file": "LICENSE",
@@ -137,7 +137,7 @@
     "rootLicenseFiles": [
       {
         "file": "LICENSE",
-        "sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0"
+        "sha256": "e0eedba615d5cd1b986afb6c5b3a4b1ae33713e7e9dc74d19daec5e3221f9d2e"
       }
     ],
     "scope": "Windows amd64 application dependency graph",
