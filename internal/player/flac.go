@@ -210,7 +210,11 @@ func (s *flacStream) frameAt(off int64) (at int64, ok bool) {
 	if err != nil || f.Channels.Count() != int(s.info.NChannels) {
 		return 0, false
 	}
-	return int64(f.SampleNumber()), true
+	if f.HasFixedBlockSize {
+		// The last block can be shorter than the fixed stride.
+		return int64(f.Num) * int64(s.info.BlockSizeMax), true
+	}
+	return int64(f.Num), true // variable-block headers already count samples
 }
 
 func (s *flacStream) Close() error {

@@ -7,6 +7,7 @@ import (
 	"net/http/httptest"
 	"os"
 	"path/filepath"
+	"slices"
 	"strconv"
 	"testing"
 	"time"
@@ -109,17 +110,17 @@ func TestFLACSeek(t *testing.T) {
 	if s.SampleRate() != 44100 || s.Len() != 5*44100 {
 		t.Fatalf("rate %d, length %d", s.SampleRate(), s.Len())
 	}
-	buf := make([]float32, 4096)
-	for _, frame := range []int64{0, 1, 4095, 4096, 50000, 123457, 200000} {
+	defer s.Close()
+	// At 4.9 s the seek probes the short last block. Using its length as
+	// the fixed stride used to discard the rest of the track.
+	for _, frame := range []int64{0, 1, 4095, 4096, 50000, 123457, 200000, 216090, 217088, 220499, 220500} {
 		if err := s.SetPosition(frame); err != nil {
 			t.Fatal(err)
 		}
-		n, err := s.Read(buf)
-		if err != nil {
-			t.Fatal(err)
-		}
-		if d := maxDiff(buf[:n], ref[frame*2:]); d != 0 {
-			t.Errorf("seek to %d: off by up to %.4f", frame, d)
+		got := readSignal(t, s, 4096)
+		want := ref[frame*2:]
+		if !slices.Equal(got, want) {
+			t.Errorf("seek to %d: got %d samples, want %d matching sequential playback", frame, len(got), len(want))
 		}
 	}
 }
