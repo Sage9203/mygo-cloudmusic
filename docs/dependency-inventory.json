@@ -109,7 +109,7 @@
   },
   {
     "review": "Module root notices; additional component notices are in third_party/NOTICE.md",
-    "version": "v0.62.0",
+    "version": "v0.64.0",
     "rootLicenseFiles": [
       {
         "file": "LICENSE",
@@ -121,7 +121,7 @@
   },
   {
     "review": "Module root notices; additional component notices are in third_party/NOTICE.md",
-    "version": "v0.43.0",
+    "version": "v0.44.0",
     "rootLicenseFiles": [
       {
         "file": "LICENSE",

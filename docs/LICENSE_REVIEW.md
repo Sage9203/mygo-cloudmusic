@@ -20,9 +20,9 @@
 
 当前便携包不包含 NSIS 编译器或安装器；MyGo 的打包命令会使用 NSIS 生成单独的安装器。以后分发安装器时须单独核对组件、源码和许可要求。不要为消除扫描告警而删除必要告知。
 
-## golang.org/x/net v0.62.0
+## golang.org/x/net v0.64.0
 
-固定到 v0.62.0 以避开 [GO-2026-6860](https://pkg.go.dev/vuln/GO-2026-6860) 与 [GO-2026-6866](https://pkg.go.dev/vuln/GO-2026-6866) 的受影响版本。两项公告涉及 `html` 包；播放器实际依赖的是 `publicsuffix`，vendor 中不包含 `html`。
+v0.62.0 已避开 [GO-2026-6860](https://pkg.go.dev/vuln/GO-2026-6860) 与 [GO-2026-6866](https://pkg.go.dev/vuln/GO-2026-6866) 的受影响版本。两项公告涉及 `html` 包；播放器实际依赖的是 `publicsuffix`，vendor 中不包含 `html`。当前 v0.64.0 还纳入 [GO-2026-7051](https://pkg.go.dev/vuln/GO-2026-7051) 与 [GO-2026-7052](https://pkg.go.dev/vuln/GO-2026-7052) 的模块修复。Windows 发布构建使用 Go 1.27.5，纳入对应标准库修复。
 
 更新模块版本、校验和和清单后，应对新提交重新扫描。历史版本的报告仍可能显示原来的告警；审核结论应注明所针对的提交。
 
