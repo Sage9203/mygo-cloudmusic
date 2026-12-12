@@ -26,7 +26,7 @@ powershell -NoProfile -File scripts/build-windows.ps1 -Offline -SkipInstaller
 
 ## 发布
 
-确认对应提交的 GitHub Actions 通过后，从该提交创建版本标签，并提供便携包、完整对应源码和 SHA256 校验文件。预发布版本应在 Release 中勾选 Pre-release。
+先执行[许可发布复核清单](docs/LICENSE_REVIEW.md)，逐项检查匹配文件、构建输入和两个发布包。确认对应提交的 GitHub Actions 通过后，从该提交创建版本标签，并提供便携包、完整对应源码和 SHA256 校验文件。预发布版本应在 Release 中勾选 Pre-release。
 
 保留 LICENSE、第三方许可和必要的构建文件。发布包不要包含凭据、缓存、日志、个人截图或应用数据。尚未验证的设备、平台或安装流程应如实说明。
 
