@@ -3,9 +3,12 @@ package player
 import (
 	"bufio"
 	"bytes"
+	"cmp"
+	"encoding/binary"
 	"errors"
 	"io"
 	"math"
+	"slices"
 	"sync"
 
 	"github.com/mewkiz/flac"
@@ -18,26 +21,29 @@ import (
 // before, so a seek lands on the very sample: decoding from the frame that
 // holds it, found by its header near where the bytes say it is.
 type flacStream struct {
-	dl    *download
-	info  *meta.StreamInfo
-	start int64 // the first frame's byte, after the metadata
-	r     *bufio.Reader
-	pos   int64     // the frame Read returns next
-	skip  int64     // frames to drop before it, after a seek
-	pend  []float32 // decoded, and not yet read: stereo
-	buf   []float32 // owns output storage while pend advances through it
-	spec  *spectrum
-	drop  func() // lets the download go, as the stream closes
-	once  sync.Once
+	dl         *download
+	info       *meta.StreamInfo
+	start      int64 // the first frame's byte, after the metadata
+	r          *bufio.Reader
+	pos        int64     // the frame Read returns next
+	skip       int64     // frames to drop before it, after a seek
+	pend       []float32 // decoded, and not yet read: stereo
+	buf        []float32 // owns output storage while pend advances through it
+	spec       *spectrum
+	drop       func() // lets the download go, as the stream closes
+	once       sync.Once
+	seekPoints []meta.SeekPoint
 }
 
 func openFLACStream(dl *download) (*flacStream, error) {
-	start, err := flacDataStart(dl)
+	from := id3Size(dl)
+	metadata, err := scanFLACMetadata(dl, from)
 	if err != nil {
 		return nil, err
 	}
-	from := id3Size(dl)
-	st, err := flac.New(bytes.NewReader(dl.peek(from, int(start-from))))
+	start := metadata.start
+	data := dl.peek(from, int(start-from))
+	st, err := flac.New(bytes.NewReader(data))
 	if err != nil {
 		return nil, err
 	}
@@ -45,33 +51,84 @@ func openFLACStream(dl *download) (*flacStream, error) {
 	if s.info.NChannels == 0 || s.info.SampleRate == 0 {
 		return nil, errors.New("flac: no stream info")
 	}
+	if metadata.seekSize != 0 {
+		off := metadata.seekOffset - from
+		s.seekPoints = parseFLACSeekTable(data[off:off+metadata.seekSize], s.info.NSamples)
+	}
 	s.spec = newSpectrum(int(s.info.SampleRate), int64(s.info.NSamples))
 	s.r = bufio.NewReaderSize(&downloadReader{d: dl, pos: start}, 64<<10)
 	return s, nil
 }
 
-// flacDataStart returns where a FLAC file's first frame starts, after its
-// ID3 tag, if any, and its metadata blocks.
-func flacDataStart(dl *download) (int64, error) {
-	off := id3Size(dl)
+type flacMetadata struct {
+	start, seekOffset, seekSize int64
+}
+
+// scanFLACMetadata locates the first audio frame and the optional seek table.
+func scanFLACMetadata(dl *download, off int64) (flacMetadata, error) {
+	var metadata flacMetadata
 	if dl.waitFor(off+4) < off+4 || string(dl.peek(off, 4)) != "fLaC" {
-		return 0, errors.New("flac: not a FLAC file")
+		return metadata, errors.New("flac: not a FLAC file")
 	}
 	off += 4
 	for {
 		if dl.waitFor(off+4) < off+4 {
-			return 0, io.ErrUnexpectedEOF
+			return metadata, io.ErrUnexpectedEOF
 		}
 		h := dl.peek(off, 4)
-		last := h[0]&0x80 != 0
-		off += 4 + (int64(h[1])<<16 | int64(h[2])<<8 | int64(h[3]))
-		if last {
-			if dl.waitFor(off) < off {
-				return 0, io.ErrUnexpectedEOF
+		size := int64(h[1])<<16 | int64(h[2])<<8 | int64(h[3])
+		off += 4
+		if h[0]&0x7f == byte(meta.TypeSeekTable) {
+			if metadata.seekOffset == 0 {
+				metadata.seekOffset, metadata.seekSize = off, size
+			} else {
+				metadata.seekSize = 0 // a stream may contain only one seek table
 			}
-			return off, nil
+		}
+		off += size
+		if h[0]&0x80 != 0 {
+			if dl.waitFor(off) < off {
+				return metadata, io.ErrUnexpectedEOF
+			}
+			metadata.start = off
+			return metadata, nil
 		}
 	}
+}
+
+// parseFLACSeekTable ignores a malformed table so audio remains playable.
+func parseFLACSeekTable(data []byte, total uint64) []meta.SeekPoint {
+	const pointSize = 18
+	if len(data)%pointSize != 0 {
+		return nil
+	}
+	var points []meta.SeekPoint
+	placeholder := false
+	for len(data) != 0 {
+		p := meta.SeekPoint{
+			SampleNum: binary.BigEndian.Uint64(data),
+			Offset:    binary.BigEndian.Uint64(data[8:]),
+			NSamples:  binary.BigEndian.Uint16(data[16:]),
+		}
+		data = data[pointSize:]
+		if p.SampleNum == meta.PlaceholderPoint {
+			placeholder = true
+			continue
+		}
+		// Sample positions are at most 36 bits in STREAMINFO.
+		if placeholder || p.SampleNum >= 1<<36 || p.NSamples == 0 ||
+			(total != 0 && p.SampleNum+uint64(p.NSamples) > total) {
+			return nil
+		}
+		if len(points) != 0 {
+			prev := points[len(points)-1]
+			if p.SampleNum < prev.SampleNum+uint64(prev.NSamples) || p.Offset <= prev.Offset {
+				return nil
+			}
+		}
+		points = append(points, p)
+	}
+	return points
 }
 
 func (s *flacStream) SampleRate() int { return int(s.info.SampleRate) }
@@ -160,6 +217,12 @@ func (s *flacStream) SetPosition(target int64) error {
 	}
 	loOff, lo := s.start, int64(0)
 	hiOff, hi := size, total
+	if left, right, ok := s.indexedBounds(target, size); ok {
+		loOff, lo = s.start+int64(left.Offset), int64(left.SampleNum)
+		if right.NSamples != 0 {
+			hiOff, hi = s.start+int64(right.Offset), int64(right.SampleNum)
+		}
+	}
 	for tries := 0; tries < 8 && target-lo > int64(s.info.SampleRate) && hi > lo; tries++ {
 		guess := loOff + int64(float64(hiOff-loOff)*float64(target-lo)/float64(hi-lo))
 		off, at, ok := s.frameAfter(max(guess, loOff+1), hiOff)
@@ -177,6 +240,47 @@ func (s *flacStream) SetPosition(target int64) error {
 	return nil
 }
 
+// indexedBounds verifies only the seek points used to narrow this jump.
+func (s *flacStream) indexedBounds(target, size int64) (left, right meta.SeekPoint, ok bool) {
+	if len(s.seekPoints) == 0 || target < 0 || size <= s.start {
+		return
+	}
+	i, exact := slices.BinarySearchFunc(s.seekPoints, uint64(target), func(p meta.SeekPoint, target uint64) int {
+		return cmp.Compare(p.SampleNum, target)
+	})
+	if !exact {
+		i--
+	}
+	if i < 0 {
+		return
+	}
+	s.dl.mu.Lock()
+	available := min(size, s.dl.n)
+	s.dl.mu.Unlock()
+	left = s.seekPoints[i]
+	if !s.verifySeekPoint(left, available) {
+		return
+	}
+	if target-int64(left.SampleNum) > int64(s.info.SampleRate) && i+1 < len(s.seekPoints) {
+		right = s.seekPoints[i+1]
+		if !s.verifySeekPoint(right, available) {
+			return
+		}
+	}
+	return left, right, true
+}
+
+// verifySeekPoint checks the frame itself without waiting for undownloaded bytes.
+func (s *flacStream) verifySeekPoint(p meta.SeekPoint, available int64) bool {
+	if available <= s.start || p.Offset >= uint64(available-s.start) {
+		return false
+	}
+	off := s.start + int64(p.Offset)
+	reader := &downloadReader{d: s.dl, pos: off}
+	at, count, ok := s.frameAt(bufio.NewReaderSize(io.LimitReader(reader, available-off), 16<<10))
+	return ok && at == int64(p.SampleNum) && count == p.NSamples
+}
+
 // frameAfter returns where the first whole frame at or after off and
 // before end starts, and the frame of sound it starts with. Bytes that
 // only look like a frame's header within the audio fail its checksums.
@@ -190,7 +294,8 @@ func (s *flacStream) frameAfter(off, end int64) (int64, int64, bool) {
 		if b[0] != 0xff || b[1]&0xfe != 0xf8 {
 			continue
 		}
-		if at, ok := s.frameAt(off); ok {
+		r := bufio.NewReaderSize(&downloadReader{d: s.dl, pos: off}, 16<<10)
+		if at, _, ok := s.frameAt(r); ok {
 			return off, at, true
 		}
 	}
@@ -200,21 +305,21 @@ func (s *flacStream) frameAfter(off, end int64) (int64, int64, bool) {
 // frameAt returns the frame of sound the frame of FLAC at off starts with,
 // if a whole one is there. The decoder may panic on bytes that only
 // passed the header's checksum.
-func (s *flacStream) frameAt(off int64) (at int64, ok bool) {
+func (s *flacStream) frameAt(r io.Reader) (at int64, count uint16, ok bool) {
 	defer func() {
 		if recover() != nil {
 			ok = false
 		}
 	}()
-	f, err := s.parse(bufio.NewReaderSize(&downloadReader{d: s.dl, pos: off}, 16<<10))
+	f, err := s.parse(r)
 	if err != nil || f.Channels.Count() != int(s.info.NChannels) {
-		return 0, false
+		return 0, 0, false
 	}
 	if f.HasFixedBlockSize {
 		// The last block can be shorter than the fixed stride.
-		return int64(f.Num) * int64(s.info.BlockSizeMax), true
+		return int64(f.Num) * int64(s.info.BlockSizeMax), f.BlockSize, true
 	}
-	return int64(f.Num), true // variable-block headers already count samples
+	return int64(f.Num), f.BlockSize, true // variable-block headers already count samples
 }
 
 func (s *flacStream) Close() error {

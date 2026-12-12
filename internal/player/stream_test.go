@@ -135,10 +135,11 @@ func TestFLACMetadataLength(t *testing.T) {
 		t.Fatal(err)
 	}
 	ref := decodeAll(t, b)
-	start, err := flacDataStart(downloaded(b))
+	metadata, err := scanFLACMetadata(downloaded(b), 0)
 	if err != nil {
 		t.Fatal(err)
 	}
+	start := metadata.start
 	// The last block's header is no longer the last: a padding block of 6
 	// bytes follows it.
 	off := int64(4)

@@ -6500,6 +6500,10 @@
     "sha256": "0da8add0ce546dfed3a844f94ce693137b6833712c016561f598e6d8b08c474e"
   },
   {
+    "path": "golang.org/x/sys/cpu/cpu_wasm32.go",
+    "sha256": "f747bc0db58ca88388441c9a22726d5b5d38717e7e281b0c8bced8d460c114f8"
+  },
+  {
     "path": "golang.org/x/sys/cpu/cpu_windows_arm64.go",
     "sha256": "908ca3b754cda425b194ca564edf0ecdd8923f75b2e0864f3f52a35a6e30253b"
   },
@@ -6529,7 +6533,7 @@
   },
   {
     "path": "golang.org/x/sys/cpu/endian_little.go",
-    "sha256": "c6bc70c372d9e1fe86fcf295f406b17bf04bf8d1af25c2456f58520cdaef3be9"
+    "sha256": "910449f6c54ffece1ef53c42722a99c7087811b76e0a676af61692a0d5e9f179"
   },
   {
     "path": "golang.org/x/sys/cpu/hwcap_linux.go",
@@ -6569,7 +6573,7 @@
   },
   {
     "path": "golang.org/x/sys/cpu/zcpu_windows.go",
-    "sha256": "f6f4da36899a0308a16b8c80589bf1eb807520f5132ab9ec63bf8edb23bc5596"
+    "sha256": "eadc55c632e421e7fd0d66cc7a79f608aa746c76a3f33df464cc8c5d6ced6ec8"
   },
   {
     "path": "golang.org/x/sys/LICENSE",
@@ -6661,7 +6665,7 @@
   },
   {
     "path": "golang.org/x/text/language/parse.go",
-    "sha256": "3552f8fba45f310216182d167ba1da8e0c02212ad1896eeb66b194dd546b7bc2"
+    "sha256": "ab40221a40137f691c8fff704f007ef2627c5557f26b3bcfa0cca20f5b2f5770"
   },
   {
     "path": "golang.org/x/text/language/tables.go",
@@ -6709,7 +6713,7 @@
   },
   {
     "path": "modules.txt",
-    "sha256": "f93492cbc669628376c8358e5e9d8f67480b48718803cfe5152cc3380158a823"
+    "sha256": "c05b2d7198546685037698c09f10cc1aa37b15e7e2d5c83b5a2398b4b736baf6"
   },
   {
     "path": "rsc.io/qr/coding/qr.go",

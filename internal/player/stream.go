@@ -31,13 +31,16 @@ type download struct {
 	resumeOnce sync.Once
 	mu         sync.Mutex
 	cond       sync.Cond
-	file       *os.File // where the song is, or nil: then data
-	data       []byte
-	n          int64 // the bytes in so far
-	size       int64 // expected, or 0 if unknown
-	done       bool
-	err        error
-	cancel     context.CancelFunc
+	file       interface {
+		io.ReaderAt
+		io.WriteCloser
+	} // where the song is, or nil: then data
+	data   []byte
+	n      int64 // the bytes in so far
+	size   int64 // expected, or 0 if unknown
+	done   bool
+	err    error
+	cancel context.CancelFunc
 	// part is the file's path until the cache keeps it, which keep does
 	// once the song has all come in: the path it is at then.
 	part string
