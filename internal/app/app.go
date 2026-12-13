@@ -153,6 +153,7 @@ type app struct {
 	settingsWriteDone   chan struct{}
 	settingsWriteQueued bool
 	settingsWin         *mygo.Window
+	desktopLyricsWin    *mygo.Window
 	cacheUsed           int64 // the bytes the song cache takes, -1 until measured
 	releaseCheck        releaseCheckState
 	notifiedRelease     string
@@ -244,7 +245,9 @@ func Run() error {
 		a.pl.Normalize = func() bool { return a.settings.Normalize }
 		a.pl.Exclusive = func() bool { return a.settings.Exclusive }
 		a.pl.Cache = newSongCache(a.settings.CacheMB)
+		a.pl.LyricsChanged = a.refreshDesktopLyrics
 		a.pl.Changed = func() {
+			a.refreshDesktopLyrics()
 			a.keepSession()
 			a.syncCaptions()
 		}
