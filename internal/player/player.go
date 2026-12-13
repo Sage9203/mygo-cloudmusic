@@ -41,6 +41,8 @@ type Player struct {
 	// Changed, if set, hears that what plays, where it is or whether it
 	// plays changed.
 	Changed func()
+	// LyricsChanged wakes a separate lyrics window on track change and load.
+	LyricsChanged func()
 	// Skipped reports a track that automatic playback moved past.
 	Skipped func(message string)
 
@@ -382,6 +384,13 @@ func (p *Player) Repeat() RepeatMode { return p.repeat }
 // Lyrics returns the current track's lyrics, and whether they have loaded.
 func (p *Player) Lyrics() ([]lyrics.Line, bool) { return p.lyrics, p.lyricsLoaded }
 
+func (p *Player) setLyrics(lines []lyrics.Line, loaded bool) {
+	p.lyrics, p.lyricsLoaded = lines, loaded
+	if p.LyricsChanged != nil {
+		p.LyricsChanged()
+	}
+}
+
 // Downloaded returns the share of the current track downloaded so far, or
 // false before it has started to.
 func (p *Player) Downloaded() (float64, bool) {
@@ -645,7 +654,7 @@ func (p *Player) loadSkipping(at, skipped int, play bool, from time.Duration, au
 	p.track = &t
 	p.loading, p.playing, p.err = true, play, ""
 	p.awaiting = false
-	p.lyrics, p.lyricsLoaded = nil, false
+	p.setLyrics(nil, false)
 	p.pending = from
 	p.announce(&t, nil)
 	p.refill()
@@ -669,8 +678,7 @@ func (p *Player) loadSkipping(at, skipped int, play bool, from time.Duration, au
 		}
 		p.post(func() {
 			if gen == p.gen {
-				p.lyrics = lines
-				p.lyricsLoaded = true
+				p.setLyrics(lines, true)
 			}
 		})
 	}()

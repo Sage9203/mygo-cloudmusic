@@ -13,6 +13,26 @@ import (
 
 var white = ui.RGB(255, 255, 255)
 
+// lightWords colors each timing unit as a whole. Now Playing keeps its
+// minimum transition time; the desktop follows even very short YRC words.
+func lightWords(c *ui.Context, words []lyrics.Word, pos, minSpan time.Duration, dim float32) {
+	for i, w := range words {
+		lit := wordLight(w, pos, minSpan)
+		ui.Text(c.Key(i), w.Text).TextColor(white.Alpha(dim + (1-dim)*lit))
+	}
+}
+
+func wordLight(w lyrics.Word, pos, minSpan time.Duration) float32 {
+	if pos < w.Start {
+		return 0
+	}
+	span := max(minSpan, w.End-w.Start)
+	if span == 0 {
+		return 1 // Instant punctuation lights exactly at its timestamp.
+	}
+	return clamp01(float32(pos-w.Start) / float32(span))
+}
+
 var npSpring = ui.Animation{Spring: ui.SpringOptions{Duration: 450 * time.Millisecond, Bounce: 0.08}}
 
 // npSettle is how long Now Playing takes to come or go, its spring at rest.
@@ -519,10 +539,7 @@ func (a *app) timedLines(c *ui.Context, scroll ui.Element, lines []lyrics.Line, 
 						if on && len(l.Words) > 0 {
 							// The line sung lights up word by word as it is sung.
 							ui.RichText(c.Key("words")).Lang(lang).FontSize(st.size).FontWeight(st.weight).LineHeight(st.lineHeight).LetterSpacing(-0.4).Children(func() {
-								for wi, wd := range l.Words {
-									lit := clamp01(float32((pos - wd.Start).Seconds() / max(0.05, (wd.End-wd.Start).Seconds())))
-									ui.Text(c.Key(wi), wd.Text).TextColor(white.Alpha(0.38 + 0.62*lit))
-								}
+								lightWords(c, l.Words, pos, 50*time.Millisecond, 0.38)
 							})
 							if pl.Playing() {
 								// Words brighten smoothly enough at 25 frames a second.
