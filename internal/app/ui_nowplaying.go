@@ -17,9 +17,20 @@ var white = ui.RGB(255, 255, 255)
 // minimum transition time; the desktop follows even very short YRC words.
 func lightWords(c *ui.Context, words []lyrics.Word, pos, minSpan time.Duration, dim float32) {
 	for i, w := range words {
-		lit := clamp01(float32(pos-w.Start) / float32(max(minSpan, w.End-w.Start)))
+		lit := wordLight(w, pos, minSpan)
 		ui.Text(c.Key(i), w.Text).TextColor(white.Alpha(dim + (1-dim)*lit))
 	}
+}
+
+func wordLight(w lyrics.Word, pos, minSpan time.Duration) float32 {
+	if pos < w.Start {
+		return 0
+	}
+	span := max(minSpan, w.End-w.Start)
+	if span == 0 {
+		return 1 // Instant punctuation lights exactly at its timestamp.
+	}
+	return clamp01(float32(pos-w.Start) / float32(span))
 }
 
 var npSpring = ui.Animation{Spring: ui.SpringOptions{Duration: 450 * time.Millisecond, Bounce: 0.08}}

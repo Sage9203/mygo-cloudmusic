@@ -1,6 +1,7 @@
 package app
 
 import (
+	"strings"
 	"time"
 
 	"github.com/egoist/mygo"
@@ -80,7 +81,12 @@ func desktopTimed(line lyrics.Line) bool {
 	}
 	prev := line.At
 	for _, w := range line.Words {
-		if w.Start < prev || w.End <= w.Start || w.End > line.End || w.Text == "" {
+		if w.Start < prev || w.End < w.Start || w.End > line.End || w.Text == "" {
+			return false
+		}
+		// A punctuation mark may share the next word's onset without
+		// taking any time. The parser can attach spaces to it.
+		if w.End == w.Start && (strings.TrimSpace(w.Text) == "" || strings.TrimFunc(w.Text, isMark) != "") {
 			return false
 		}
 		prev = w.Start

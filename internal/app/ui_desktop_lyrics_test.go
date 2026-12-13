@@ -60,6 +60,44 @@ func TestDesktopWordTiming(t *testing.T) {
 	}
 }
 
+// Zero-duration punctuation used to disable highlighting for the whole YRC line.
+func TestDesktopInstantPunctuation(t *testing.T) {
+	a := newTestApp()
+	const yrc = "[0,1300](0,300,0)甲(300,0,0),(300,1000,0)乙"
+	a.pl.SetLyrics(lyrics.Build("", "", yrc))
+	at := 300 * time.Millisecond
+	a.pl.Hold(at)
+	line, next := a.desktopLine(at - time.Millisecond)
+	if len(line.Words) != 3 || next != time.Millisecond {
+		t.Fatalf("before comma: %d words, next %v", len(line.Words), next)
+	}
+	comma, last := line.Words[1], line.Words[2]
+	for _, tc := range []struct {
+		offset     time.Duration
+		mark, word float32
+	}{
+		{-1, 0, 0}, {0, 1, 0}, {500, 1, 0.5}, {1000, 1, 1},
+	} {
+		pos := at + tc.offset*time.Millisecond
+		if m, w := wordLight(comma, pos, 0), wordLight(last, pos, 0); m != tc.mark || w != tc.word {
+			t.Fatalf("at %v: comma %v, last word %v", pos, m, w)
+		}
+	}
+}
+
+// Only punctuation can have zero duration, even when spaces are attached.
+func TestDesktopInstantMarkOnly(t *testing.T) {
+	for _, tc := range []struct {
+		text string
+		ok   bool
+	}{{"， ", true}, {"…！", true}, {"", false}, {" ", false}, {",字", false}, {"A", false}} {
+		line := lyrics.Line{Timed: true, End: time.Second, Words: []lyrics.Word{{Text: tc.text}}}
+		if desktopTimed(line) != tc.ok {
+			t.Errorf("unexpected timing verdict for %q", tc.text)
+		}
+	}
+}
+
 // A malformed timing unit disables highlighting for the entire line.
 func TestDesktopInvalidYRC(t *testing.T) {
 	a := newTestApp()
