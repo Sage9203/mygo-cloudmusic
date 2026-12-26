@@ -3267,3 +3267,89 @@ index dfedbbe..3b50b17 100644
  github.com/egoist/mygo/internal/viewhost
  github.com/egoist/mygo/internal/watchdriver
  github.com/egoist/mygo/internal/web
+diff --git a/vendor/github.com/egoist/mygo/internal/windows/restore_work_test.go b/vendor/github.com/egoist/mygo/internal/windows/restore_work_test.go
+new file mode 100644
+index 0000000..7c4e285
+--- /dev/null
++++ b/vendor/github.com/egoist/mygo/internal/windows/restore_work_test.go
+@@ -0,0 +1,36 @@
++//go:build windows && (amd64 || arm64)
++
++package windows
++
++import (
++	"testing"
++
++	"github.com/egoist/mygo/internal/platform"
++)
++
++// A saved window used to pass the overlap check even with its title bar off screen.
++func TestRestoreWorkArea(t *testing.T) {
++	type R = platform.Rect
++	main := screenDisplay{bounds: R{Width: 1920, Height: 1080}, work: R{Width: 1920, Height: 1040}, dpi: 96}
++	top := screenDisplay{bounds: main.bounds, work: R{Y: 48, Width: 1920, Height: 1032}, dpi: 120}
++	upper := screenDisplay{bounds: R{Y: -1080, Width: 1920, Height: 1080}, work: R{Y: -1080, Width: 1920, Height: 1040}, dpi: 144}
++	for _, tt := range []struct {
++		name        string
++		displays    []screenDisplay
++		saved, want R
++	}{
++		{"above", []screenDisplay{main}, R{X: 100, Y: -80, Width: 1280, Height: 800}, R{X: 100, Y: 0, Width: 1280, Height: 800}},
++		{"taskbar and scale", []screenDisplay{top}, R{X: 100, Y: 0, Width: 1280, Height: 800}, R{X: 100, Y: 48, Width: 1600, Height: 1000}},
++		{"upper display and shrink", []screenDisplay{main, upper}, R{X: 0, Y: -1200, Width: 1920, Height: 1200}, upper.work},
++		{"mostly upper", []screenDisplay{main, upper}, R{X: 0, Y: -900, Width: 1920, Height: 1200}, upper.work},
++		{"side", []screenDisplay{main}, R{X: -200, Y: 50, Width: 1280, Height: 800}, R{X: -200, Y: 50, Width: 1280, Height: 800}},
++		{"disconnected", []screenDisplay{main}, R{X: 2100, Y: 0, Width: 1280, Height: 800}, R{}},
++	} {
++		t.Run(tt.name, func(t *testing.T) {
++			got, ok := restoreStateBounds(tt.saved, platform.Size{Width: 1280, Height: 800}, tt.displays)
++			if ok != (tt.want.Width > 0) || got != tt.want {
++				t.Fatalf("got %+v, %v, want %+v", got, ok, tt.want)
++			}
++		})
++	}
++}
+diff --git a/vendor/github.com/egoist/mygo/internal/windows/window_state.go b/vendor/github.com/egoist/mygo/internal/windows/window_state.go
+index 007537b..ece1094 100644
+--- a/vendor/github.com/egoist/mygo/internal/windows/window_state.go
++++ b/vendor/github.com/egoist/mygo/internal/windows/window_state.go
+@@ -34,7 +34,7 @@ func pixelRect(r rect) platform.Rect {
+ 
+ // restoreStateBounds places a window of size, in DIPs, at saved, in
+ // pixels, if enough of it shows on a display to reach it, as displayOf
+-// decides in the core. Its size is in the scale of the display with the
++// decides in the core, fitted to that display's work area. Its size is in the scale of the display with the
+ // most of saved, whose scale Windows gives a window across displays.
+ func restoreStateBounds(saved platform.Rect, size platform.Size, displays []screenDisplay) (platform.Rect, bool) {
+ 	if saved.Width <= 0 || saved.Height <= 0 || size.Width <= 0 || size.Height <= 0 {
+@@ -52,13 +52,26 @@ func restoreStateBounds(saved platform.Rect, size platform.Size, displays []scre
+ 	}
+ 	dpi := displays[target].dpi
+ 	r := platform.Rect{X: saved.X, Y: saved.Y, Width: int(toPx(size.Width, dpi)), Height: int(toPx(size.Height, dpi))}
+-	for _, d := range displays {
++	// The state's pixels are where the window was: the display may have
++	// shrunk, or its taskbar grown, since it was saved, so its top edge
++	// may be above the work area now, where the title bar is out of
++	// reach. Fit it to the work area of the display with the most of it,
++	// among those it reaches, as the core fits DIPs (displayOf).
++	fit, largest := -1, int64(-1)
++	for i, d := range displays {
+ 		w, h := stateOverlap(r, d.work)
+-		if w >= int(toPx(min(100, size.Width), d.dpi)) && h >= int(toPx(min(50, size.Height), d.dpi)) {
+-			return r, true
++		if w < int(toPx(min(100, size.Width), d.dpi)) || h < int(toPx(min(50, size.Height), d.dpi)) {
++			continue
++		}
++		if area := int64(w) * int64(h); area > largest {
++			fit, largest = i, area
+ 		}
+ 	}
+-	return platform.Rect{}, false
++	if fit < 0 {
++		return platform.Rect{}, false
++	}
++	d := displays[fit]
++	return platform.FitWindow(r, d.work, int(toPx(min(100, size.Width), d.dpi)), int(toPx(min(50, size.Height), d.dpi))), true
+ }
+ 
+ func stateOverlap(a, b platform.Rect) (int, int) {

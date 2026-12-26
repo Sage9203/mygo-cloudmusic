@@ -107,6 +107,7 @@ type app struct {
 	query       string
 	searchBox   ui.Handle
 	searches    map[route]*searchData // the results of each search, by its page
+	searchOrder []route               // least recently visited first
 	searched    route                 // the search last shown, which the sidebar goes back to
 	suggestions suggestState          // what the search field's query may be after
 

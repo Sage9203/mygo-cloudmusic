@@ -16,7 +16,7 @@ try {
     $actual = go env GOVERSION
     if ($LASTEXITCODE -ne 0 -or $actual -ne "go$required") { throw "Use Go $required on PATH; found $actual" }
     # ./... skips the vendored SDK regressions.
-    go test github.com/egoist/mygo github.com/egoist/mygo/audio github.com/egoist/mygo/ui github.com/egoist/mygo/internal/text
+    go test github.com/egoist/mygo github.com/egoist/mygo/audio github.com/egoist/mygo/ui github.com/egoist/mygo/internal/text github.com/egoist/mygo/internal/windows
     if ($LASTEXITCODE -ne 0) { throw 'MyGo dependency tests failed' }
     & (Join-Path $PSScriptRoot 'check-account-callbacks.ps1')
     go test ./...

@@ -2,6 +2,7 @@ package app
 
 import (
 	"fmt"
+	"slices"
 	"strings"
 
 	"github.com/egoist/mygo/ui"
@@ -65,6 +66,15 @@ func (a *app) searchFor(r route) {
 
 // loadSearch loads the first page of a search, unless it has, or again.
 func (a *app) loadSearch(r route, again bool) {
+	// Results can hold many pages. Keep as many routes as history entries,
+	// reloading older visits on demand. Outstanding requests own their data.
+	if i := slices.Index(a.searchOrder, r); i >= 0 {
+		a.searchOrder = slices.Delete(a.searchOrder, i, i+1)
+	} else if len(a.searchOrder) == searchHistoryLimit {
+		delete(a.searches, a.searchOrder[0])
+		a.searchOrder = slices.Delete(a.searchOrder, 0, 1)
+	}
+	a.searchOrder = append(a.searchOrder, r)
 	if a.searches[r] != nil && !again {
 		return
 	}

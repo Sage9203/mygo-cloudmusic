@@ -15,6 +15,31 @@ import (
 	"netease-music-mygo/internal/netease"
 )
 
+// Old searches retained every loaded page even after leaving the history.
+func TestSearchResultRetention(t *testing.T) {
+	asked := fakeSearch(t)
+	a := newTestApp()
+	load := func(i int) route {
+		r := route{page: pageSearch, kind: netease.SearchSongs, query: fmt.Sprint(i)}
+		a.open(r)
+		if got := wait(t, asked, "search"); got.query != r.query || got.offset != 0 {
+			t.Fatalf("unexpected request %+v", got)
+		}
+		return r
+	}
+	first, second := load(0), load(1)
+	data := a.searches[first]
+	for i := 2; i < searchHistoryLimit; i++ {
+		load(i)
+	}
+	a.open(first)
+	load(searchHistoryLimit)
+	if len(a.searches) != searchHistoryLimit || a.searches[first] != data || a.searches[second] != nil {
+		t.Fatal("expected to reuse the first result and drop the second")
+	}
+	load(1)
+}
+
 // searchRequest is a search asked of NetEase.
 type searchRequest struct {
 	query  string

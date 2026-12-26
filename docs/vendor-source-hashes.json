@@ -3404,6 +3404,10 @@
     "sha256": "eb5cd6256349591b35321366242bc61b678273e462a5e2b049dc340bebd73e19"
   },
   {
+    "path": "github.com/egoist/mygo/internal/windows/restore_work_test.go",
+    "sha256": "c89ce29414523bea98bcbbe686d8d8f5bed9f20ff51bf99321c6907a162555b7"
+  },
+  {
     "path": "github.com/egoist/mygo/internal/windows/scheme_stream.go",
     "sha256": "72e49eccddb5096e3aae8d4691ef82ff8ee1fa2f7b3600452379c62b9555bcee"
   },
@@ -3529,7 +3533,7 @@
   },
   {
     "path": "github.com/egoist/mygo/internal/windows/window_state.go",
-    "sha256": "e715247c33cc1649c962a02ea14278e1e7d2c13ae59230ebcf7aede2fae38806"
+    "sha256": "9e993ba3a14c11f298433e734b0907dbcbe66b1be245f5dca3731f24dcd778e7"
   },
   {
     "path": "github.com/egoist/mygo/internal/windows/window.go",
